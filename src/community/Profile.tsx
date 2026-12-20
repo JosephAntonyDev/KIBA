@@ -1,3 +1,4 @@
+import { ZoomImage } from "../shared/ZoomImage";
 import { Action } from "../shared/Action";
 import { coverUrl } from "../events/manage";
 import { useState } from "react";
@@ -28,7 +29,12 @@ export function Profile({
       <h2>Mi perfil</h2>
       <section className="panel identity">
         <div className="line">
-          <img className="avatar" src={"/" + user.avatar + ".webp"} alt="" />
+          <ZoomImage
+            compact
+            className="avatar"
+            src={coverUrl(user.avatar)}
+            title={"Foto de perfil de " + user.alias}
+          />
           <div>
             <h3>{user.alias}</h3>
             <p>{user.bio}</p>

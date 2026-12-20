@@ -5,12 +5,20 @@ import "./preview.css";
 
 type Props = {
   title: string;
+  portrait?: boolean;
   src?: string;
   onClose: () => void;
   children?: ReactNode;
   error?: string;
 };
-export function ImagePreview({ title, src, onClose, children, error }: Props) {
+export function ImagePreview({
+  title,
+  src,
+  onClose,
+  children,
+  error,
+  portrait,
+}: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current!;
@@ -39,7 +47,11 @@ export function ImagePreview({ title, src, onClose, children, error }: Props) {
           </button>
         </div>
         {src ? (
-          <img src={src} alt={title} />
+          <img
+            className={portrait ? "previewPortrait" : undefined}
+            src={src}
+            alt={title}
+          />
         ) : (
           !error && <span role="status">Preparando imagen…</span>
         )}

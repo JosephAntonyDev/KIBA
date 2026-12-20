@@ -1,3 +1,4 @@
+import { ZoomImage } from "../shared/ZoomImage";
 import { CoverPicker } from "../events/CoverPicker";
 import { coverUrl } from "../events/manage";
 import { Action } from "../shared/Action";
@@ -121,10 +122,11 @@ export function Clans({ user, update }: Account) {
             }
           >
             <div className="line">
-              <img
+              <ZoomImage
+                compact
                 className="clanLogo"
                 src={coverUrl(c.logo ?? "kiba")}
-                alt=""
+                title={"Logo de " + c.name}
               />
               <h3>{c.name}</h3>
             </div>

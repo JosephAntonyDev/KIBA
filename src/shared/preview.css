@@ -49,6 +49,12 @@ dialog.imagePreview {
   object-fit: contain;
   border-radius: 9px;
 }
+.previewContent > img.previewPortrait {
+  width: min(480px, 82vw, calc(96dvh - 90px));
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 60% center;
+}
 .previewContent > span {
   padding: 40px 0;
   text-align: center;
@@ -77,6 +83,46 @@ dialog.imagePreview {
   max-width: 36ch;
   align-self: center;
   text-align: center;
+}
+.previewContent .spread strong {
+  overflow-wrap: anywhere;
+}
+.previewContent .spread button {
+  flex-shrink: 0;
+}
+button.zoomPhoto {
+  position: relative;
+  display: block;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 16px;
+  cursor: zoom-in;
+}
+.zoomPhoto:has(.avatar) {
+  border-radius: 50%;
+}
+.zoomPhoto img {
+  display: block;
+}
+.zoomPhoto svg {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 25px;
+  height: 25px;
+  padding: 5px;
+  box-sizing: border-box;
+  background: #181820;
+  color: white;
+  border: 1px solid #ffffff52;
+  border-radius: 50%;
+}
+.zoomPhoto:hover svg,
+.zoomPhoto:focus-visible svg {
+  color: var(--orange);
+  border-color: currentColor;
 }
 .covers .expandSample {
   position: relative;

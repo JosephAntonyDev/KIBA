@@ -80,7 +80,7 @@ export function Wheel({
                 : "Girar ruleta"}
           </button>
           <a className="poolLink" href={"#participantes/" + e.id}>
-            {pool.length} en la ruleta · Ver lista
+            {pool.length} en la ruleta · Ver todos los participantes
           </a>
         </section>
       )}

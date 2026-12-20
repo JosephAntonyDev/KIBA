@@ -23,7 +23,7 @@ main.arena {
 .eventBanner {
   background:
     linear-gradient(90deg, #100e15 0%, #1a1015ae 46%, #18111e44 70%, #100e16ba),
-    url(/ronin.webp) center 38% / cover;
+    var(--event-cover, url(/ronin.webp)) center 38% / cover;
   border-radius: 18px;
   padding: 22px 30px;
   border: 1px solid #ffffff20;
@@ -156,14 +156,8 @@ main.arena {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    min-height: 0;
-    padding: 22px 16px;
-  }
-  .lineup > div {
-    height: 0;
-    flex: 1;
-    overflow: auto;
-    scrollbar-width: thin;
+    align-self: start;
+    padding: 22px 16px 10px;
   }
   .lineup a {
     padding: 8px 4px;
@@ -173,6 +167,8 @@ main.arena {
     background: #ffffff08;
   }
   .lineup > a {
+    font-size: 13px;
+    text-align: center;
     justify-content: center;
     border-top: 1px solid var(--line);
     padding-top: 16px;
@@ -205,7 +201,8 @@ main.arena {
     padding: 16px;
     background-position: 62% 38%;
     background-image:
-      linear-gradient(90deg, #110d15ef, #170d1444), url(/ronin.webp);
+      linear-gradient(90deg, #110d15ef, #170d1444),
+      var(--event-cover, url(/ronin.webp));
   }
   .eventBanner .meta {
     font-size: 12px;

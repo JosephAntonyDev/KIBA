@@ -1,3 +1,4 @@
+import { coverUrl } from "../events/manage";
 import { useState } from "react";
 import {
   Settings,
@@ -120,7 +121,7 @@ export function Profile({
         </div>
         {events.map((e) => (
           <a key={e.id} href={"#evento/" + e.id}>
-            <img src={"/" + e.cover + ".webp"} alt="" />
+            <img src={coverUrl(e.cover)} alt="" />
             <div>
               <strong>{e.title}</strong>
               <small>{e.game}</small>

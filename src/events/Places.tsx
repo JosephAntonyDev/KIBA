@@ -1,17 +1,31 @@
 import { useState } from "react";
 import type { Format } from "./model";
-export function Places({ format, count }: { format: Format; count: number }) {
-  const [requested, choose] = useState(1);
+export function Places({
+  format,
+  count,
+  initial = [],
+  locked = false,
+}: {
+  format: Format;
+  count: number;
+  initial?: string[];
+  locked?: boolean;
+}) {
+  const [requested, choose] = useState(initial.length || 1);
   const wheel = format === "wheel";
   const max = Math.min(count || 50, format === "league" || wheel ? 50 : 3);
   const places = Math.min(max, requested);
-  const [prizes, set] = useState<string[]>([]);
+  const [prizes, set] = useState<string[]>(initial);
   return (
     <section className="places">
       <h3>{wheel ? "Ganadores y premios" : "Podio y premios"}</h3>
       <label>
         {wheel ? "Ganadores" : "Lugares a reconocer"}
-        <select value={places} onChange={(e) => choose(Number(e.target.value))}>
+        <select
+          disabled={locked}
+          value={places}
+          onChange={(e) => choose(Number(e.target.value))}
+        >
           {Array.from({ length: max }, (_, i) => (
             <option key={i}>{i + 1}</option>
           ))}

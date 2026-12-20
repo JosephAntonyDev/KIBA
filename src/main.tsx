@@ -1,3 +1,6 @@
+import { Edit } from "./events/Edit";
+import { coverUrl } from "./events/manage";
+import { Pencil } from "lucide-react";
 import { Participants } from "./events/Participants";
 import { Users, ChevronRight } from "lucide-react";
 import { Profile } from "./community/Profile";
@@ -63,11 +66,13 @@ function App({ store }: { store: EventStore }) {
     },
   };
   const [page = "inicio", id, clanId] = route.slice(1).split("/");
-  const e = ["evento", "participantes"].includes(page)
+  const e = ["evento", "editar", "participantes"].includes(page)
     ? events.find((e) => e.id === id)
     : undefined;
   function save(next: Competition) {
-    const data = updateEvents(events, next);
+    return persist(updateEvents(events, next));
+  }
+  function persist(data: Competition[]) {
     try {
       store.save(data);
       update(data);
@@ -124,12 +129,35 @@ function App({ store }: { store: EventStore }) {
           <Create save={save} clans={user.clans} initial={id} clanId={clanId} />
         ) : page === "historial" ? (
           <History events={events} />
+        ) : e && page === "editar" ? (
+          <Edit
+            event={e}
+            save={save}
+            remove={() =>
+              !!e.owned && persist(events.filter((x) => x.id !== e.id))
+            }
+          />
         ) : e && page === "participantes" ? (
           <Participants event={e} save={save} />
         ) : e ? (
           <>
-            <Back />
-            <section className="eventBanner">
+            <div className="spread eventControls">
+              <Back />
+              {e.owned && (
+                <a href={"#editar/" + e.id}>
+                  <Pencil />
+                  Editar evento
+                </a>
+              )}
+            </div>
+            <section
+              className="eventBanner"
+              style={
+                {
+                  "--event-cover": "url(" + coverUrl(e.cover) + ")",
+                } as React.CSSProperties
+              }
+            >
               <div>
                 <Status event={e} />
                 <h2>{e.title}</h2>
@@ -153,10 +181,7 @@ function App({ store }: { store: EventStore }) {
             )}
           </>
         ) : (
-          <Home
-            events={events}
-            page={page === "evento" ? "inicio" : page || "inicio"}
-          />
+          <Home events={events} page={id ? "inicio" : page || "inicio"} />
         )}
       </main>
     </>

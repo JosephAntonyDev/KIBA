@@ -38,7 +38,7 @@ export function Preview({ event: e }: { event: Competition }) {
         {pool.length} de {e.players.length} en la ruleta
       </small>
       <div>
-        {pool.map((name, i) => (
+        {pool.slice(0, 6).map((name, i) => (
           <a key={name} href={"#participantes/" + e.id}>
             <Face name={name} />
             <strong>{name}</strong>
@@ -47,7 +47,7 @@ export function Preview({ event: e }: { event: Competition }) {
         ))}
       </div>
       <a href={"#participantes/" + e.id}>
-        Ver participantes <ChevronRight />
+        Ver todos los participantes <ChevronRight />
       </a>
     </section>
   );

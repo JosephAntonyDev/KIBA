@@ -1,3 +1,4 @@
+import { coverUrl } from "./manage";
 import { useState } from "react";
 import {
   Star,
@@ -38,7 +39,7 @@ function Card({ event: e }: { event: Competition }) {
     <a href={"#evento/" + e.id} className="card">
       <div
         className="art"
-        style={{ backgroundImage: "url(/" + e.cover + ".webp)" }}
+        style={{ backgroundImage: "url(" + coverUrl(e.cover) + ")" }}
       >
         <Type event={e} />
       </div>

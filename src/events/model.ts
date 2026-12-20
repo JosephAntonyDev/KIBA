@@ -10,6 +10,7 @@ export type Competition = {
   id: string;
   owned?: boolean;
   clan?: string;
+  clanId?: string;
   title: string;
   game: string;
   cover: string;

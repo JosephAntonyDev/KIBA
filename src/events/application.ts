@@ -2,7 +2,14 @@ import { validNames } from "../community/account";
 import type { Competition } from "./model";
 export type Draft = Pick<
   Competition,
-  "clan" | "title" | "game" | "players" | "format" | "qualifiers" | "prizes"
+  | "clanId"
+  | "clan"
+  | "title"
+  | "game"
+  | "players"
+  | "format"
+  | "qualifiers"
+  | "prizes"
 >;
 export function validate(d: Draft) {
   const { title, game, players, qualifiers, format, prizes } = d;

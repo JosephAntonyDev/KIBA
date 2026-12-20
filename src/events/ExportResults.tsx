@@ -1,10 +1,47 @@
-import { useEffect, useState } from "react";
-import { Download, Share2 } from "lucide-react";
+import { ImagePreview } from "../shared/ImagePreview";
+import { EventClan } from "./EventClan";
+import { useContext, useEffect, useState } from "react";
+import { ImageIcon, Download, Share2 } from "lucide-react";
 import { Action } from "../shared/Action";
 import type { Competition } from "./model";
 import { perPage, poster } from "./poster";
 export function ExportResults({ event: e }: { event: Competition }) {
+  const [open, show] = useState(false);
   const [page, choose] = useState(0);
+  return (
+    <div className="export">
+      <Action
+        onClick={() => {
+          choose(0);
+          show(true);
+        }}
+      >
+        <ImageIcon />
+        Vista previa de resultados
+      </Action>
+      {open && (
+        <PosterPreview
+          event={e}
+          page={page}
+          choose={choose}
+          close={() => show(false)}
+        />
+      )}
+    </div>
+  );
+}
+function PosterPreview({
+  event: e,
+  page,
+  choose,
+  close,
+}: {
+  event: Competition;
+  page: number;
+  choose: (page: number) => void;
+  close: () => void;
+}) {
+  const clan = useContext(EventClan);
   const [output, set] = useState<{ url: string; file: File }>();
   const [error, warn] = useState("");
   const pages = Math.ceil(e.awards.length / perPage);
@@ -13,7 +50,7 @@ export function ExportResults({ event: e }: { event: Competition }) {
       url = "";
     set(undefined);
     warn("");
-    poster(e, page)
+    poster(e, page, clan)
       .then((blob) => {
         if (!live) return;
         url = URL.createObjectURL(blob);
@@ -38,30 +75,36 @@ export function ExportResults({ event: e }: { event: Competition }) {
       live = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [e, page]);
+  }, [e, page, clan]);
   return (
-    <div className="export">
+    <ImagePreview
+      title="Vista previa de resultados"
+      src={output?.url}
+      onClose={close}
+      error={error}
+    >
       {pages > 1 && (
-        <label>
-          Imagen{" "}
-          <select
-            value={page}
-            onChange={(ev) => choose(Number(ev.target.value))}
-          >
-            {Array.from({ length: pages }, (_, i) => (
-              <option key={i} value={i}>
-                {i + 1} de {pages} · Lugares {i * perPage + 1}–
-                {Math.min(e.awards.length, (i + 1) * perPage)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <select
+          aria-label="Imagen de resultados"
+          value={page}
+          onChange={(ev) => {
+            set(undefined);
+            choose(Number(ev.target.value));
+          }}
+        >
+          {Array.from({ length: pages }, (_, i) => (
+            <option key={i} value={i}>
+              {i + 1} de {pages} · Lugares {i * perPage + 1}–
+              {Math.min(e.awards.length, (i + 1) * perPage)}
+            </option>
+          ))}
+        </select>
       )}
-      {output ? (
-        <>
+      {output && (
+        <div className="previewActions">
           <Action href={output.url} download={output.file.name}>
             <Download />
-            Descargar imagen
+            Descargar
           </Action>
           {navigator.canShare?.({ files: [output.file] }) && (
             <Action
@@ -81,11 +124,11 @@ export function ExportResults({ event: e }: { event: Competition }) {
               Compartir
             </Action>
           )}
-        </>
-      ) : (
-        !error && <small>Preparando imagen…</small>
+        </div>
       )}
-      {error && <small role="alert">{error}</small>}
-    </div>
+      {output && !navigator.canShare?.({ files: [output.file] }) && (
+        <small>Descarga el PNG para enviarlo por WhatsApp.</small>
+      )}
+    </ImagePreview>
   );
 }

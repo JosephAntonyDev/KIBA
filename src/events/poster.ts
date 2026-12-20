@@ -1,3 +1,4 @@
+import type { Clan } from "../community/account";
 import { formats, type Competition } from "./model";
 import { coverUrl } from "./manage";
 import { gameFor } from "../games/library";
@@ -11,16 +12,21 @@ async function image(src: string) {
   await img.decode();
   return img;
 }
-export async function poster(e: Competition, page: number) {
+export async function poster(
+  e: Competition,
+  page: number,
+  clan?: Pick<Clan, "name" | "logo">,
+) {
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
   canvas.height = 1350;
   const ctx = canvas.getContext("2d")!;
   const game = gameFor(e.game);
-  const [art, logo, icon] = await Promise.all([
+  const [art, logo, icon, emblem] = await Promise.all([
     image(coverUrl(e.cover)),
     image("/kiba.svg"),
     image(game?.image ?? "/kiba.svg"),
+    clan?.logo ? image(coverUrl(clan.logo)).catch(() => null) : null,
     document.fonts.load(display(90)),
     document.fonts.load(body(32)),
   ]);
@@ -166,7 +172,16 @@ export async function poster(e: Competition, page: number) {
     );
   });
   box(60, 1248, 960, 2, 0, "#41414d");
-  label(e.clan || "KIBA · Arena de clanes", 60, 1308, body(27), "#d4d2db", 580);
+  const clanName = clan?.name ?? e.clan;
+  if (clanName) {
+    ctx.save();
+    box(60, 1264, 70, 70, 16, "#252530");
+    ctx.clip();
+    if (emblem) ctx.drawImage(emblem, 60, 1264, 70, 70);
+    else ctx.drawImage(logo, 68, 1274, 54, 50);
+    ctx.restore();
+    label(clanName, 150, 1310, body(34), "#fff", 510);
+  } else label("KIBA · Arena de clanes", 60, 1308, body(27), "#d4d2db", 580);
   ctx.textAlign = "right";
   label(
     pages > 1

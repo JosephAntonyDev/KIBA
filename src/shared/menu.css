@@ -146,8 +146,7 @@ main:has(.identity) {
   font-size: 26px;
   color: white;
 }
-.shortcuts svg,
-.myEvents .spread a {
+.shortcuts svg {
   color: var(--orange);
 }
 .myEvents > a {

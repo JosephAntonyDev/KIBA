@@ -1,3 +1,5 @@
+import { Expand } from "lucide-react";
+import { ImagePreview } from "../shared/ImagePreview";
 import { useState } from "react";
 import { coverUrl } from "./manage";
 const covers = {
@@ -35,6 +37,7 @@ export function CoverPicker({
   label?: string;
   logo?: boolean;
 }) {
+  const [preview, show] = useState(false);
   const [value, pick] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [error, warn] = useState(false);
@@ -42,11 +45,26 @@ export function CoverPicker({
     <fieldset className={logo ? "covers logoPicker" : "covers"} disabled={busy}>
       <legend>{label}</legend>
       <input type="hidden" name={logo ? "logo" : "cover"} value={value} />
-      <img
-        className="sample"
-        src={coverUrl(value)}
-        alt={"Vista previa · " + label}
-      />
+      <button
+        type="button"
+        className="expandSample"
+        aria-label={"Ampliar " + label}
+        onClick={() => show(true)}
+      >
+        <img
+          className="sample"
+          src={coverUrl(value)}
+          alt={"Vista previa · " + label}
+        />
+        <Expand />
+      </button>
+      {preview && (
+        <ImagePreview
+          title={label}
+          src={coverUrl(value)}
+          onClose={() => show(false)}
+        />
+      )}
       <div>
         {Object.entries(
           logo

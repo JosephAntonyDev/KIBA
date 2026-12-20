@@ -1,3 +1,4 @@
+import { EventClan } from "./events/EventClan";
 import { Edit } from "./events/Edit";
 import { coverUrl } from "./events/manage";
 import { Pencil } from "lucide-react";
@@ -71,6 +72,9 @@ function App({ store }: { store: EventStore }) {
   const e = ["evento", "editar", "participantes"].includes(page)
     ? events.find((e) => e.id === id)
     : undefined;
+  const clan =
+    e &&
+    user.clans.find((c) => (e.clanId ? c.id === e.clanId : c.name === e.clan));
   function save(next: Competition) {
     return persist(updateEvents(events, next));
   }
@@ -163,7 +167,7 @@ function App({ store }: { store: EventStore }) {
               <div>
                 <Status event={e} />
                 <h2>{e.title}</h2>
-                <Meta event={e} hideCount />
+                <Meta event={clan ? { ...e, clan: clan.name } : e} hideCount />
               </div>
               <a href={"#participantes/" + e.id}>
                 <Users />
@@ -171,16 +175,18 @@ function App({ store }: { store: EventStore }) {
                 <ChevronRight />
               </a>
             </section>
-            {e.format === "wheel" ? (
-              <Wheel
-                audible={user.sound}
-                event={e}
-                save={save}
-                random={random32}
-              />
-            ) : (
-              <Board audible={user.sound} event={e} save={save} />
-            )}
+            <EventClan.Provider value={clan}>
+              {e.format === "wheel" ? (
+                <Wheel
+                  audible={user.sound}
+                  event={e}
+                  save={save}
+                  random={random32}
+                />
+              ) : (
+                <Board audible={user.sound} event={e} save={save} />
+              )}
+            </EventClan.Provider>
           </>
         ) : (
           <Home events={events} page={id ? "inicio" : page || "inicio"} />

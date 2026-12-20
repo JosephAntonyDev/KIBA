@@ -48,6 +48,7 @@ export function Create({
             game = read("game"),
             qualifiers = Number(read("count"));
           const prizes = data.getAll("prize").map((p) => String(p).trim());
+          const clan = clans.find((c) => c.id === read("clan"));
           const draft = {
             title,
             game,
@@ -55,7 +56,8 @@ export function Create({
             players,
             prizes,
             qualifiers,
-            clan: clans.find((c) => c.id === read("clan"))?.name,
+            clan: clan?.name,
+            clanId: clan?.id,
           };
           const issue = validate(draft);
           if (issue) return warn(issue);

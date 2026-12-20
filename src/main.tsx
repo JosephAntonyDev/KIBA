@@ -6,15 +6,19 @@ import { Participants } from "./events/Participants";
 import { Users, ChevronRight } from "lucide-react";
 import { Profile } from "./community/Profile";
 import { Clans } from "./community/Clans";
-import {
-  loadProfile,
-  storeProfile,
-  type Profile as User,
-} from "./community/account";
+
+import { firebase } from "./auth/firebase";
+import { Gate, Loading } from "./auth/Gate";
+import type { Session } from "./auth/ports";
+import { apiClient } from "./shared/http";
+import { eventApi } from "./events/api";
+import { communityApi } from "./community/api";
+import { useWorkspace } from "./workspace/useWorkspace";
+import { useMemo } from "react";
+import type { Command } from "./events/repository";
 import { Catalog } from "./games/Catalog";
 import { SoundButton } from "./shared/SoundButton";
 import { useEffect, useState } from "react";
-import { updateEvents } from "./events/application";
 import { createRoot } from "react-dom/client";
 import { Header } from "./shared/Header";
 import { Back, Meta, Status } from "./shared/ui";
@@ -23,8 +27,6 @@ import { Create } from "./events/Create";
 import { History } from "./events/History";
 import { Board } from "./tournament/Board";
 import { Wheel } from "./raffle/Wheel";
-import { browserStore, random32 } from "./events/browser";
-import type { Competition, EventStore } from "./events/model";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource/barlow-condensed/latin-900-italic.css";
 import "@fontsource/barlow-condensed/latin-800-italic.css";
@@ -41,9 +43,21 @@ import "./raffle/wheel.css";
 import "./events/participants.css";
 import "./shared/action.css";
 import { Action } from "./shared/Action";
-function App({ store }: { store: EventStore }) {
-  const [events, update] = useState(() => store.load());
-  const [error, warn] = useState(false);
+function App({ session }: { session: Session }) {
+  const stores = useMemo(() => {
+    const http = apiClient(session, import.meta.env.DEV ? "/v1" : undefined);
+    return { events: eventApi(http), community: communityApi(http) };
+  }, [session]);
+  const workspace = useWorkspace(stores);
+  const [logoutError, setLogoutError] = useState("");
+  async function logout() {
+    try {
+      await firebase.logout();
+      location.hash = "inicio";
+    } catch {
+      setLogoutError("No se pudo cerrar la sesión. Intenta de nuevo.");
+    }
+  }
   const [route, go] = useState(location.hash);
   useEffect(() => {
     function change() {
@@ -53,21 +67,11 @@ function App({ store }: { store: EventStore }) {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
-  const [user, setUser] = useState(loadProfile);
-  const account = {
-    user,
-    update: (next: User) => {
-      try {
-        storeProfile(next);
-        setUser(next);
-        warn(false);
-        return true;
-      } catch {
-        warn(true);
-        return false;
-      }
-    },
-  };
+  if (!workspace.user)
+    return <Loading error={logoutError || workspace.error} logout={logout} />;
+  const { user, events, update, busy } = workspace;
+  const account = { user, update };
+  const error = workspace.error || logoutError;
   const [page = "inicio", id, clanId] = route.slice(1).split("/");
   const e = ["evento", "editar", "participantes"].includes(page)
     ? events.find((e) => e.id === id)
@@ -75,20 +79,7 @@ function App({ store }: { store: EventStore }) {
   const clan =
     e &&
     user.clans.find((c) => (e.clanId ? c.id === e.clanId : c.name === e.clan));
-  function save(next: Competition) {
-    return persist(updateEvents(events, next));
-  }
-  function persist(data: Competition[]) {
-    try {
-      store.save(data);
-      update(data);
-      warn(false);
-      return true;
-    } catch {
-      warn(true);
-      return false;
-    }
-  }
+  const save = (command: Command) => workspace.save(id, command);
   return (
     <div
       style={
@@ -104,12 +95,28 @@ function App({ store }: { store: EventStore }) {
           e ? (e.format === "wheel" ? "sorteos" : "torneos") : page || "inicio"
         }
       />
-      <main className={e ? "wrap arena" : "wrap"} key={route}>
-        {error && (
-          <strong role="alert">
-            No se pudo guardar. Revisa el almacenamiento del navegador.
-          </strong>
-        )}
+      {error ? (
+        <div className="syncNotice" role="alert">
+          {error}
+          <button onClick={() => location.reload()}>Actualizar</button>
+          <button
+            aria-label="Cerrar aviso"
+            onClick={() => {
+              workspace.dismiss();
+              setLogoutError("");
+            }}
+          >
+            ×
+          </button>
+        </div>
+      ) : (
+        busy && (
+          <div className="syncNotice" role="status">
+            Guardando…
+          </div>
+        )
+      )}
+      <main inert={busy} className={e ? "wrap arena" : "wrap"} key={route}>
         {page === "ajustes" ? (
           <>
             <Back profile />
@@ -124,31 +131,30 @@ function App({ store }: { store: EventStore }) {
               </div>
             </section>
             <section className="panel">
-              <h3>Datos de prueba</h3>
-              <p>
-                Los eventos, clanes y preferencias se guardan en este navegador
-                hasta que se publique una versión nueva.
-              </p>
+              <h3>Mi cuenta</h3>
+              <small>{session.email}</small>
+              <Action variant="secondary" onClick={logout}>
+                Cerrar sesión
+              </Action>
             </section>
           </>
         ) : page === "juegos" ? (
           <Catalog {...account} />
         ) : page === "clanes" ? (
-          <Clans {...account} />
+          <Clans user={user} saveClan={workspace.saveClan} />
         ) : page === "perfil" ? (
           <Profile {...account} events={events} />
         ) : page === "crear" ? (
-          <Create save={save} clans={user.clans} initial={id} clanId={clanId} />
+          <Create
+            save={workspace.create}
+            clans={user.clans}
+            initial={id}
+            clanId={clanId}
+          />
         ) : page === "historial" ? (
           <History events={events} />
         ) : e && page === "editar" ? (
-          <Edit
-            event={e}
-            save={save}
-            remove={() =>
-              !!e.owned && persist(events.filter((x) => x.id !== e.id))
-            }
-          />
+          <Edit event={e} save={save} remove={() => workspace.remove(id)} />
         ) : e && page === "participantes" ? (
           <Participants event={e} save={save} />
         ) : e ? (
@@ -183,12 +189,7 @@ function App({ store }: { store: EventStore }) {
             </section>
             <EventClan.Provider value={clan}>
               {e.format === "wheel" ? (
-                <Wheel
-                  audible={user.sound}
-                  event={e}
-                  save={save}
-                  random={random32}
-                />
+                <Wheel audible={user.sound} event={e} save={save} />
               ) : (
                 <Board audible={user.sound} event={e} save={save} />
               )}
@@ -202,9 +203,8 @@ function App({ store }: { store: EventStore }) {
   );
 }
 const root = createRoot(document.getElementById("root")!);
-try {
-  browserStore.load();
-  root.render(<App store={browserStore} />);
-} catch {
-  root.render(<p>Activa el almacenamiento local y vuelve a cargar KIBA.</p>);
-}
+root.render(
+  <Gate identity={firebase}>
+    {(session) => <App key={session.uid} session={session} />}
+  </Gate>,
+);

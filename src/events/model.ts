@@ -22,11 +22,4 @@ export type Competition = {
   results: Record<string, string>;
   awards: Award[];
 };
-export interface EventStore {
-  load(): Competition[];
-  save(events: Competition[]): void;
-}
-export type Editor = {
-  event: Competition;
-  save: (event: Competition) => boolean;
-};
+export type Editor = {event:Competition;save:(command:import("./repository").Command)=>Promise<Competition|undefined>};

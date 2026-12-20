@@ -70,11 +70,11 @@ export function Profile({
       {editing && (
         <form
           className="panel"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
             const data = new FormData(e.currentTarget);
             if (
-              update({
+              await update({
                 ...user,
                 alias: String(data.get("alias")).trim() || user.alias,
                 bio: String(data.get("bio")).trim(),

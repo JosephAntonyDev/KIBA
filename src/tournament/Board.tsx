@@ -4,7 +4,7 @@ import { Bracket } from "./Bracket";
 import { Fixtures } from "./Fixtures";
 import { Check, Undo2 } from "lucide-react";
 import type { Editor } from "../events/model";
-import { tournament, record } from "./application";
+import { tournament } from "./application";
 import type { Game } from "./domain";
 export function Board({
   event: e,
@@ -21,9 +21,14 @@ export function Board({
             key={n}
             disabled={!!g.winner}
             className={g.winner === n ? "winner" : ""}
-            onClick={() => {
-              const next = record(e, g.id, n);
-              if (save(next)) {
+            onClick={async () => {
+              if (audible) sound("prepare");
+              const next = await save({
+                kind: "results",
+                matchId: g.id,
+                winner: n,
+              });
+              if (next) {
                 if (audible) sound(next.awards.length ? "win" : "pick");
                 if (next.awards.length) window.scrollTo(0, 0);
               }
@@ -48,13 +53,7 @@ export function Board({
               : "Toca un duelo para elegir al ganador."}
         </p>
         {last && (
-          <button
-            onClick={() => {
-              const results = { ...e.results };
-              delete results[last];
-              save({ ...e, results, awards: [] });
-            }}
-          >
+          <button onClick={() => save({ kind: "undo" })}>
             <Undo2 />
             Deshacer último resultado
           </button>

@@ -18,7 +18,15 @@ import { formats, type Competition } from "./model";
 import { Status, Type, Meta, status } from "../shared/ui";
 function Featured({ event: e }: { event: Competition }) {
   return (
-    <section className="hero">
+    <section
+      className="hero"
+      style={{
+        backgroundImage:
+          "linear-gradient(90deg,#08090be6,transparent 90%),url(" +
+          coverUrl(e.cover) +
+          ")",
+      }}
+    >
       <div className="line">
         <b>
           <Star fill="currentColor" />
@@ -29,7 +37,7 @@ function Featured({ event: e }: { event: Competition }) {
       <h1>{e.title}</h1>
       <Meta event={e} />
       <Action href={"#evento/" + e.id}>
-        Ver torneo <ArrowRight />
+        {e.format === "wheel" ? "Ver sorteo" : "Ver torneo"} <ArrowRight />
       </Action>
     </section>
   );
@@ -85,10 +93,23 @@ export function Home({
   const [filter, setFilter] = useState("Todos los estados");
   const [list, setList] = useState(false);
   const home = page === "inicio";
-  const featured = events.find((e) => e.id === "ronin");
+  const featured =
+    events.length > 1
+      ? events.find((e) => status(e) !== "Finalizado")
+      : undefined;
   const normalize = (s: string) =>
     s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
   const filtering = !!query.trim() || filter !== "Todos los estados";
+  if (home && !events.length)
+    return (
+      <section className="hero">
+        <h1>Tu primera competencia</h1>
+        <p style={{ color: "white" }}>Invita a tu clan a un torneo o sorteo.</p>
+        <Action href="#crear">
+          Crear evento <ArrowRight />
+        </Action>
+      </section>
+    );
   const visible = events
     .filter((e) =>
       home
@@ -149,19 +170,22 @@ export function Home({
           <Card key={e.id} event={e} />
         ))}
       </div>
-      {!visible.length && (
-        <p>
-          Sin eventos que coincidan.{" "}
-          <button
-            onClick={() => {
-              setQuery("");
-              setFilter("Todos los estados");
-            }}
-          >
-            Limpiar filtros
-          </button>
-        </p>
-      )}
+      {!visible.length &&
+        (filtering ? (
+          <p>
+            Sin eventos que coincidan.{" "}
+            <button
+              onClick={() => {
+                setQuery("");
+                setFilter("Todos los estados");
+              }}
+            >
+              Limpiar filtros
+            </button>
+          </p>
+        ) : (
+          <p>Aún no hay eventos en esta sección.</p>
+        ))}
     </>
   );
 }

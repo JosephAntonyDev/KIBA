@@ -8,8 +8,9 @@ export function SoundButton({ user, update }: Account) {
       aria-label="Sonido"
       aria-pressed={user.sound}
       title={user.sound ? "Silenciar" : "Activar sonido"}
-      onClick={() => {
-        if (update({ ...user, sound: !user.sound }))
+      onClick={async () => {
+        if (!user.sound) sound("prepare");
+        if (await update({ ...user, sound: !user.sound }))
           sound(user.sound ? "mute" : "pick");
       }}
     >

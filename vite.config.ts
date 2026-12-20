@@ -1,8 +1,11 @@
 import { defineConfig } from "vite";
-export default defineConfig(({ command }) => ({
-  define: {
-    "import.meta.env.VITE_KIBA_BUILD": JSON.stringify(
-      command === "build" ? "kiba." + Date.now() : "kiba.dev",
-    ),
+export default defineConfig({
+  server: {
+    proxy: {
+      "/v1": {
+        target: "https://kiba-api.josephantonydev.workers.dev",
+        changeOrigin: true,
+      },
+    },
   },
-}));
+});

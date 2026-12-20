@@ -6,14 +6,14 @@ import { RotateCcw, Trash2 } from "lucide-react";
 import { GamePicker } from "../games/Catalog";
 import { Places } from "./Places";
 import { CoverPicker } from "./CoverPicker";
-import { editEvent, resetEvent } from "./manage";
+import { editEvent } from "./manage";
 import type { Editor } from "./model";
 import "./edit.css";
 export function Edit({
   event: e,
   save,
   remove,
-}: Editor & { remove: () => boolean }) {
+}: Editor & { remove: () => Promise<boolean | undefined> }) {
   const [places, place] = useState(e.prizes.length);
   const [deleting, set] = useState(false);
   const [error, warn] = useState("");
@@ -28,7 +28,7 @@ export function Edit({
       <h2>Editar evento</h2>
       <form
         className="panel"
-        onSubmit={(ev) => {
+        onSubmit={async (ev) => {
           ev.preventDefault();
           const data = new FormData(ev.currentTarget);
           const read = (key: string) => String(data.get(key)).trim();
@@ -40,8 +40,7 @@ export function Edit({
               plan: started ? e.plan : readPlan(data),
               prizes: data.getAll("prize").map((p) => String(p).trim()),
             });
-            if (save(next)) location.hash = back;
-            else warn("No se pudo guardar. Prueba con una imagen más pequeña.");
+            if (await save({ kind: "edit", event: next })) location.hash = back;
           } catch (err) {
             warn((err as Error).message);
           }
@@ -120,9 +119,9 @@ export function Edit({
         <div className="line">
           <button onClick={() => dialog.current?.close()}>Cancelar</button>
           <Action
-            onClick={() => {
+            onClick={async () => {
               dialog.current?.close();
-              if (deleting ? remove() : save(resetEvent(e)))
+              if (deleting ? await remove() : await save({ kind: "reset" }))
                 location.hash = deleting ? "inicio" : back;
             }}
           >

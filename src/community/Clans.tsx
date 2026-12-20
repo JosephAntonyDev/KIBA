@@ -6,7 +6,12 @@ import { Action } from "../shared/Action";
 import { useState } from "react";
 import { Pencil, Plus, Users } from "lucide-react";
 import { parseNames, validNames, type Account, type Clan } from "./account";
-export function Clans({ user, update }: Account) {
+export function Clans({
+  user,
+  saveClan,
+}: Pick<Account, "user"> & {
+  saveClan: (clan: Clan) => Promise<boolean | undefined>;
+}) {
   const [draft, set] = useState<Clan>();
   const [error, warn] = useState("");
   if (draft)
@@ -15,7 +20,7 @@ export function Clans({ user, update }: Account) {
         <h2>{draft.id ? "Editar clan" : "Nuevo clan"}</h2>
         <form
           className="panel"
-          onSubmit={(event) => {
+          onSubmit={async (event) => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
             const name = String(data.get("name")).trim();
@@ -38,21 +43,9 @@ export function Clans({ user, update }: Account) {
               members,
               cover: preset(covers, data.get("cover"), "dragon"),
               logo: preset(logos, data.get("logo"), "kiba"),
-              id: draft.id || crypto.randomUUID(),
+              id: draft.id,
             };
-            if (
-              update({
-                ...user,
-                clans: draft.id
-                  ? user.clans.map((c) => (c.id === draft.id ? clan : c))
-                  : [clan, ...user.clans],
-              })
-            )
-              set(undefined);
-            else
-              warn(
-                "No se pudo guardar. Revisa el espacio disponible en tu navegador.",
-              );
+            if (await saveClan(clan)) set(undefined);
           }}
         >
           <label>

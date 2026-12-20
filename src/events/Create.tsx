@@ -6,7 +6,7 @@ import { GamePicker } from "../games/Catalog";
 import { Roster } from "../community/Roster";
 import { parseNames, type Clan } from "../community/account";
 import { Places } from "./Places";
-import { create, validate, defaultCover } from "./application";
+import { type Draft, validate, defaultCover } from "./application";
 import { useState } from "react";
 import { Gift, Trophy } from "lucide-react";
 import { formats, type Competition, type Format } from "./model";
@@ -28,7 +28,7 @@ export function Create({
   clans: Clan[];
   initial?: string;
   clanId?: string;
-  save: (e: Competition) => boolean;
+  save: (e: Draft) => Promise<Competition|undefined>;
 }) {
   const [qualified, qualify] = useState(2);
   const [places, place] = useState(1);
@@ -46,7 +46,7 @@ export function Create({
       <form
         className="panel"
         onChange={() => warn("")}
-        onSubmit={(ev) => {
+        onSubmit={async (ev) => {
           ev.preventDefault();
           const data = new FormData(ev.currentTarget);
           const read = (key: string) => String(data.get(key) ?? "").trim();
@@ -69,8 +69,8 @@ export function Create({
           };
           const issue = validate(draft);
           if (issue) return warn(issue);
-          const event = create(draft, crypto.randomUUID());
-          if (save(event)) location.hash = "evento/" + event.id;
+          const event = await save(draft);
+          if (event) location.hash = "evento/" + event.id;
         }}
       >
         <div className="pair">

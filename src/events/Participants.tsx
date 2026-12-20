@@ -148,16 +148,14 @@ export function Participants({ event: e, save }: Editor) {
         <form
           key={action.kind + ("name" in action ? action.name : "")}
           className="personForm"
-          onSubmit={(ev) => {
+          onSubmit={async (ev) => {
             ev.preventDefault();
             try {
-              const next = changePlayer(
-                e,
-                action,
-                String(new FormData(ev.currentTarget).get("name") ?? ""),
-              );
-              if (save(next)) {
-                ev.currentTarget.reset();
+              const form = ev.currentTarget;
+              const input = String(new FormData(form).get("name") ?? "");
+              changePlayer(e, action, input);
+              if (await save({ kind: "participants", action, input })) {
+                form.reset();
                 search("");
                 modal.current?.close();
               } else warn("No se pudo guardar.");

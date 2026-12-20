@@ -1,0 +1,11 @@
+{
+  "name": "kiba",
+  "account_id": "3a13b7dd02dafd9825e6338ee77903ce",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+  },
+}

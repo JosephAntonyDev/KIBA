@@ -13,7 +13,7 @@ function note(hz: number, delay: number, duration: number, volume: number) {
   osc.start(t);
   osc.stop(t + duration + 0.01);
 }
-export function sound(effect: "spin" | "win" | "pick" | "mute") {
+export function sound(effect: "spin" | "win" | "pick" | "mute" | "prepare") {
   try {
     if (effect === "mute") {
       void context?.close();
@@ -22,6 +22,7 @@ export function sound(effect: "spin" | "win" | "pick" | "mute") {
     }
     context ??= new AudioContext();
     if (context.state === "suspended") void context.resume().catch(() => {});
+    if (effect === "prepare") return;
     if (effect === "spin") {
       // A soft pentatonic pulse slows with the wheel.
       let delay = 0;

@@ -1,19 +1,14 @@
 import { Action } from "../shared/Action";
 import { useRef, useState, useEffect } from "react";
 import { RotateCw, Gift } from "lucide-react";
-import { draw, eligible, type RandomSource } from "./application";
+import { eligible } from "./application";
 import type { Editor } from "../events/model";
 import { complete } from "../shared/ui";
 import { Results } from "../shared/Results";
 import { sound } from "../shared/audio";
 import { Preview } from "../events/Participants";
 import { Disc } from "./Disc";
-export function Wheel({
-  event,
-  save,
-  random,
-  audible,
-}: Editor & { random: RandomSource; audible: boolean }) {
+export function Wheel({ event, save, audible }: Editor & { audible: boolean }) {
   const [snapshot, hold] = useState<typeof event | null>(null);
   const disk = useRef<SVGSVGElement>(null);
   const e = snapshot ?? event;
@@ -30,15 +25,20 @@ export function Wheel({
     },
     [],
   );
-  function spin() {
+  async function spin() {
     if (snapshot || finished || !disk.current) return;
-    const result = draw(e, random);
-    if (!save(result.event)) return;
+    if (audible) sound("prepare");
     hold(e);
+    const result = await save({ kind: "draw" });
+    if (!result || !disk.current) {
+      hold(null);
+      return;
+    }
+    const index = pool.indexOf(result.awards[e.awards.length].name);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const duration = reduced ? 0 : 3600;
     if (audible) sound(reduced ? "win" : "spin");
-    const degrees = 1800 - ((result.index + 0.5) * 360) / pool.length;
+    const degrees = 1800 - ((index + 0.5) * 360) / pool.length;
     disk.current.animate(
       [
         { transform: "rotate(0deg)" },

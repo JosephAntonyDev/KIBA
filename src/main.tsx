@@ -102,7 +102,7 @@ function App({ store }: { store: EventStore }) {
         )}
         {page === "ajustes" ? (
           <>
-            <Back />
+            <Back profile />
             <h2>Ajustes</h2>
             <section className="panel">
               <div className="spread">

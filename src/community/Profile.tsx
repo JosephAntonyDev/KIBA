@@ -43,10 +43,10 @@ export function Profile({
             <Pencil />
             {editing ? "Cancelar" : "Editar perfil"}
           </button>
-          <a href="#ajustes" className="prefs">
+          <Action href="#ajustes" className="prefs" variant="secondary">
             <Settings />
             Ajustes
-          </a>
+          </Action>
         </div>
       </section>
       {editing && (

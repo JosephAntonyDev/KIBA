@@ -16,15 +16,25 @@ export function Action({
   return <button {...props} className={style} />;
 }
 
-export function Back({ eventId }: { eventId?: string }) {
+export function Back({
+  eventId,
+  profile = false,
+}: {
+  eventId?: string;
+  profile?: boolean;
+}) {
   return (
     <Action
       className="back"
       variant="secondary"
-      href={eventId ? "#evento/" + eventId : "#inicio"}
+      href={profile ? "#perfil" : eventId ? "#evento/" + eventId : "#inicio"}
     >
       <ArrowLeft />
-      {eventId ? "Volver al evento" : "Volver al inicio"}
+      {profile
+        ? "Volver a mi perfil"
+        : eventId
+          ? "Volver al evento"
+          : "Volver al inicio"}
     </Action>
   );
 }

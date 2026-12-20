@@ -6,6 +6,8 @@ import {
   Trophy,
   Users,
   Gamepad2,
+  Globe2,
+  LockKeyhole,
 } from "lucide-react";
 import { formats, type Competition } from "../events/model";
 export { Back } from "./Action";
@@ -76,6 +78,21 @@ export function Meta({
       )}
       <span>{formats[e.format]}</span>
       {e.clan && <span>{e.clan}</span>}
+      {e.owned && hideCount && (
+        <span>
+          {e.visibility === "public" ? (
+            <>
+              <Globe2 />
+              Público
+            </>
+          ) : (
+            <>
+              <LockKeyhole />
+              Privado
+            </>
+          )}
+        </span>
+      )}
     </div>
   );
 }

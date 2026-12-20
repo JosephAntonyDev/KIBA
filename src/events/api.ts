@@ -11,12 +11,13 @@ export function eventApi(http: Http): Events {
       const url = "/events/" + id;
       switch (command.kind) {
         case "edit": {
-          const { title, prizes, game, cover, plan } = command.event;
+          const { title, prizes, game, cover, visibility, plan } = command.event;
           return http(url, "PUT", {
             title,
             prizes,
             game,
             cover,
+            visibility,
             plan,
             revision,
           });

@@ -14,7 +14,7 @@ const steps = [
   {
     icon: Radio,
     title: "Comparte en vivo",
-    text: "Envía el enlace por WhatsApp. Tu clan sigue los resultados sin iniciar sesión y solo tú controlas el evento.",
+    text: "Publica el evento en Explorar o déjalo privado y pasa el enlace por WhatsApp. Tu clan lo sigue sin iniciar sesión.",
   },
 ];
 export function Guide() {

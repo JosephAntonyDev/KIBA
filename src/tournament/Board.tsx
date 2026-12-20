@@ -10,10 +10,8 @@ export function Board({
   event: e,
   save,
   audible,
-  example,
 }: Pick<Editor, "event"> & {
   save?: Editor["save"];
-  example?: boolean;
   audible: boolean;
 }) {
   const { league, rounds, podium } = tournament(e);
@@ -55,9 +53,7 @@ export function Board({
           {podium.length
             ? "Resultados finales"
             : !save
-              ? example
-                ? "Consulta los cruces y los resultados de ejemplo."
-                : "Sigue los duelos y resultados en vivo."
+              ? "Sigue los duelos y resultados en vivo."
               : league && !league.done
                 ? "Toca el nombre de quien ganó cada duelo."
                 : "Toca un duelo para elegir al ganador."}

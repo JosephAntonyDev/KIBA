@@ -1,11 +1,12 @@
 import { useEffect, useState, useRef } from "react";
-import { ArrowRight, Plus, LogIn, Menu, X, ArrowUp } from "lucide-react";
+import { ArrowRight, Plus, LogIn, Menu, X } from "lucide-react";
 import { Action } from "../shared/Action";
 import type { Identity } from "../auth/ports";
-import { Examples } from "./Showcase";
+import { Footer } from "./Footer";
+import { Showcase } from "./Showcase";
 import { Guide } from "./Guide";
 import "./landing.css";
-import "./examples.css";
+import "./showcase.css";
 
 const links = [
   ["portada", "Inicio"],
@@ -94,57 +95,57 @@ export function Landing({
 }) {
   const section = page || "portada";
   useEffect(() => {
-    const target = document.getElementById(section);
+    const target = document.getElementById(
+      section === "explorar" ? "portada" : section,
+    );
     target?.scrollIntoView({ block: "start" });
-    if (section !== "portada") target?.focus({ preventScroll: true });
+    if (section === "guia") target?.focus({ preventScroll: true });
   }, [section, filter]);
   return (
-    <div className="welcome" id="portada">
+    <div className="welcome" id="portada" tabIndex={-1}>
       <Navigation identity={identity} section={section} />
       <main>
-        <section className="welcomeHero">
-          <img
-            src="/ronin.webp"
-            srcSet="/ronin-small.webp 1152w, /ronin.webp 2172w"
-            sizes="(max-width: 760px) min(100vw, 380px), (max-width: 1100px) 1120px, 120vw"
-            alt=""
-            fetchPriority="high"
-            width="2172"
-            height="724"
-          />
-          <div className="wrap">
-            <h1>
-              Tu clan.
-              <br />
-              <em>Tu arena.</em>
-            </h1>
-            <p>
-              Organiza torneos y sorteos para hasta 50 jugadores. Comparte los
-              resultados en vivo con tu clan.
-            </p>
-            <div>
-              <Action href="#explorar/torneos">
-                Ver torneos <ArrowRight />
-              </Action>
-              <Action variant="secondary" href="#crear">
-                <Plus />
-                Crear evento
-              </Action>
-            </div>
-          </div>
-        </section>
-        <Examples filter={filter} />
-        <Guide />
+        {section === "explorar" ? (
+          <Showcase key={filter} filter={filter} />
+        ) : (
+          <>
+            <section className="welcomeHero">
+              <img
+                src="/ronin.webp"
+                srcSet="/ronin-small.webp 1152w, /ronin.webp 2172w"
+                sizes="(max-width: 760px) min(100vw, 380px), (max-width: 1100px) 1120px, 120vw"
+                alt=""
+                fetchPriority="high"
+                width="2172"
+                height="724"
+              />
+              <div className="wrap">
+                <h1>
+                  Tu clan.
+                  <br />
+                  <em>Tu arena.</em>
+                </h1>
+                <p>
+                  Organiza torneos y sorteos para hasta 50 jugadores. Comparte
+                  los resultados en vivo con tu clan.
+                </p>
+                <div>
+                  <Action href="#explorar/torneos">
+                    Ver torneos <ArrowRight />
+                  </Action>
+                  <Action variant="secondary" href="#crear">
+                    <Plus />
+                    Crear evento
+                  </Action>
+                </div>
+              </div>
+            </section>
+            <Showcase key="recent" filter="todos" preview />
+            <Guide />
+          </>
+        )}
       </main>
-      <footer className="wrap">
-        <a className="brand" href="#portada">
-          <img src="/kiba.svg" width="30" height="28" alt="" />
-          KIBA
-        </a>
-        <a href="#portada">
-          Volver arriba <ArrowUp />
-        </a>
-      </footer>
+      <Footer />
     </div>
   );
 }

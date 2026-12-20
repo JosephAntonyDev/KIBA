@@ -1,3 +1,4 @@
+import { Visibility, readVisibility } from "./Visibility";
 import { CoverPicker } from "./CoverPicker";
 import { LeagueOptions } from "../tournament/LeagueOptions";
 import { readPlan } from "../tournament/schedule";
@@ -28,7 +29,7 @@ export function Create({
   clans: Clan[];
   initial?: string;
   clanId?: string;
-  save: (e: Draft) => Promise<Competition|undefined>;
+  save: (e: Draft) => Promise<Competition | undefined>;
 }) {
   const [qualified, qualify] = useState(2);
   const [places, place] = useState(1);
@@ -57,6 +58,7 @@ export function Create({
           const clan = clans.find((c) => c.id === read("clan"));
           const draft = {
             title,
+            visibility: readVisibility(data),
             cover: read("cover"),
             game,
             format,
@@ -124,6 +126,7 @@ export function Create({
             places={places}
           />
         )}
+        <Visibility />
         <details>
           <summary>Portada del evento</summary>
           <CoverPicker initial={defaultCover(format)} />

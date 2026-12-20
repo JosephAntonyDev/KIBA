@@ -5,6 +5,7 @@ import {
   X,
   Settings,
   House,
+  Compass,
   Trophy,
   Gift,
   History,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 const links = [
   ["Inicio", House],
+  ["Explorar", Compass],
   ["Torneos", Trophy],
   ["Sorteos", Gift],
   ["Juegos", Gamepad2],

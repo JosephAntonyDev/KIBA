@@ -1,0 +1,50 @@
+import {
+  ArrowUpRight,
+  Users,
+  Gamepad2,
+  Trophy,
+  ChartNoAxesColumn,
+  Gift,
+} from "lucide-react";
+import { coverUrl } from "../events/manage";
+import { formats } from "../events/model";
+import { gameFor } from "../games/library";
+import type { Listing } from "./directory";
+
+export function EventTile({ item: e }: { item: Listing }) {
+  const Icon =
+    e.format === "wheel"
+      ? Gift
+      : e.format === "cup"
+        ? Trophy
+        : ChartNoAxesColumn;
+  return (
+    <a className="eventTile" href={"#ver/" + e.id}>
+      <img
+        src={coverUrl(e.cover)}
+        alt=""
+        width="1100"
+        height="238"
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="formatLabel">
+        <Icon />
+        {formats[e.format]}
+      </div>
+      <div className="tileInfo">
+        <strong data-status={e.status}>{e.status}</strong>
+        <h3>{e.title}</h3>
+        <span>
+          <Gamepad2 />
+          {gameFor(e.game)?.name ?? e.game}
+        </span>
+        <span>
+          <Users />
+          {e.playerCount}
+        </span>
+      </div>
+      <ArrowUpRight aria-hidden="true" />
+    </a>
+  );
+}

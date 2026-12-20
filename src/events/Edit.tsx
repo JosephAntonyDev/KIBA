@@ -1,3 +1,4 @@
+import { Visibility, readVisibility } from "./Visibility";
 import { LeagueOptions } from "../tournament/LeagueOptions";
 import { readPlan } from "../tournament/schedule";
 import { Action, Back } from "../shared/Action";
@@ -35,6 +36,7 @@ export function Edit({
           try {
             const next = editEvent(e, {
               title: read("title"),
+              visibility: readVisibility(data),
               game: read("game"),
               cover: read("cover"),
               plan: started ? e.plan : readPlan(data),
@@ -58,6 +60,7 @@ export function Edit({
           </label>
           <GamePicker initial={e.game} />
         </div>
+        <Visibility initial={e.visibility} />
         <CoverPicker initial={e.cover} />
         {!started && (e.format === "mixed" || e.format === "league") && (
           <LeagueOptions

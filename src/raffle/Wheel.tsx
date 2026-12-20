@@ -12,13 +12,11 @@ export function Wheel({
   event,
   save,
   audible,
-  example,
   participants = "#participantes/" + event.id,
 }: Pick<Editor, "event"> & {
   save?: Editor["save"];
   audible: boolean;
   participants?: string;
-  example?: boolean;
 }) {
   const [snapshot, hold] = useState<typeof event | null>(null);
   const disk = useRef<SVGSVGElement>(null);
@@ -122,9 +120,7 @@ export function Wheel({
             <p role="status">
               {snapshot
                 ? "Eligiendo ganador…"
-                : example
-                  ? "Ejemplo de un sorteo con tres premios"
-                  : "Esperando el giro del organizador"}
+                : "Esperando el giro del organizador"}
             </p>
           )}
           <a className="poolLink" href={participants}>

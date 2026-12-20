@@ -1,4 +1,7 @@
 .welcome {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   --accent: #ff702f;
   background: #0c0d10;
   color: #fafafa;
@@ -133,26 +136,8 @@
   box-shadow: 9px 0 #ff703055;
   margin: 4px 7px 0 4px;
 }
-.welcome footer {
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-block: 25px;
-}
-.welcome footer .brand {
-  font-size: 29px;
-}
-.welcome footer .brand img {
-  width: 30px;
-}
-.welcome footer a:last-child {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  font-size: 14px;
-  color: #ccc;
-  min-height: 44px;
+.welcome main {
+  flex: 1;
 }
 @media (max-width: 1024px) {
   .welcome .wrap {

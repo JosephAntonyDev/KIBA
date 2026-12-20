@@ -1,5 +1,4 @@
 import { Landing } from "./landing/Landing";
-import { exampleFor } from "./landing/examples";
 import { EventClan } from "./events/EventClan";
 import { Edit } from "./events/Edit";
 import { coverUrl } from "./events/manage";
@@ -175,7 +174,11 @@ function App({ session, route }: { session: Session; route: string }) {
                     <Pencil />
                     Editar evento
                   </Action>
-                  <Share links={stores.links(e.id)} title={e.title} />
+                  <Share
+                    listed={e.visibility === "public"}
+                    links={stores.links(e.id)}
+                    title={e.title}
+                  />
                 </div>
               )}
             </div>
@@ -208,19 +211,8 @@ function Router() {
   const [page, token, tab] = hash.slice(1).split("/");
   if (["", "portada", "explorar", "guia"].includes(page))
     return <Landing identity={firebase} page={page} filter={token ?? ""} />;
-  if (page === "ejemplo") {
-    const example = exampleFor(token);
-    if (!example)
-      return <Landing identity={firebase} page="explorar" filter="todos" />;
-    return (
-      <Spectator
-        key={hash}
-        token={token}
-        example={example}
-        roster={tab === "participantes"}
-      />
-    );
-  }
+  if (page === "ejemplo")
+    return <Landing identity={firebase} page="explorar" filter="todos" />;
   if (page === "ver")
     return (
       <Spectator

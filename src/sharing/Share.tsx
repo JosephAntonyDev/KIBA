@@ -5,7 +5,15 @@ import type { ShareLinks } from "./ports";
 import { watchUrl, whatsAppUrl } from "./api";
 import "./sharing.css";
 
-export function Share({ links, title }: { links: ShareLinks; title: string }) {
+export function Share({
+  listed,
+  links,
+  title,
+}: {
+  listed: boolean;
+  links: ShareLinks;
+  title: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const [url, set] = useState("");
@@ -61,8 +69,9 @@ export function Share({ links, title }: { links: ShareLinks; title: string }) {
         </div>
         <strong>{title}</strong>
         <p>
-          Cualquiera con el enlace podrá ver participantes, premios y resultados
-          en vivo sin iniciar sesión. Solo tú puedes hacer cambios.
+          {listed
+            ? "Este evento es público. Para quitarlo de Explorar, elige Privado en Editar evento. El enlace de Compartir seguirá activo hasta que lo desactives."
+            : "Solo quienes tengan el enlace podrán ver participantes, premios y resultados en vivo sin iniciar sesión. Solo tú puedes hacer cambios."}
         </p>
         {error && <p role="alert">{error}</p>}
         {busy ? (
@@ -92,8 +101,10 @@ export function Share({ links, title }: { links: ShareLinks; title: string }) {
             {confirm ? (
               <>
                 <p>
-                  Quienes estén viendo el evento perderán el acceso. Si vuelves
-                  a compartirlo, el enlace será distinto.
+                  Este enlace dejará de funcionar.{" "}
+                  {listed
+                    ? "El evento seguirá visible en Explorar."
+                    : "Si vuelves a compartirlo, el enlace será distinto."}
                 </p>
                 <div className="spread">
                   <button onClick={() => ask(false)}>Cancelar</button>

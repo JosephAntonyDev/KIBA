@@ -1,0 +1,59 @@
+.visibility {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.visibility legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+.visibility > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.visibility label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  align-content: start;
+  padding: 16px;
+  gap: 8px 10px;
+  background: #121318;
+  border: 1px solid #363640;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.visibility label:hover {
+  border-color: #72727e;
+}
+.visibility label:has(:checked) {
+  background: #30211d;
+  border-color: var(--orange);
+}
+.visibility label:has(:checked) svg,
+.visibility label:has(:checked) strong {
+  color: #ff9e69;
+}
+.visibility input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  accent-color: var(--orange);
+  margin: 0;
+  cursor: pointer;
+}
+.visibility small {
+  grid-column: 1/-1;
+  color: #c5c5ce;
+  line-height: 1.45;
+}
+@media (max-width: 600px) {
+  .visibility > div {
+    grid-template-columns: 1fr;
+  }
+  .visibility label {
+    padding: 13px 15px;
+  }
+}

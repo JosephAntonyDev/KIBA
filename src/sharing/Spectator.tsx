@@ -1,3 +1,4 @@
+import { Footer } from "../landing/Footer";
 import { useState, useEffect } from "react";
 import { Radio, ArrowLeft, Plus } from "lucide-react";
 import type { Competition } from "../events/model";
@@ -18,20 +19,18 @@ export function Spectator({
   token,
   subscribe,
   roster,
-  example,
 }: {
   token: string;
-  subscribe?: Subscribe;
-  example?: Competition;
+  subscribe: Subscribe;
   roster: boolean;
 }) {
-  const [event, show] = useState<Competition | undefined>(example);
+  const [event, show] = useState<Competition | undefined>();
   const [state, set] = useState<LiveState>("connecting");
-  useEffect(() => subscribe?.(token, show, set), [token, subscribe]);
+  useEffect(() => subscribe(token, show, set), [token, subscribe]);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [roster]);
-  const back = (example ? "#ejemplo/" : "#ver/") + token;
+  const back = "#ver/" + token;
   const participants = back + "/participantes";
   return (
     <>
@@ -59,18 +58,11 @@ export function Spectator({
         ) : (
           <>
             <div className="liveRow">
-              {example ? (
-                <a className="action secondary" href="#explorar">
-                  <ArrowLeft />
-                  Ver ejemplos
-                </a>
-              ) : (
-                <span className={state} role="status">
-                  <Radio />
-                  {labels[state]}
-                </span>
-              )}
-              {example ? "Evento de ejemplo" : "Modo espectador"}
+              <span className={state} role="status">
+                <Radio />
+                {labels[state]}
+              </span>
+              Modo espectador
             </div>
             {event &&
               (roster ? (
@@ -98,16 +90,16 @@ export function Spectator({
                       event={event}
                       participants={participants}
                       audible={false}
-                      example={!!example}
                     />
                   ) : (
-                    <Board event={event} audible={false} example={!!example} />
+                    <Board event={event} audible={false} />
                   )}
                 </>
               ))}
           </>
         )}
       </main>
+      <Footer />
     </>
   );
 }

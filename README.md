@@ -4,7 +4,7 @@ Aplicación React, TypeScript y Vite con Firebase Auth y [KIBA-API](https://gith
 
 ## Portada
 
-La raíz abre una portada pública. Los ejemplos de #explorar reutilizan el modo espectador con datos estáticos y no exponen eventos reales. #inicio y #crear pasan por Firebase. Las rutas #ver siguen abriendo los enlaces del clan sin registro.
+La raíz abre una portada pública. #explorar muestra eventos reales publicados por sus creadores. Los eventos privados, incluidos los anteriores a esta función, solo se comparten con el enlace de espectador. Cambiar a privado cierra el acceso desde Explorar y conserva el enlace de Compartir hasta que se desactive. #inicio y #crear pasan por Firebase. Las rutas #ver siguen abriendo los enlaces del clan sin registro.
 
 ## Compartir en vivo
 
@@ -28,7 +28,7 @@ Los datos se cargan al iniciar sesión y recargar la página. Las ediciones conc
 
 ## Referencias de diseño
 
-La portada toma como referencia la composición de [esta propuesta para eSports](https://dribbble.com/shots/27104861-Gaming-Website-Design-Esports-Tournament-Landing-Page-UI-UX) y la entrada a torneos de [TeamWars](https://teamwars.pro/es). KIBA muestra ejemplos sin publicar los eventos de los usuarios y adapta el encuadre del samurái en móvil.
+La portada toma como referencia la composición de [esta propuesta para eSports](https://dribbble.com/shots/27104861-Gaming-Website-Design-Esports-Tournament-Landing-Page-UI-UX) y la entrada a torneos de [TeamWars](https://teamwars.pro/es). KIBA adapta el encuadre del samurái en móvil.
 
 La [tabla M7 Arena](https://dribbble.com/shots/27234445-Daily-UI-019-M7-Arena-eSports-Leaderboard) inspiró separar el ganador destacado del detalle de lugares para mantener legibles los nombres en móvil. [Ruleta Aleatoria](https://ruleta-aleatoria.es/) reúne audio y resultados. Aquí el volumen se mantiene bajo mediante síntesis Web Audio y se puede silenciar desde Ajustes. El selector usa un diálogo nativo con cierre por Escape siguiendo el [patrón de WAI](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 

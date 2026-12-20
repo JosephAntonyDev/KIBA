@@ -10,7 +10,7 @@ export function Board({
   event: e,
   save,
   audible,
-}: Editor & { audible: boolean }) {
+}: Pick<Editor, "event"> & { save?: Editor["save"]; audible: boolean }) {
   const { league, rounds, podium } = tournament(e);
   function match(g: Game) {
     return (
@@ -19,9 +19,10 @@ export function Board({
         {[g.a, g.b].map((n) => (
           <button
             key={n}
-            disabled={!!g.winner}
+            disabled={!save || !!g.winner}
             className={g.winner === n ? "winner" : ""}
             onClick={async () => {
+              if (!save) return;
               if (audible) sound("prepare");
               const next = await save({
                 kind: "results",
@@ -48,11 +49,13 @@ export function Board({
         <p>
           {podium.length
             ? "Resultados finales"
-            : league && !league.done
-              ? "Toca el nombre de quien ganó cada duelo."
-              : "Toca un duelo para elegir al ganador."}
+            : !save
+              ? "Sigue los duelos y resultados en vivo."
+              : league && !league.done
+                ? "Toca el nombre de quien ganó cada duelo."
+                : "Toca un duelo para elegir al ganador."}
         </p>
-        {last && (
+        {save && last && (
           <button onClick={() => save({ kind: "undo" })}>
             <Undo2 />
             Deshacer último resultado
@@ -112,6 +115,7 @@ export function Board({
         </div>
       )}
       <Bracket
+        readOnly={!save}
         players={
           league
             ? league.rows.slice(0, e.qualifiers).map((r) => r.name)

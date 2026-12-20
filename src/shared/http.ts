@@ -1,9 +1,9 @@
 import type { Session } from "../auth/ports";
 
-export function apiClient(
-  session: Session,
-  base = "https://kiba-api.josephantonydev.workers.dev/v1",
-) {
+export const apiBase = import.meta.env?.DEV
+  ? "/v1"
+  : "https://kiba-api.josephantonydev.workers.dev/v1";
+export function apiClient(session: Session, base = apiBase) {
   async function request<T>(
     path: string,
     method = "GET",
@@ -33,7 +33,7 @@ export function apiClient(
   return request;
 }
 export type Http = ReturnType<typeof apiClient>;
-import type {Snapshot} from "./snapshot";
+import type { Snapshot } from "./snapshot";
 export async function pages<T extends { id: string }>(
   http: Http,
   path: string,

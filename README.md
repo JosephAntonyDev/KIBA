@@ -2,6 +2,10 @@
 
 Aplicación React, TypeScript y Vite con Firebase Auth y [KIBA-API](https://github.com/JosephAntonyDev/KIBA-API). Con Node 24 ejecuta `npm ci`, `npm run dev` y abre [KIBA](http://localhost:5196/). Usa `npm test` y `npm run build` para verificar la aplicación. El servidor de desarrollo reenvía /v1 a producción. Usa una cuenta de prueba. Los cambios son reales.
 
+## Compartir en vivo
+
+En un evento propio, abre Compartir y crea el enlace. Puedes copiarlo o abrir WhatsApp para elegir el destinatario. Cualquiera con la URL puede ver los nombres, el juego, los premios y los resultados. Desactivar enlace corta el acceso. Volver a activarlo genera otro enlace. La vista de espectador usa EventSource y reintenta si pierde la conexión.
+
 ## Reglas
 
 Se admiten de 2 a 50 nombres únicos. En eliminación directa, las plazas libres dan pase a los primeros inscritos. Si se eligen tres lugares con cuatro o más participantes, los perdedores de semifinales juegan por el bronce. En liga hay una vuelta, tres puntos por victoria, cero por derrota y desempate por orden de inscripción. En el formato mixto el primero juega contra el último clasificado, el segundo contra el penúltimo y así sucesivamente.

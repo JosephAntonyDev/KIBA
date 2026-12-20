@@ -20,7 +20,13 @@ export function Face({ name }: { name: string }) {
     </span>
   );
 }
-export function Preview({ event: e }: { event: Competition }) {
+export function Preview({
+  event: e,
+  href = "#participantes/" + e.id,
+}: {
+  event: Competition;
+  href?: string;
+}) {
   const pool = eligible(e);
   return (
     <section className="lineup">
@@ -32,14 +38,14 @@ export function Preview({ event: e }: { event: Competition }) {
       </small>
       <div>
         {pool.slice(0, 6).map((name, i) => (
-          <a key={name} href={"#participantes/" + e.id}>
+          <a key={name} href={href}>
             <Face name={name} />
             <strong>{name}</strong>
             <small>#{i + 1}</small>
           </a>
         ))}
       </div>
-      <a href={"#participantes/" + e.id}>
+      <a href={href}>
         Ver todos los participantes <ChevronRight />
       </a>
     </section>

@@ -18,7 +18,7 @@ export function Fixtures({ league, event: e, match }: Props) {
     : days.findIndex((day) => day.some((g) => !g.winner));
   const select = (day?: number) =>
     setSelected(day === active ? undefined : day);
-  const index = selected ?? active;
+  const index = selected !== undefined && days[selected] ? selected : active;
   const day = days[index];
   const idle = e.players.filter(
     (name) => !day.some((g) => g.a === name || g.b === name),

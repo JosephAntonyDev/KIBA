@@ -1,0 +1,89 @@
+.shareDialog {
+  width: min(92%, 440px);
+  padding: 22px;
+  border: 1px solid #41424b;
+  border-radius: 18px;
+  background: var(--panel);
+  color: white;
+  overflow-wrap: anywhere;
+}
+.shareDialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.shareDialog strong {
+  color: #ff995d;
+}
+.shareDialog input,
+.shareDialog > .action {
+  width: 100%;
+}
+.shareDialog input {
+  background: #111216;
+  font-size: 14px;
+}
+.shareDialog .action.whatsapp {
+  background: #56e499;
+  color: #082916;
+  border-color: #80f8b9;
+  box-shadow: none;
+}
+.shareDialog .unlink {
+  border: none;
+  color: #ffb199;
+}
+.liveRow,
+.liveRow span,
+.shareControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.liveRow {
+  margin-bottom: 18px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.liveRow span {
+  color: #ffba76;
+  font-weight: 700;
+  padding-right: 14px;
+  border-right: 1px solid #444;
+}
+.liveRow .live {
+  color: #62e7ae;
+}
+.spectator .people,
+.spectator .action + h2 {
+  margin-top: 20px;
+}
+.spectator .match button:disabled:not(.winner) {
+  color: #e1e1eb;
+}
+.spectator .match button:disabled {
+  cursor: default;
+}
+.spectator .stage p {
+  color: #ffdda4;
+  font-weight: 600;
+}
+@media (max-width: 630px) {
+  .shareControls {
+    gap: 6px;
+  }
+  .shareControls > a.action {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+  }
+  .shareControls > .action.primary {
+    font-size: 13px;
+  }
+  .arena .eventControls {
+    flex-wrap: wrap;
+  }
+  .shareDialog {
+    padding: 16px;
+  }
+}

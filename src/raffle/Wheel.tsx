@@ -1,5 +1,5 @@
 import { Action } from "../shared/Action";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useLayoutEffect } from "react";
 import { RotateCw, Gift } from "lucide-react";
 import { eligible } from "./application";
 import type { Editor } from "../events/model";
@@ -8,7 +8,16 @@ import { Results } from "../shared/Results";
 import { sound } from "../shared/audio";
 import { Preview } from "../events/Participants";
 import { Disc } from "./Disc";
-export function Wheel({ event, save, audible }: Editor & { audible: boolean }) {
+export function Wheel({
+  event,
+  save,
+  audible,
+  participants = "#participantes/" + event.id,
+}: Pick<Editor, "event"> & {
+  save?: Editor["save"];
+  audible: boolean;
+  participants?: string;
+}) {
   const [snapshot, hold] = useState<typeof event | null>(null);
   const disk = useRef<SVGSVGElement>(null);
   const e = snapshot ?? event;
@@ -25,8 +34,29 @@ export function Wheel({ event, save, audible }: Editor & { audible: boolean }) {
     },
     [],
   );
+  const previous = useRef(event);
+  useLayoutEffect(() => {
+    const old = previous.current;
+    previous.current = event;
+    if (save || old === event) return;
+    clearTimeout(timeout.current);
+    disk.current?.getAnimations().forEach((a) => a.cancel());
+    const pool = eligible(old);
+    const index = pool.indexOf(event.awards.at(-1)?.name ?? "");
+    if (
+      event.awards.length !== old.awards.length + 1 ||
+      index < 0 ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      hold(null);
+      return;
+    }
+    hold(old);
+    const frame = requestAnimationFrame(() => animate(index, pool.length));
+    return () => cancelAnimationFrame(frame);
+  }, [event, !!save]);
   async function spin() {
-    if (snapshot || finished || !disk.current) return;
+    if (!save || snapshot || finished || !disk.current) return;
     if (audible) sound("prepare");
     hold(e);
     const result = await save({ kind: "draw" });
@@ -35,10 +65,14 @@ export function Wheel({ event, save, audible }: Editor & { audible: boolean }) {
       return;
     }
     const index = pool.indexOf(result.awards[e.awards.length].name);
+    animate(index, pool.length);
+  }
+  function animate(index: number, count: number) {
+    if (!disk.current) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const duration = reduced ? 0 : 3600;
+    const duration = reduced ? 0 : save ? 3600 : 2000;
     if (audible) sound(reduced ? "win" : "spin");
-    const degrees = 1800 - ((index + 0.5) * 360) / pool.length;
+    const degrees = 1800 - ((index + 0.5) * 360) / count;
     disk.current.animate(
       [
         { transform: "rotate(0deg)" },
@@ -50,19 +84,20 @@ export function Wheel({ event, save, audible }: Editor & { audible: boolean }) {
       () => {
         hold(null);
         if (enabled.current && !reduced) sound("win");
-        requestAnimationFrame(() =>
-          results.current?.querySelector(".reveal")?.scrollIntoView({
-            block: "nearest",
-            behavior: reduced ? "instant" : "smooth",
-          }),
-        );
+        if (save)
+          requestAnimationFrame(() =>
+            results.current?.querySelector(".reveal")?.scrollIntoView({
+              block: "nearest",
+              behavior: reduced ? "instant" : "smooth",
+            }),
+          );
       },
       duration + (reduced ? 0 : 550),
     );
   }
   return (
     <div className={"lottery " + (finished ? "finished" : "")}>
-      {!finished && <Preview event={e} />}
+      {!finished && <Preview event={e} href={participants} />}
       {!finished && (
         <section className="stage" aria-busy={!!snapshot}>
           <div className="target">
@@ -72,15 +107,23 @@ export function Wheel({ event, save, audible }: Editor & { audible: boolean }) {
             <h3>{e.prizes[e.awards.length] || "Selección de ganador"}</h3>
           </div>
           <Disc pool={pool} disk={disk} />
-          <Action disabled={!!snapshot} onClick={spin}>
-            <RotateCw />
-            {snapshot
-              ? "Eligiendo ganador…"
-              : e.awards.length
-                ? "Siguiente giro"
-                : "Girar ruleta"}
-          </Action>
-          <a className="poolLink" href={"#participantes/" + e.id}>
+          {save ? (
+            <Action disabled={!!snapshot} onClick={spin}>
+              <RotateCw />
+              {snapshot
+                ? "Eligiendo ganador…"
+                : e.awards.length
+                  ? "Siguiente giro"
+                  : "Girar ruleta"}
+            </Action>
+          ) : (
+            <p role="status">
+              {snapshot
+                ? "Eligiendo ganador…"
+                : "Esperando el giro del organizador"}
+            </p>
+          )}
+          <a className="poolLink" href={participants}>
             {pool.length} en la ruleta · Ver todos los participantes
           </a>
         </section>

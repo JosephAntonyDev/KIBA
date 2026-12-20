@@ -3,14 +3,18 @@ import { Edit } from "./events/Edit";
 import { coverUrl } from "./events/manage";
 import { Pencil } from "lucide-react";
 import { Participants } from "./events/Participants";
-import { Users, ChevronRight } from "lucide-react";
+import { Banner } from "./events/Banner";
+import { Share } from "./sharing/Share";
+import { Spectator } from "./sharing/Spectator";
+import { eventLinks } from "./sharing/api";
+import { subscribe } from "./sharing/stream";
 import { Profile } from "./community/Profile";
 import { Clans } from "./community/Clans";
 
 import { firebase } from "./auth/firebase";
 import { Gate, Loading } from "./auth/Gate";
 import type { Session } from "./auth/ports";
-import { apiClient } from "./shared/http";
+import { apiClient, apiBase } from "./shared/http";
 import { eventApi } from "./events/api";
 import { communityApi } from "./community/api";
 import { useWorkspace } from "./workspace/useWorkspace";
@@ -21,7 +25,7 @@ import { SoundButton } from "./shared/SoundButton";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Header } from "./shared/Header";
-import { Back, Meta, Status } from "./shared/ui";
+import { Back } from "./shared/ui";
 import { Home } from "./events/Home";
 import { Create } from "./events/Create";
 import { History } from "./events/History";
@@ -43,10 +47,14 @@ import "./raffle/wheel.css";
 import "./events/participants.css";
 import "./shared/action.css";
 import { Action } from "./shared/Action";
-function App({ session }: { session: Session }) {
+function App({ session, route }: { session: Session; route: string }) {
   const stores = useMemo(() => {
-    const http = apiClient(session, import.meta.env.DEV ? "/v1" : undefined);
-    return { events: eventApi(http), community: communityApi(http) };
+    const http = apiClient(session, apiBase);
+    return {
+      events: eventApi(http),
+      community: communityApi(http),
+      links: (id: string) => eventLinks(http, id),
+    };
   }, [session]);
   const workspace = useWorkspace(stores);
   const [logoutError, setLogoutError] = useState("");
@@ -58,15 +66,9 @@ function App({ session }: { session: Session }) {
       setLogoutError("No se pudo cerrar la sesión. Intenta de nuevo.");
     }
   }
-  const [route, go] = useState(location.hash);
   useEffect(() => {
-    function change() {
-      go(location.hash);
-      window.scrollTo(0, 0);
-    }
-    window.addEventListener("hashchange", change);
-    return () => window.removeEventListener("hashchange", change);
-  }, []);
+    window.scrollTo(0, 0);
+  }, [route]);
   if (!workspace.user)
     return <Loading error={logoutError || workspace.error} logout={logout} />;
   const { user, events, update, busy } = workspace;
@@ -162,31 +164,23 @@ function App({ session }: { session: Session }) {
             <div className="spread eventControls">
               <Back />
               {e.owned && (
-                <Action variant="secondary" href={"#editar/" + e.id}>
-                  <Pencil />
-                  Editar evento
-                </Action>
+                <div className="shareControls">
+                  <Action
+                    variant="secondary"
+                    aria-label="Editar evento"
+                    href={"#editar/" + e.id}
+                  >
+                    <Pencil />
+                    Editar evento
+                  </Action>
+                  <Share links={stores.links(e.id)} title={e.title} />
+                </div>
               )}
             </div>
-            <section
-              className="eventBanner"
-              style={
-                {
-                  "--event-cover": "url(" + coverUrl(e.cover) + ")",
-                } as React.CSSProperties
-              }
-            >
-              <div>
-                <Status event={e} />
-                <h2>{e.title}</h2>
-                <Meta event={clan ? { ...e, clan: clan.name } : e} hideCount />
-              </div>
-              <a href={"#participantes/" + e.id}>
-                <Users />
-                {e.players.length} participantes
-                <ChevronRight />
-              </a>
-            </section>
+            <Banner
+              event={clan ? { ...e, clan: clan.name } : e}
+              participants={"#participantes/" + e.id}
+            />
             <EventClan.Provider value={clan}>
               {e.format === "wheel" ? (
                 <Wheel audible={user.sound} event={e} save={save} />
@@ -202,9 +196,27 @@ function App({ session }: { session: Session }) {
     </div>
   );
 }
-const root = createRoot(document.getElementById("root")!);
-root.render(
-  <Gate identity={firebase}>
-    {(session) => <App key={session.uid} session={session} />}
-  </Gate>,
-);
+function Router() {
+  const [hash, set] = useState(location.hash);
+  useEffect(() => {
+    const change = () => set(location.hash);
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+  const [page, token, tab] = hash.slice(1).split("/");
+  if (page === "ver")
+    return (
+      <Spectator
+        key={token}
+        token={token ?? ""}
+        subscribe={subscribe}
+        roster={tab === "participantes"}
+      />
+    );
+  return (
+    <Gate identity={firebase}>
+      {(session) => <App key={session.uid} session={session} route={hash} />}
+    </Gate>
+  );
+}
+createRoot(document.getElementById("root")!).render(<Router />);

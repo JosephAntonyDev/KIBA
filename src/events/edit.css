@@ -54,17 +54,30 @@
 .eventControls .back {
   margin: 0;
 }
-.covers input[type="file"] {
-  font-size: 0 !important;
-  padding: 0;
+.covers legend span {
+  color: #ffb47b;
+  font-weight: 600;
+}
+.covers:not(.logoPicker) div {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+}
+.covers:not(.logoPicker) button[aria-pressed] img {
+  aspect-ratio: 2.2;
+  height: auto;
+  object-position: 62% center;
+}
+.covers button[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px var(--orange);
+}
+.covers:not(.logoPicker) .sample {
+  object-position: 62% center;
+}
+.covers button[aria-pressed] {
+  min-width: 0;
+}
+form.panel details:has(.covers) summary {
   cursor: pointer;
 }
-.covers input::file-selector-button {
-  width: 100%;
-  padding: 13px;
-  border: 0;
-  background: #282931;
-  color: #fff;
-  font-size: 14px;
-  cursor: pointer;
+form.panel details .covers {
+  margin-top: 12px;
 }

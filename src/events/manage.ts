@@ -1,3 +1,4 @@
+import { covers, logos, portraits } from "../shared/artwork";
 import type { Competition } from "./model";
 import { validate } from "./application";
 export function resetEvent(e: Competition): Competition {
@@ -14,6 +15,8 @@ export function editEvent(
     updates.prizes.length !== e.prizes.length
   )
     throw Error("Reinicia el evento antes de cambiar la cantidad de lugares.");
+  if (!Object.hasOwn(covers, updates.cover))
+    throw Error("Elige una portada del catálogo.");
   const next = {
     ...e,
     ...updates,
@@ -25,5 +28,7 @@ export function editEvent(
 }
 export function coverUrl(cover: string) {
   if (cover === "kiba") return "/kiba.svg";
-  return cover.startsWith("data:image/") ? cover : "/" + cover + ".webp";
+  return [covers, logos, portraits].some((list) => Object.hasOwn(list, cover))
+    ? "/" + cover + ".webp"
+    : "/ronin.webp";
 }

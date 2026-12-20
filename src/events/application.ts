@@ -1,7 +1,8 @@
+import { covers, preset } from "../shared/artwork";
 import { opponentCount } from "../tournament/schedule";
 import { validNames } from "../community/account";
 import type { Competition } from "./model";
-export type Draft = Pick<
+export type Draft = { cover?: string } & Pick<
   Competition,
   | "clanId"
   | "clan"
@@ -36,6 +37,9 @@ export function validate(d: Draft) {
   )
     return "Revisa el número de lugares.";
 }
+export function defaultCover(format: Competition["format"]) {
+  return format === "wheel" ? "gold" : format === "cup" ? "shadow" : "dragon";
+}
 export function create(draft: Draft, id: string): Competition {
   const { format } = draft;
   return {
@@ -44,7 +48,7 @@ export function create(draft: Draft, id: string): Competition {
     id,
     results: {},
     awards: [],
-    cover: format === "wheel" ? "gold" : format === "cup" ? "shadow" : "dragon",
+    cover: preset(covers, draft.cover, defaultCover(format)),
   };
 }
 export function updateEvents(events: Competition[], next: Competition) {

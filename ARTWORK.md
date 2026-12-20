@@ -29,3 +29,15 @@ NASA Image and Video Library
 ## Personalización
 
 Los emblemas de animales en public/avatars son ilustraciones generadas para KIBA. Se usan en perfiles y clanes.
+
+## Portadas de Mobile Legends
+
+Ilustraciones oficiales de MOONTON recortadas para los banners de KIBA. Las imágenes pertenecen a sus titulares.
+
+- [Nolan](https://play.mobilelegends.com/lore/hero/Nolan)
+- [Hayabusa](https://play.mobilelegends.com/lore/hero/Hayabusa)
+- [Miya](https://play.mobilelegends.com/lore/hero/Miya)
+- [Kagura](https://play.mobilelegends.com/lore/hero/Kagura)
+- [Ling](https://play.mobilelegends.com/lore/hero/Ling)
+
+Samurái del ocaso, Dragón de hielo y Katana neón son ilustraciones originales generadas para KIBA.

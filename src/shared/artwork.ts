@@ -21,9 +21,24 @@ const emblems = {
 export const portraits = { ...classics, ...emblems };
 export const logos = { kiba: "KIBA", ...emblems };
 export const covers = {
+  "covers/nolan": "Nolan",
+  "covers/hayabusa": "Hayabusa",
+  "covers/kagura": "Kagura",
+  "covers/miya": "Miya",
+  "covers/ling": "Ling",
+  "covers/shogun": "Samurái del ocaso",
+  "covers/frost": "Dragón de hielo",
+  "covers/sakura": "Katana neón",
   ...classics,
   "covers/carina_nebula": "Carina",
   "covers/PIA12348": "Centro galáctico",
   "covers/PIA03653": "Nebulosa roja",
   "covers/PIA15416": "Galaxia espiral",
 };
+export function preset(
+  list: Record<string, string>,
+  key: unknown,
+  fallback: string,
+) {
+  return typeof key === "string" && Object.hasOwn(list, key) ? key : fallback;
+}

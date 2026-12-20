@@ -1,3 +1,4 @@
+import { covers, logos, preset } from "../shared/artwork";
 import { ZoomImage } from "../shared/ZoomImage";
 import { CoverPicker } from "../events/CoverPicker";
 import { coverUrl } from "../events/manage";
@@ -32,13 +33,11 @@ export function Clans({ user, update }: Account) {
               return warn(
                 "Escribe entre 1 y 50 nombres únicos de hasta 28 caracteres.",
               );
-            if (!data.has("cover") || !data.has("logo"))
-              return warn("Espera a que se carguen las imágenes.");
             const clan = {
               name,
               members,
-              cover: String(data.get("cover")),
-              logo: String(data.get("logo")),
+              cover: preset(covers, data.get("cover"), "dragon"),
+              logo: preset(logos, data.get("logo"), "kiba"),
               id: draft.id || crypto.randomUUID(),
             };
             if (

@@ -31,7 +31,7 @@
 .clanArt .logoPicker div {
   gap: 4px;
 }
-.clanArt .logoPicker button img {
+.clanArt .logoPicker button[aria-pressed] img {
   height: 50px;
   padding: 0;
 }

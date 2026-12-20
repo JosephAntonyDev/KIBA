@@ -1,4 +1,4 @@
-import { portraits } from "../shared/artwork";
+import { portraits, covers, preset } from "../shared/artwork";
 import { CoverPicker } from "../events/CoverPicker";
 import { ZoomImage } from "../shared/ZoomImage";
 import { Action } from "../shared/Action";
@@ -70,7 +70,7 @@ export function Profile({
                 alias: String(data.get("alias")).trim() || user.alias,
                 bio: String(data.get("bio")).trim(),
                 avatar,
-                banner: String(data.get("cover")),
+                banner: preset(covers, data.get("cover"), "ronin"),
               })
             )
               set(false);
@@ -104,7 +104,6 @@ export function Profile({
             ))}
           </div>
           <CoverPicker
-            presetsOnly
             initial={user.banner ?? "ronin"}
             label="Portada de perfil"
           />

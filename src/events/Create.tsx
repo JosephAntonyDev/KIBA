@@ -1,3 +1,4 @@
+import { CoverPicker } from "./CoverPicker";
 import { LeagueOptions } from "../tournament/LeagueOptions";
 import { readPlan } from "../tournament/schedule";
 import { Action } from "../shared/Action";
@@ -5,7 +6,7 @@ import { GamePicker } from "../games/Catalog";
 import { Roster } from "../community/Roster";
 import { parseNames, type Clan } from "../community/account";
 import { Places } from "./Places";
-import { create, validate } from "./application";
+import { create, validate, defaultCover } from "./application";
 import { useState } from "react";
 import { Gift, Trophy } from "lucide-react";
 import { formats, type Competition, type Format } from "./model";
@@ -56,6 +57,7 @@ export function Create({
           const clan = clans.find((c) => c.id === read("clan"));
           const draft = {
             title,
+            cover: read("cover"),
             game,
             format,
             players,
@@ -122,6 +124,10 @@ export function Create({
             places={places}
           />
         )}
+        <details>
+          <summary>Portada del evento</summary>
+          <CoverPicker initial={defaultCover(format)} />
+        </details>
         <Places count={players.length} format={format} onPlaces={place} />
         {error && <strong role="alert">{error}</strong>}
         <Action>Crear {wheel ? "sorteo" : "torneo"}</Action>

@@ -31,8 +31,6 @@ export function Edit({
         onSubmit={(ev) => {
           ev.preventDefault();
           const data = new FormData(ev.currentTarget);
-          if (!data.has("cover"))
-            return warn("Espera a que se cargue la imagen.");
           const read = (key: string) => String(data.get(key)).trim();
           try {
             const next = editEvent(e, {

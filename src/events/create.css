@@ -1,0 +1,77 @@
+.places {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.places label {
+  grid-template-columns: minmax(82px, auto) 1fr;
+  align-items: center;
+}
+.places label:first-child select {
+  justify-self: end;
+  width: 86px;
+}
+.roster div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+.roster div button {
+  border-radius: 24px;
+  min-height: 42px;
+  padding: 8px 13px;
+}
+.roster div button[aria-pressed="true"] {
+  background: #41251e;
+  border-color: #ae4e28;
+  color: #ffb58a;
+}
+form.panel {
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+  gap: 20px;
+}
+main:has(form) > h2,
+main:has(form) > .back {
+  max-width: 830px;
+  margin-inline: auto;
+}
+main:has(form) > .back {
+  width: 100%;
+}
+form.panel input,
+form.panel textarea,
+form.panel select {
+  font-size: 16px;
+}
+.formats button {
+  min-height: 56px;
+}
+@media (max-width: 600px) {
+  .formats {
+    gap: 8px;
+  }
+  .formats button {
+    flex-direction: column;
+    min-width: 0;
+    padding: 12px 3px;
+    gap: 7px;
+    font-size: 13px;
+    overflow-wrap: normal;
+  }
+  .formats button svg {
+    width: 22px;
+    height: 22px;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  form.panel button.primary {
+    width: 100%;
+  }
+}
+@media (max-width: 365px) {
+  .places label {
+    font-size: 13px;
+  }
+}

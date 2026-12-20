@@ -8,6 +8,7 @@ export type Format = keyof typeof formats;
 export type Award = { name: string; prize: string; at: number };
 export type Competition = {
   id: string;
+  clan?: string;
   title: string;
   game: string;
   cover: string;

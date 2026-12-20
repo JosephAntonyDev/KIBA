@@ -59,6 +59,7 @@ export function Meta({ event: e }: { event: Competition }) {
         {e.players.length} participantes
       </span>
       <span>{formats[e.format]}</span>
+      {e.clan && <span>{e.clan}</span>}
     </div>
   );
 }

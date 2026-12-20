@@ -1,23 +1,36 @@
+import { GamePicker } from "../games/Catalog";
+import { Roster } from "../community/Roster";
+import { parseNames, type Clan } from "../community/account";
+import { Places } from "./Places";
 import { create, validate } from "./application";
 import { useState } from "react";
 import { Gift, Trophy } from "lucide-react";
 import { formats, type Competition, type Format } from "./model";
 import { Back } from "../shared/ui";
 const hints = {
-  cup: "Quien gana avanza. Los perdedores de semifinales juegan por el bronce.",
+  cup: "Quien gana avanza. Si eliges tres lugares, habrá duelo por el bronce cuando haya dos semifinales.",
   mixed:
-    "Liga y eliminación directa. Si solo pasan dos, el tercero de la liga recibe el bronce.",
+    "Liga y eliminación directa. Con dos finalistas, el tercer lugar se toma de la tabla.",
   league: "Todos contra todos. Gana quien acumule más puntos.",
   wheel: "Un premio por giro. Cada persona solo puede ganar una vez.",
 };
-export function Create({ save }: { save: (e: Competition) => boolean }) {
+export function Create({
+  save,
+  clans,
+  initial,
+  clanId,
+}: {
+  clans: Clan[];
+  initial?: string;
+  clanId?: string;
+  save: (e: Competition) => boolean;
+}) {
   const [format, set] = useState<Format>("cup");
-  const [names, edit] = useState("");
+  const [names, edit] = useState(
+    clans.find((c) => c.id === clanId)?.members.join("\n") ?? "",
+  );
   const [error, warn] = useState("");
-  const players = names
-    .split(/[\n,]/)
-    .map((n) => n.trim())
-    .filter(Boolean);
+  const players = parseNames(names);
   const wheel = format === "wheel";
   return (
     <>
@@ -33,13 +46,16 @@ export function Create({ save }: { save: (e: Competition) => boolean }) {
           const title = read("title"),
             game = read("game"),
             qualifiers = Number(read("count"));
-          const prizes = wheel
-            ? read("prizes")
-                .split("\n")
-                .map((x) => x.trim())
-                .filter(Boolean)
-            : [1, 2, 3].slice(0, players.length).map((i) => read("p" + i));
-          const draft = { title, game, format, players, prizes, qualifiers };
+          const prizes = data.getAll("prize").map((p) => String(p).trim());
+          const draft = {
+            title,
+            game,
+            format,
+            players,
+            prizes,
+            qualifiers,
+            clan: clans.find((c) => c.id === read("clan"))?.name,
+          };
           const issue = validate(draft);
           if (issue) return warn(issue);
           const event = create(draft, crypto.randomUUID());
@@ -56,15 +72,7 @@ export function Create({ save }: { save: (e: Competition) => boolean }) {
               placeholder="Copa del clan"
             />
           </label>
-          <label>
-            Juego
-            <input
-              name="game"
-              required
-              maxLength={35}
-              defaultValue="Mobile Legends"
-            />
-          </label>
+          <GamePicker initial={initial} />
         </div>
         <div className="formats">
           {(Object.keys(formats) as Format[]).map((f) => (
@@ -97,36 +105,8 @@ export function Create({ save }: { save: (e: Competition) => boolean }) {
             </select>
           </label>
         )}
-        <label>
-          Participantes ({players.length}/50)
-          <textarea
-            required
-            rows={6}
-            placeholder="Pega los nombres en orden de siembra, uno por línea o separados por comas."
-            value={names}
-            onChange={(e) => edit(e.target.value)}
-          />
-        </label>
-        {wheel ? (
-          <label>
-            Premios en orden de giro
-            <textarea
-              required
-              rows={4}
-              name="prizes"
-              placeholder="Un premio por línea. Repite el premio si lo darás a varias personas."
-            />
-          </label>
-        ) : (
-          <div className="pair">
-            {[1, 2, 3].slice(0, players.length === 2 ? 2 : 3).map((i) => (
-              <label key={i}>
-                Premio · {i}º lugar
-                <input maxLength={60} name={"p" + i} placeholder="Opcional" />
-              </label>
-            ))}
-          </div>
-        )}
+        <Roster clans={clans} initial={clanId} names={names} edit={edit} />
+        <Places count={players.length} format={format} />
         {error && <strong role="alert">{error}</strong>}
         <button className="primary">Crear {wheel ? "sorteo" : "torneo"}</button>
       </form>

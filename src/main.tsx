@@ -1,3 +1,12 @@
+import { Profile } from "./community/Profile";
+import { Clans } from "./community/Clans";
+import {
+  loadProfile,
+  storeProfile,
+  type Profile as User,
+} from "./community/account";
+import { Catalog } from "./games/Catalog";
+import { SoundButton } from "./shared/SoundButton";
 import { useEffect, useState } from "react";
 import { updateEvents } from "./events/application";
 import { createRoot } from "react-dom/client";
@@ -16,6 +25,12 @@ import "@fontsource/barlow-condensed/latin-800-italic.css";
 import "./shared/base.css";
 import "./events/home.css";
 import "./shared/detail.css";
+import "./shared/layout.css";
+import "./games/catalog.css";
+import "./community/community.css";
+import "./events/create.css";
+import "./shared/results.css";
+import "./raffle/wheel.css";
 function App({ store }: { store: EventStore }) {
   const [events, update] = useState(() => store.load());
   const [error, warn] = useState(false);
@@ -28,8 +43,23 @@ function App({ store }: { store: EventStore }) {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
-  const [page = "inicio", id] = route.slice(1).split("/");
-  const e = events.find((e) => e.id === id);
+  const [user, setUser] = useState(loadProfile);
+  const account = {
+    user,
+    update: (next: User) => {
+      try {
+        storeProfile(next);
+        setUser(next);
+        warn(false);
+        return true;
+      } catch {
+        warn(true);
+        return false;
+      }
+    },
+  };
+  const [page = "inicio", id, clanId] = route.slice(1).split("/");
+  const e = page === "evento" ? events.find((e) => e.id === id) : undefined;
   function save(next: Competition) {
     const data = updateEvents(events, next);
     try {
@@ -45,6 +75,7 @@ function App({ store }: { store: EventStore }) {
   return (
     <>
       <Header
+        avatar={user.avatar}
         page={
           e ? (e.format === "wheel" ? "sorteos" : "torneos") : page || "inicio"
         }
@@ -55,20 +86,34 @@ function App({ store }: { store: EventStore }) {
             No se pudo guardar. Revisa el almacenamiento del navegador.
           </strong>
         )}
-        {page === "crear" ? (
-          <Create save={save} />
+        {page === "juegos" ? (
+          <Catalog {...account} />
+        ) : page === "clanes" ? (
+          <Clans {...account} />
+        ) : page === "perfil" ? (
+          <Profile {...account} events={events} />
+        ) : page === "crear" ? (
+          <Create save={save} clans={user.clans} initial={id} clanId={clanId} />
         ) : page === "historial" ? (
           <History events={events} />
         ) : e ? (
           <>
-            <Back />
+            <div className="spread eventTop">
+              <Back />
+              <SoundButton {...account} />
+            </div>
             <Status event={e} />
             <h2>{e.title}</h2>
             <Meta event={e} />
             {e.format === "wheel" ? (
-              <Wheel event={e} save={save} random={random32} />
+              <Wheel
+                audible={user.sound}
+                event={e}
+                save={save}
+                random={random32}
+              />
             ) : (
-              <Board event={e} save={save} />
+              <Board audible={user.sound} event={e} save={save} />
             )}
           </>
         ) : (

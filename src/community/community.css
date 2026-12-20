@@ -1,0 +1,61 @@
+.clans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0 16px;
+}
+.clans article {
+  background:
+    linear-gradient(110deg, #16161cec, #141420bd),
+    url(/dragon.webp) center/cover;
+}
+.clans svg {
+  vertical-align: middle;
+}
+.clans .line {
+  flex-wrap: wrap;
+}
+.clans .line > svg {
+  color: var(--orange);
+  width: 32px;
+  height: 32px;
+}
+.clans .line:last-child {
+  align-self: end;
+}
+.identity {
+  flex-wrap: wrap;
+  background:
+    linear-gradient(90deg, #151016ee, #0b0a16a3),
+    url(/ronin.webp) center 30% / cover;
+  min-height: 166px;
+}
+.identity h3 {
+  font: var(--display);
+  font-size: 36px;
+}
+.identity p {
+  color: #eee;
+}
+.identity .line,
+.portraits {
+  flex-wrap: wrap;
+}
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--orange);
+  object-fit: cover;
+  object-position: 60% center;
+}
+.portraits button {
+  padding: 4px;
+  border-radius: 50%;
+}
+.portraits button[aria-pressed="true"] {
+  border-color: white;
+}
+.portraits img {
+  width: 44px;
+  height: 44px;
+}

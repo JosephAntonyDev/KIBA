@@ -1,3 +1,4 @@
+import { gameFor } from "../games/library";
 import type { Competition } from "./model";
 export function History({ events }: { events: Competition[] }) {
   const awards = events
@@ -14,13 +15,25 @@ export function History({ events }: { events: Competition[] }) {
       )}
       {awards.map(({ e, name, prize, at, i }) => (
         <a className="panel history" key={e.id + i} href={"#evento/" + e.id}>
-          <div>
-            <small>
-              {e.title} · {e.game}
-            </small>
-            <h3>
-              {e.format === "wheel" ? "Giro " + (i + 1) : i + 1 + "º"} · {name}
-            </h3>
+          <div className="line">
+            {gameFor(e.game) && (
+              <img
+                width="52"
+                height="52"
+                style={{ borderRadius: 12 }}
+                src={gameFor(e.game)?.image}
+                alt=""
+              />
+            )}
+            <div>
+              <small>
+                {e.title} · {e.game}
+              </small>
+              <h3>
+                {e.format === "wheel" ? "Giro " + (i + 1) : i + 1 + "º"} ·{" "}
+                {name}
+              </h3>
+            </div>
           </div>
           <div>
             {prize || "Sin premio"}

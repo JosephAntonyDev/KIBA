@@ -59,7 +59,7 @@ function Card({ event: e }: { event: Competition }) {
             )}
             {wheel
               ? e.prizes.length +
-                (e.prizes.length === 1 ? " premio" : " premios")
+                (e.prizes.length === 1 ? " ganador" : " ganadores")
               : formats[e.format]}
           </span>
           <ArrowUpRight />

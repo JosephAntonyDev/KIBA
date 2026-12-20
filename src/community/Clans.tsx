@@ -1,0 +1,119 @@
+import { useState } from "react";
+import { Pencil, Plus, Shield, Users } from "lucide-react";
+import { parseNames, validNames, type Account, type Clan } from "./account";
+export function Clans({ user, update }: Account) {
+  const [draft, set] = useState<Clan>();
+  const [error, warn] = useState("");
+  if (draft)
+    return (
+      <>
+        <h2>{draft.id ? "Editar clan" : "Nuevo clan"}</h2>
+        <form
+          className="panel"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const data = new FormData(event.currentTarget);
+            const name = String(data.get("name")).trim();
+            const members = parseNames(String(data.get("members")));
+            if (
+              !name ||
+              user.clans.some(
+                (c) =>
+                  c.id !== draft.id &&
+                  c.name.toLowerCase() === name.toLowerCase(),
+              )
+            )
+              return warn("Elige un nombre de clan único.");
+            if (!validNames(members) || !members.length || members.length > 50)
+              return warn(
+                "Escribe entre 1 y 50 nombres únicos de hasta 28 caracteres.",
+              );
+            const clan = { name, members, id: draft.id || crypto.randomUUID() };
+            if (
+              update({
+                ...user,
+                clans: draft.id
+                  ? user.clans.map((c) => (c.id === draft.id ? clan : c))
+                  : [clan, ...user.clans],
+              })
+            )
+              set(undefined);
+          }}
+        >
+          <label>
+            Nombre del clan
+            <input
+              name="name"
+              defaultValue={draft.name}
+              maxLength={35}
+              required
+            />
+          </label>
+          <label>
+            Integrantes
+            <textarea
+              name="members"
+              rows={8}
+              required
+              defaultValue={draft.members.join("\n")}
+              placeholder="Uno por línea o separados por comas"
+            />
+          </label>
+          {error && <strong role="alert">{error}</strong>}
+          <div className="line">
+            <button className="primary">Guardar clan</button>
+            <button type="button" onClick={() => set(undefined)}>
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </>
+    );
+  return (
+    <>
+      <div className="spread">
+        <h2>Mis clanes</h2>
+        <button
+          className="primary"
+          onClick={() => {
+            warn("");
+            set({ id: "", name: "", members: [] });
+          }}
+        >
+          <Plus />
+          Nuevo clan
+        </button>
+      </div>
+      <div className="clans">
+        {user.clans.map((c) => (
+          <article key={c.id} className="panel">
+            <div className="line">
+              <Shield />
+              <h3>{c.name}</h3>
+            </div>
+            <details>
+              <summary>
+                <Users /> {c.members.length} integrantes
+              </summary>
+              <p>{c.members.join(" · ")}</p>
+            </details>
+            <div className="line">
+              <a className="primary" href={"#crear/clan/" + c.id}>
+                Crear evento
+              </a>
+              <button
+                onClick={() => {
+                  warn("");
+                  set(c);
+                }}
+              >
+                <Pencil />
+                Editar
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}

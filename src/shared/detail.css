@@ -99,56 +99,6 @@ td:nth-child(2) {
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.wheel {
-  justify-items: center;
-  text-align: center;
-  font-weight: 600;
-  grid-template-columns: 100%;
-}
-.rim {
-  position: relative;
-  width: min(100%, 440px);
-  aspect-ratio: 1;
-  margin: 15px auto;
-}
-.rim:after {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: calc(50% - 14px);
-  border: 14px solid transparent;
-  border-top: 30px solid white;
-  filter: drop-shadow(0 3px 4px black);
-}
-.disk {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 5px solid #43454e;
-  position: relative;
-}
-.disk b {
-  position: absolute;
-  display: block;
-  width: 49%;
-  left: 50%;
-  top: calc(50% - 8px);
-  font-size: clamp(10px, 2.5vw, 13px);
-  line-height: 16px;
-  transform-origin: left center;
-  padding-left: 15%;
-  text-align: right;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.disk:after {
-  content: "";
-  position: absolute;
-  inset: 41%;
-  background: #121317 url(/kiba.svg) center/65% no-repeat;
-  border-radius: 50%;
-}
 ol {
   text-align: left;
   line-height: 1.9;

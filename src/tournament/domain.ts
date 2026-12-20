@@ -33,7 +33,7 @@ const roundNames: Record<number, string> = {
   8: "Cuartos de final",
   16: "Octavos de final",
 };
-export function playoff(players: string[], results: Results) {
+export function playoff(players: string[], results: Results, places = 3) {
   const rounds: { label: string; games: Game[] }[] = [];
   let pool = players,
     losers: string[] = [];
@@ -54,7 +54,7 @@ export function playoff(players: string[], results: Results) {
         if (size === 4) losers.push(winner === a ? b : a);
       }
     }
-    if (size === 2 && losers.length === 2)
+    if (places >= 3 && size === 2 && losers.length === 2)
       games.push({
         id: "bronze",
         a: losers[0],
@@ -67,9 +67,9 @@ export function playoff(players: string[], results: Results) {
       podium = [
         next[0],
         pool.find((n) => n !== next[0])!,
-        ...(losers.length === 2 ? [results.bronze] : losers),
+        ...(places < 3 ? [] : losers.length === 2 ? [results.bronze] : losers),
       ];
     pool = next;
   }
-  return { rounds, podium };
+  return { rounds, podium: podium.slice(0, places) };
 }

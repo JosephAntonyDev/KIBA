@@ -6,7 +6,7 @@ export function eligible(e: Competition) {
 export function draw(e: Competition, random: RandomSource) {
   const pool = eligible(e);
   const prize = e.prizes[e.awards.length];
-  if (!pool.length || !prize) throw Error("Sorteo completo");
+  if (!pool.length || prize === undefined) throw Error("Sorteo completo");
   const range = 2 ** 32;
   const limit = range - (range % pool.length);
   let value = random();

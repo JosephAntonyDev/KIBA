@@ -1,0 +1,186 @@
+.catalogHead {
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.catalogHead h2 {
+  margin-right: auto;
+}
+.gameSearch,
+form .gameSearch {
+  position: relative;
+  min-width: 0;
+}
+.gameSearch svg {
+  position: absolute;
+  left: 14px;
+  color: var(--dim);
+}
+.gameSearch input {
+  padding-left: 42px;
+  width: 100%;
+  font-size: 16px;
+}
+.library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 212px), 1fr));
+  gap: 20px;
+}
+@media (min-width: 1220px) {
+  .library {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.library article {
+  position: relative;
+  overflow: hidden;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.library a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.library a:focus-visible {
+  outline-offset: -4px;
+}
+.library img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  mask-image: linear-gradient(black 75%, transparent);
+}
+.library a div {
+  margin-top: -22px;
+  position: relative;
+  padding: 0 16px 12px;
+  flex: 1;
+}
+.library small {
+  color: #ddd;
+  text-shadow: 0 1px 4px black;
+}
+.library h3 {
+  font-size: 18px;
+  margin-top: 4px;
+}
+.library span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 16px;
+  padding: 14px 0;
+  color: #ff9866;
+  border-top: 1px solid var(--line);
+  font-weight: 650;
+  font-size: 14px;
+}
+.library button,
+.library button[aria-pressed] {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  padding: 11px;
+  background: #0c0d14df;
+  border-radius: 50%;
+}
+.library button[aria-pressed="true"] {
+  color: #ffcf70;
+}
+.library article:hover,
+.clans a.panel:hover {
+  border-color: var(--orange);
+}
+.picker,
+.places {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  min-width: 0;
+}
+.picker button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.picker > button {
+  padding: 6px 12px;
+  background: #111216;
+}
+.picker button svg {
+  margin-left: auto;
+}
+.picker img {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+}
+dialog {
+  background: var(--panel);
+  color: white;
+  border: 1px solid #454550;
+  border-radius: 20px;
+  padding: 18px;
+  width: min(92vw, 490px);
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #050609bd;
+  backdrop-filter: blur(4px);
+}
+dialog .gameSearch {
+  margin: 14px 0;
+}
+.choices {
+  overflow-y: auto;
+  max-height: 52dvh;
+}
+.choices button {
+  width: 100%;
+  border-color: transparent;
+  padding: 9px;
+  gap: 14px;
+  min-height: 48px;
+}
+.choices button[aria-pressed="true"] {
+  color: #ffae78;
+}
+@media (max-width: 600px) {
+  .catalogHead h2 {
+    width: 100%;
+  }
+  .catalogHead .gameSearch {
+    flex: 1;
+  }
+  .library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .library a div {
+    padding: 0 10px 10px;
+    margin-top: -12px;
+  }
+  .library h3 {
+    font-size: 16px;
+  }
+  .library span {
+    font-size: 13px;
+    margin: 0 10px;
+  }
+  .library button[aria-pressed] {
+    padding: 9px;
+    right: 6px;
+    top: 6px;
+  }
+}
+@media (max-width: 365px) {
+  .catalogHead {
+    gap: 6px;
+  }
+  .catalogHead button {
+    padding: 13px 9px;
+  }
+  .library span {
+    gap: 2px;
+  }
+}

@@ -10,11 +10,14 @@ export function tournament(e: Competition) {
   const bracket = playoff(
     !league ? e.players : league.done && e.format === "mixed" ? seeded : [],
     e.results,
+    e.prizes.length,
   );
   const podium =
     e.format === "league" && league?.done
-      ? ranked.slice(0, 3)
-      : e.format === "mixed" && bracket.podium.length === 2
+      ? ranked.slice(0, e.prizes.length)
+      : e.format === "mixed" &&
+          e.prizes.length === 3 &&
+          bracket.podium.length === 2
         ? [...bracket.podium, ranked[2]]
         : bracket.podium;
   return { league, rounds: bracket.rounds, podium };

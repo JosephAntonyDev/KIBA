@@ -1,11 +1,21 @@
-import { House, Trophy, Gift, History, Plus } from "lucide-react";
+import {
+  House,
+  Trophy,
+  Gift,
+  History,
+  Plus,
+  Gamepad2,
+  Shield,
+} from "lucide-react";
 const links = [
   ["Inicio", House],
   ["Torneos", Trophy],
   ["Sorteos", Gift],
+  ["Juegos", Gamepad2],
+  ["Mis clanes", Shield],
   ["Historial", History],
 ] as const;
-export function Header({ page }: { page: string }) {
+export function Header({ page, avatar }: { page: string; avatar: string }) {
   return (
     <header>
       <div className="wrap bar">
@@ -17,8 +27,14 @@ export function Header({ page }: { page: string }) {
           {links.map(([name, Icon]) => (
             <a
               key={name}
-              href={"#" + name.toLowerCase()}
-              aria-current={page === name.toLowerCase() ? "page" : undefined}
+              href={
+                "#" + (name === "Mis clanes" ? "clanes" : name.toLowerCase())
+              }
+              aria-current={
+                page === (name === "Mis clanes" ? "clanes" : name.toLowerCase())
+                  ? "page"
+                  : undefined
+              }
             >
               <Icon />
               {name}
@@ -29,14 +45,14 @@ export function Header({ page }: { page: string }) {
           <Plus />
           Crear evento
         </a>
-        <details className="profile">
-          <summary aria-label="Mi perfil">
-            <span />
-          </summary>
-          <aside>
-            Rōnin <small>Organizador · Perfil local</small>
-          </aside>
-        </details>
+        <a href="#perfil" aria-label="Mi perfil" className="profile">
+          <span
+            style={{
+              backgroundImage: "url(/" + avatar + ".webp)",
+              backgroundPosition: avatar === "ronin" ? "66% 37%" : "center",
+            }}
+          />
+        </a>
       </div>
     </header>
   );

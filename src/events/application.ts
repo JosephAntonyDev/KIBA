@@ -1,7 +1,8 @@
+import { validNames } from "../community/account";
 import type { Competition } from "./model";
 export type Draft = Pick<
   Competition,
-  "title" | "game" | "players" | "format" | "qualifiers" | "prizes"
+  "clan" | "title" | "game" | "players" | "format" | "qualifiers" | "prizes"
 >;
 export function validate(d: Draft) {
   const { title, game, players, qualifiers, format, prizes } = d;
@@ -13,14 +14,13 @@ export function validate(d: Draft) {
     (![2, 4, 8, 16, 32].includes(qualifiers) || qualifiers >= players.length)
   )
     return "Elige menos clasificados que participantes.";
+  if (!validNames(players)) return "Usa nombres únicos de hasta 28 caracteres.";
   if (
-    players.some((n) => !n || n.length > 28) ||
-    new Set(players.map((n) => n.normalize().toLowerCase())).size !==
-      players.length
+    !prizes.length ||
+    prizes.length > players.length ||
+    (["mixed", "cup"].includes(format) && prizes.length > 3)
   )
-    return "Usa nombres únicos de hasta 28 caracteres.";
-  if (format === "wheel" && (!prizes.length || prizes.length > players.length))
-    return "Agrega al menos un premio y como máximo uno por persona.";
+    return "Revisa el número de lugares.";
 }
 export function create(draft: Draft, id: string): Competition {
   const { format } = draft;

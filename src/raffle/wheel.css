@@ -1,0 +1,178 @@
+.lottery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 24px;
+}
+.lottery.finished {
+  display: block;
+  max-width: 760px;
+  margin-inline: auto;
+}
+.stage {
+  text-align: center;
+  border-radius: 22px;
+  border: 1px solid #50354c;
+  padding: 24px 14px;
+  background:
+    radial-gradient(ellipse at 50% 43%, #753a6259, #100e1ce8 72%),
+    url(/shadow.webp) center / cover;
+  overflow-wrap: anywhere;
+}
+.stage .target {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+}
+.target b {
+  color: #ffce81;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 13px;
+}
+.rim {
+  width: min(93%, 430px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  margin: 34px auto 22px;
+  background: linear-gradient(
+    135deg,
+    #ffdf8b,
+    #a85624 36%,
+    #ffbd5f 58%,
+    #77331a
+  );
+  box-shadow:
+    0 0 0 2px #ffe498,
+    0 0 0 6px #401b16,
+    0 12px 42px #05020a,
+    0 0 40px #f083355c;
+}
+.rim:before,
+.rim:after {
+  content: "";
+  position: absolute;
+  inset: 1%;
+  border-radius: inherit;
+  background: repeating-conic-gradient(
+    #fff6c3 0deg 1.6deg,
+    transparent 1.6deg 10deg
+  );
+  mask: radial-gradient(closest-side, transparent 96%, black 96.5%);
+  pointer-events: none;
+}
+.rim:after {
+  background: none;
+  border: 2px solid #ffc771;
+  inset: 4%;
+  mask: none;
+  box-shadow: inset 0 0 16px #170a27;
+}
+.disc {
+  position: absolute;
+  width: 94%;
+  height: 94%;
+  inset: 3%;
+  border-radius: inherit;
+  background: #290f22;
+  overflow: visible;
+}
+.needle {
+  position: absolute;
+  top: -6%;
+  left: 44%;
+  width: 12%;
+  height: auto;
+  z-index: 1;
+  filter: drop-shadow(0 4px 4px #240710);
+}
+.hub {
+  position: absolute;
+  inset: 37%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#322342, #0e091a);
+  border: 3px solid #ffda8b;
+  box-shadow:
+    0 0 0 5px #461f20,
+    0 0 0 6px #ffa750,
+    0 10px 22px #0d051d;
+}
+.hub img {
+  width: 66%;
+}
+.stage button.primary {
+  margin: auto;
+  width: min(90%, 350px);
+  font-size: 16px;
+  height: 52px;
+  background: linear-gradient(105deg, #ffab47, #ff6528);
+  box-shadow: 0 4px 24px #ff65282b;
+}
+.stage button:disabled {
+  color: #fff;
+  background: #382342;
+  border: 1px solid #985c96;
+}
+.stage button:disabled svg {
+  animation: turn 1.5s linear infinite;
+}
+.stage[aria-busy="true"] .rim:before {
+  animation: turn 5s linear infinite;
+}
+.stage[aria-busy="true"] .hub {
+  box-shadow:
+    0 0 0 4px #ffaf68,
+    0 0 30px #ffe392;
+}
+.stage button:disabled {
+  position: relative;
+  overflow: hidden;
+}
+.stage button:disabled:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  background: #ff9961;
+  height: 3px;
+  animation: progress 4.15s linear forwards;
+  transform-origin: left;
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.stage details {
+  margin-top: 20px;
+  color: #e4d6ec;
+  font-size: 14px;
+}
+.stage ol {
+  columns: 2;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .lottery {
+    grid-template-columns: 100%;
+    margin-top: 18px;
+  }
+  .stage {
+    padding: 18px 12px;
+  }
+  .rim {
+    width: min(90%, 380px);
+  }
+}

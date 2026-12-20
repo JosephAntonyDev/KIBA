@@ -1,10 +1,16 @@
+import { Results } from "../shared/Results";
+import { sound } from "../shared/audio";
 import { Bracket } from "./Bracket";
 import { useState } from "react";
 import { Check, Undo2 } from "lucide-react";
 import type { Editor } from "../events/model";
 import { tournament, record } from "./application";
 import type { Game } from "./domain";
-export function Board({ event: e, save }: Editor) {
+export function Board({
+  event: e,
+  save,
+  audible,
+}: Editor & { audible: boolean }) {
   const { league, rounds, podium } = tournament(e);
   const [showAll, toggle] = useState(false);
   const [limit, setLimit] = useState(24);
@@ -18,7 +24,13 @@ export function Board({ event: e, save }: Editor) {
             key={n}
             disabled={!!g.winner}
             className={g.winner === n ? "winner" : ""}
-            onClick={() => save(record(e, g.id, n))}
+            onClick={() => {
+              const next = record(e, g.id, n);
+              if (save(next)) {
+                if (audible) sound(next.awards.length ? "win" : "pick");
+                if (next.awards.length) window.scrollTo(0, 0);
+              }
+            }}
           >
             {n}
             {g.winner === n && <Check />}
@@ -49,19 +61,25 @@ export function Board({ event: e, save }: Editor) {
           </button>
         )}
       </div>
-      {podium.length > 0 && (
-        <div className="panel">
-          <h2>Podio</h2>
-          {podium.map((n, i) => (
-            <h3 key={n}>
-              {i + 1}º · {n}
-            </h3>
-          ))}
-        </div>
-      )}
+      {podium.length > 0 && <Results event={e} />}
       {league && (
-        <details open={!league.done || !rounds.length} className="panel">
+        <details
+          open={!league.done || !rounds.length}
+          className="panel standing"
+        >
           <summary>Tabla de posiciones</summary>
+          <div className="spread">
+            <b>
+              {league.games.filter((g) => g.winner).length} de{" "}
+              {league.games.length} duelos
+            </b>
+            <small>Fase de liga</small>
+          </div>
+          <progress
+            aria-label="Duelos jugados"
+            value={league.games.filter((g) => g.winner).length}
+            max={league.games.length}
+          />
           <p>
             3 puntos por victoria. En caso de empate prevalece el orden de
             inscripción.
@@ -81,7 +99,9 @@ export function Board({ event: e, save }: Editor) {
             <tbody>
               {league.rows.map((r, i) => (
                 <tr key={r.name} className={i < e.qualifiers ? "winner" : ""}>
-                  <td>{i + 1}</td>
+                  <td>
+                    <span className="rank">{i + 1}</span>
+                  </td>
                   <td>{r.name}</td>
                   <td>{r.played}</td>
                   <td>{r.wins}</td>
@@ -116,14 +136,7 @@ export function Board({ event: e, save }: Editor) {
         rounds={rounds}
         match={match}
       />{" "}
-      <div className="panel">
-        <h3>Premios</h3>
-        {e.prizes.map((prize, i) => (
-          <p key={i}>
-            {i + 1}º · {prize || "Sin premio"} {podium[i] && " · " + podium[i]}
-          </p>
-        ))}
-      </div>
+      {!podium.length && <Results event={e} />}
     </>
   );
 }

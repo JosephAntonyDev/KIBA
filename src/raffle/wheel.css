@@ -16,8 +16,9 @@
   border: 1px solid #50354c;
   padding: 24px 14px;
   background:
-    radial-gradient(ellipse at 50% 43%, #753a6259, #100e1ce8 72%),
-    url(/shadow.webp) center / cover;
+    radial-gradient(ellipse at 50% 43%, #753a6259, #100e1ce8 72%) border-box
+      no-repeat,
+    url(/shadow.webp) center / cover border-box no-repeat;
   overflow-wrap: anywhere;
 }
 .stage .target {

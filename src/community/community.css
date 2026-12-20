@@ -5,8 +5,8 @@
 }
 .clans article {
   background:
-    linear-gradient(110deg, #16161cec, #141420bd),
-    url(/dragon.webp) center/cover;
+    linear-gradient(110deg, #16161cec, #141420bd) border-box no-repeat,
+    url(/dragon.webp) center/cover border-box no-repeat;
 }
 .clans svg {
   vertical-align: middle;
@@ -25,8 +25,8 @@
 .identity {
   flex-wrap: wrap;
   background:
-    linear-gradient(90deg, #151016ee, #0b0a16a3),
-    url(/ronin.webp) center 30% / cover;
+    linear-gradient(90deg, #151016ee, #0b0a16a3) border-box no-repeat,
+    url(/ronin.webp) center 30% / cover border-box no-repeat;
   min-height: 166px;
 }
 .identity h3 {

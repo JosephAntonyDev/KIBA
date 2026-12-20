@@ -15,8 +15,9 @@
 .reveal {
   scroll-margin-block: 36px;
   background:
-    linear-gradient(0deg, #170e0afb, #1b0b0ccb 55%, #291324a6),
-    url(/gold.webp) center / cover;
+    linear-gradient(0deg, #170e0afb, #1b0b0ccb 55%, #291324a6) border-box
+      no-repeat,
+    url(/gold.webp) center / cover border-box no-repeat;
   text-align: center;
   display: grid;
   justify-items: center;

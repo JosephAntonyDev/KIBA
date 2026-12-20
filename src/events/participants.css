@@ -22,8 +22,9 @@ main.arena {
 }
 .eventBanner {
   background:
-    linear-gradient(90deg, #100e15 0%, #1a1015ae 46%, #18111e44 70%, #100e16ba),
-    var(--event-cover, url(/ronin.webp)) center 38% / cover;
+    linear-gradient(90deg, #100e15 0%, #1a1015ae 46%, #18111e44 70%, #100e16ba)
+      border-box no-repeat,
+    var(--event-cover, url(/ronin.webp)) center 38% / cover border-box no-repeat;
   border-radius: 18px;
   padding: 22px 30px;
   border: 1px solid #ffffff20;
@@ -122,8 +123,9 @@ main.arena {
 .arena .stage {
   position: relative;
   background:
-    radial-gradient(ellipse at 50% 43%, #aa543241, #100e1cf5 78%),
-    url(/shadow.webp) center/cover;
+    radial-gradient(ellipse at 50% 43%, #aa543241, #100e1cf5 78%) border-box
+      no-repeat,
+    url(/shadow.webp) center/cover border-box no-repeat;
 }
 .arena .target h3 {
   font: var(--display);

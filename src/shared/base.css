@@ -66,9 +66,12 @@ a.primary {
   justify-content: center;
   font-weight: 650;
   font-size: 14px;
-  transition: 0.16s;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    border-color 0.16s;
 }
-button:not(:disabled):hover,
+button:not(.action):not(:disabled):hover,
 button[aria-pressed="true"] {
   background: #34353d;
 }

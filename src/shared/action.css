@@ -12,7 +12,9 @@
   line-height: 1.25;
   font-weight: 700;
   transition:
-    background 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    filter 0.15s,
     box-shadow 0.15s,
     transform 0.15s;
 }
@@ -23,14 +25,15 @@
 }
 .action.primary {
   color: #1c1008;
-  background: linear-gradient(110deg, #ffac53, #ff702f 85%);
+  background: #ff853c linear-gradient(110deg, #ffac53, #ff702f 85%) border-box
+    no-repeat;
   border-color: #ffab66;
   box-shadow:
     0 2px 0 #a34419,
     0 4px 14px #ff631526;
 }
 .action.primary:not(:disabled):hover {
-  background: #ffac62;
+  filter: brightness(1.09);
   box-shadow:
     0 2px 0 #b5521c,
     0 4px 18px #ff772f55;
@@ -54,6 +57,9 @@
 .action.danger:hover {
   border-color: #ff9b68;
   background: #302720;
+}
+.action.primary:not(:disabled):active {
+  filter: brightness(0.96);
 }
 .action:active:not(:disabled) {
   transform: translateY(1px);

@@ -34,6 +34,8 @@ export const demo = [
   {
     ...sample("dragon", "Liga del dragón", "mixed", 12, "Free Fire"),
 
+    owned: true,
+    plan: { opponents: 2, target: 6, minutes: 10 },
     prizes: ["Pase Booyah", "200 diamantes", "100 diamantes"],
   },
 ] as Competition[];

@@ -1,0 +1,109 @@
+.leagueOptions,
+.fixtureList {
+  display: grid;
+  gap: 14px;
+}
+.leagueOptions output,
+.secured {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffb071;
+  font-weight: 650;
+  background: #ff852513;
+  border-radius: 10px;
+  padding: 14px;
+}
+.leagueOptions svg,
+.secured svg {
+  flex: none;
+}
+.leagueOptions label,
+.leagueOptions select,
+.leagueOptions input,
+.fixtures,
+.leagueLayout .standing {
+  min-width: 0;
+}
+.leagueOptions small,
+.fixtures small {
+  line-height: 1.5;
+}
+.leagueLayout {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.leagueLayout .panel {
+  margin: 0;
+}
+.fixtures progress {
+  height: 8px;
+  width: 100%;
+  accent-color: var(--orange);
+}
+.fixtures .spread b {
+  color: #ffb071;
+}
+.dayNav,
+.fixtureList .match {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 8px;
+}
+.dayNav select {
+  text-align: center;
+  min-width: 0;
+}
+.dayNav button {
+  padding: 0;
+}
+.fixtureList {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: 18px;
+}
+.fixtureList .match {
+  grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+  gap: 5px;
+  margin-top: 5px;
+  background: #111218;
+}
+.fixtureList .match:before {
+  content: "VS";
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  text-align: center;
+  font: var(--display);
+  font-size: 17px;
+  color: #ff9d5b;
+}
+.fixtureList .match button {
+  grid-row: 1;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 4px;
+  min-height: 48px;
+  min-width: 0;
+  white-space: normal;
+}
+.fixtureList .match button.winner {
+  background: #173931;
+}
+.fixtureList .match svg {
+  flex: none;
+}
+@media (min-width: 980px) {
+  .leagueLayout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .leagueLayout .standing td {
+    padding-inline: 2px;
+  }
+  .leagueLayout .standing th {
+    padding-inline: 0;
+  }
+}

@@ -18,6 +18,7 @@ export type Competition = {
   players: string[];
   prizes: string[];
   qualifiers: number;
+  plan?: import("../tournament/schedule").Plan;
   results: Record<string, string>;
   awards: Award[];
 };

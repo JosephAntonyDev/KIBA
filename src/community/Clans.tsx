@@ -60,6 +60,7 @@ export function Clans({ user, update }: Account) {
             Nombre del clan
             <input
               name="name"
+              placeholder="Ej. Lobos de la noche"
               defaultValue={draft.name}
               maxLength={35}
               required

@@ -1,7 +1,7 @@
 import { Results } from "../shared/Results";
 import { sound } from "../shared/audio";
 import { Bracket } from "./Bracket";
-import { useState } from "react";
+import { Fixtures } from "./Fixtures";
 import { Check, Undo2 } from "lucide-react";
 import type { Editor } from "../events/model";
 import { tournament, record } from "./application";
@@ -12,9 +12,6 @@ export function Board({
   audible,
 }: Editor & { audible: boolean }) {
   const { league, rounds, podium } = tournament(e);
-  const [showAll, toggle] = useState(false);
-  const [limit, setLimit] = useState(24);
-  const gamesToShow = league?.games.filter((g) => showAll || !g.winner) ?? [];
   function match(g: Game) {
     return (
       <div className="match" key={g.id}>
@@ -46,7 +43,9 @@ export function Board({
         <p>
           {podium.length
             ? "Resultados finales"
-            : "Toca un duelo para elegir al ganador."}
+            : league && !league.done
+              ? "Toca el nombre de quien ganó cada duelo."
+              : "Toca un duelo para elegir al ganador."}
         </p>
         {last && (
           <button
@@ -63,68 +62,55 @@ export function Board({
       </div>
       {podium.length > 0 && <Results event={e} />}
       {league && (
-        <details
-          open={!league.done || !rounds.length}
-          className="panel standing"
+        <div
+          className="leagueLayout"
+          style={rounds.length ? { gridTemplateColumns: "1fr" } : undefined}
         >
-          <summary>Tabla de posiciones</summary>
-          <div className="spread">
-            <b>
-              {league.games.filter((g) => g.winner).length} de{" "}
-              {league.games.length} duelos
-            </b>
-            <small>Fase de liga</small>
-          </div>
-          <progress
-            aria-label="Duelos jugados"
-            value={league.games.filter((g) => g.winner).length}
-            max={league.games.length}
-          />
-          <p>
-            3 puntos por victoria. En caso de empate prevalece el orden de
-            inscripción.
-            {e.format === "mixed" &&
-              " Clasifican los primeros " + e.qualifiers + "."}
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Jugador</th>
-                <th>PJ</th>
-                <th>PG</th>
-                <th>Pts</th>
-              </tr>
-            </thead>
-            <tbody>
-              {league.rows.map((r, i) => (
-                <tr key={r.name} className={i < e.qualifiers ? "winner" : ""}>
-                  <td>
-                    <span className="rank">{i + 1}</span>
-                  </td>
-                  <td>{r.name}</td>
-                  <td>{r.played}</td>
-                  <td>{r.wins}</td>
-                  <td>{r.points}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <button
-            onClick={() => {
-              toggle(!showAll);
-              setLimit(24);
-            }}
-          >
-            {showAll ? "Solo pendientes" : "Todos los duelos"}
-          </button>
-          <div className="duels">{gamesToShow.slice(0, limit).map(match)}</div>
-          {gamesToShow.length > limit && (
-            <button onClick={() => setLimit(limit + 24)}>
-              Mostrar más duelos ({gamesToShow.length - limit} restantes)
-            </button>
+          {rounds.length ? (
+            <details>
+              <summary>Duelos de liga</summary>
+              <Fixtures event={e} league={league} match={match} />
+            </details>
+          ) : (
+            <Fixtures event={e} league={league} match={match} />
           )}
-        </details>
+          <details
+            open={!league.done || !rounds.length}
+            className="panel standing"
+          >
+            <summary>Tabla de posiciones</summary>
+            <p>
+              3 puntos por victoria. En caso de empate prevalece el orden de
+              inscripción.
+              {e.format === "mixed" &&
+                " Clasifican los primeros " + e.qualifiers + "."}
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Jugador</th>
+                  <th>PJ</th>
+                  <th>PG</th>
+                  <th>Pts</th>
+                </tr>
+              </thead>
+              <tbody>
+                {league.rows.map((r, i) => (
+                  <tr key={r.name} className={i < e.qualifiers ? "winner" : ""}>
+                    <td>
+                      <span className="rank">{i + 1}</span>
+                    </td>
+                    <td>{r.name}</td>
+                    <td>{r.played}</td>
+                    <td>{r.wins}</td>
+                    <td>{r.points}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        </div>
       )}
       <Bracket
         players={

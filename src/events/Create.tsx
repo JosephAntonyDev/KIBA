@@ -1,3 +1,5 @@
+import { LeagueOptions } from "../tournament/LeagueOptions";
+import { readPlan } from "../tournament/schedule";
 import { Action } from "../shared/Action";
 import { GamePicker } from "../games/Catalog";
 import { Roster } from "../community/Roster";
@@ -12,7 +14,8 @@ const hints = {
   cup: "Quien gana avanza. Si eliges tres lugares, habrá duelo por el bronce cuando haya dos semifinales.",
   mixed:
     "Liga y eliminación directa. Con dos finalistas, el tercer lugar se toma de la tabla.",
-  league: "Todos contra todos. Gana quien acumule más puntos.",
+  league:
+    "Elige cuántos rivales tendrá cada jugador y cómo se decide el primer lugar.",
   wheel: "Un premio por giro. Cada persona solo puede ganar una vez.",
 };
 export function Create({
@@ -26,6 +29,8 @@ export function Create({
   clanId?: string;
   save: (e: Competition) => boolean;
 }) {
+  const [qualified, qualify] = useState(2);
+  const [places, place] = useState(1);
   const [format, set] = useState<Format>("cup");
   const [names, edit] = useState(
     clans.find((c) => c.id === clanId)?.members.join("\n") ?? "",
@@ -56,6 +61,7 @@ export function Create({
             players,
             prizes,
             qualifiers,
+            plan: readPlan(data),
             clan: clan?.name,
             clanId: clan?.id,
           };
@@ -93,15 +99,15 @@ export function Create({
             </button>
           ))}
         </div>
-        <small>
-          {hints[format]}{" "}
-          {["mixed", "league"].includes(format) &&
-            "Cada victoria suma 3 puntos. Los empates se resuelven por orden de inscripción."}
-        </small>
+        <small>{hints[format]}</small>
         {format === "mixed" && (
           <label>
             Clasificados
-            <select name="count">
+            <select
+              name="count"
+              value={qualified}
+              onChange={(ev) => qualify(+ev.target.value)}
+            >
               {[2, 4, 8, 16, 32].map((n) => (
                 <option key={n}>{n}</option>
               ))}
@@ -109,7 +115,14 @@ export function Create({
           </label>
         )}
         <Roster clans={clans} initial={clanId} names={names} edit={edit} />
-        <Places count={players.length} format={format} />
+        {(format === "mixed" || format === "league") && (
+          <LeagueOptions
+            count={players.length}
+            qualified={format === "mixed" ? qualified : 0}
+            places={places}
+          />
+        )}
+        <Places count={players.length} format={format} onPlaces={place} />
         {error && <strong role="alert">{error}</strong>}
         <Action>Crear {wheel ? "sorteo" : "torneo"}</Action>
       </form>

@@ -1,3 +1,5 @@
+import { LeagueOptions } from "../tournament/LeagueOptions";
+import { readPlan } from "../tournament/schedule";
 import { Action, Back } from "../shared/Action";
 import { useState, useRef } from "react";
 import { RotateCcw, Trash2 } from "lucide-react";
@@ -12,6 +14,7 @@ export function Edit({
   save,
   remove,
 }: Editor & { remove: () => boolean }) {
+  const [places, place] = useState(e.prizes.length);
   const [deleting, set] = useState(false);
   const [error, warn] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -36,6 +39,7 @@ export function Edit({
               title: read("title"),
               game: read("game"),
               cover: read("cover"),
+              plan: started ? e.plan : readPlan(data),
               prizes: data.getAll("prize").map((p) => String(p).trim()),
             });
             if (save(next)) location.hash = back;
@@ -58,7 +62,16 @@ export function Edit({
           <GamePicker initial={e.game} />
         </div>
         <CoverPicker initial={e.cover} />
+        {!started && (e.format === "mixed" || e.format === "league") && (
+          <LeagueOptions
+            initial={e.plan ?? { opponents: 0, target: 0, minutes: 10 }}
+            count={e.players.length}
+            qualified={e.format === "mixed" ? e.qualifiers : 0}
+            places={places}
+          />
+        )}
         <Places
+          onPlaces={place}
           format={e.format}
           count={e.players.length}
           initial={e.prizes}

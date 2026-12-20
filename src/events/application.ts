@@ -1,3 +1,4 @@
+import { opponentCount } from "../tournament/schedule";
 import { validNames } from "../community/account";
 import type { Competition } from "./model";
 export type Draft = Pick<
@@ -9,6 +10,7 @@ export type Draft = Pick<
   | "players"
   | "format"
   | "qualifiers"
+  | "plan"
   | "prizes"
 >;
 export function validate(d: Draft) {
@@ -21,6 +23,11 @@ export function validate(d: Draft) {
     (![2, 4, 8, 16, 32].includes(qualifiers) || qualifiers >= players.length)
   )
     return "Elige menos clasificados que participantes.";
+  if (
+    d.plan &&
+    d.plan.target > 3 * opponentCount(players.length, d.plan.opponents)
+  )
+    return "Baja la meta de puntos antes de quitar participantes.";
   if (!validNames(players)) return "Usa nombres únicos de hasta 28 caracteres.";
   if (
     !prizes.length ||

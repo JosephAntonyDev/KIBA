@@ -1,6 +1,7 @@
+import { schedule, type Plan } from "./schedule";
 export type Game = { id: string; a: string; b: string; winner?: string };
 type Results = Record<string, string>;
-export function standings(players: string[], results: Results) {
+export function standings(players: string[], results: Results, plan?: Plan) {
   const rows = players.map((name, seed) => ({
     name,
     seed,
@@ -8,23 +9,43 @@ export function standings(players: string[], results: Results) {
     wins: 0,
     points: 0,
   }));
-  const games: Game[] = [];
-  rows.forEach((a, i) =>
-    rows.slice(i + 1).forEach((b) => {
-      const id = "l" + i + "-" + b.seed;
-      const winner = results[id];
-      games.push({ id, a: a.name, b: b.name, winner });
+  const days = schedule(players.length, plan?.opponents).map((pairs) =>
+    pairs.map(([i, j]): Game => {
+      const id = "l" + Math.min(i, j) + "-" + Math.max(i, j);
+      const a = rows[i],
+        b = rows[j],
+        winner = results[id];
       if (winner) {
         a.played++;
         b.played++;
-        const row = a.name === winner ? a : b;
+        const row = winner === a.name ? a : b;
         row.wins++;
         row.points += 3;
       }
+      return { id, a: a.name, b: b.name, winner };
     }),
   );
-  rows.sort((a, b) => b.points - a.points || a.seed - b.seed);
-  return { games, rows, done: games.every((g) => g.winner) };
+  const games = days.flat();
+  const scores = new Map<string, number>();
+  let leader: string | undefined;
+  if (plan?.target) {
+    for (const [id, name] of Object.entries(results)) {
+      if (!id.startsWith("l")) continue;
+      const pts = (scores.get(name) ?? 0) + 3;
+      scores.set(name, pts);
+      if (pts >= plan.target) {
+        leader = name;
+        break;
+      }
+    }
+  }
+  rows.sort(
+    (a, b) =>
+      Number(b.name === leader) - Number(a.name === leader) ||
+      b.points - a.points ||
+      a.seed - b.seed,
+  );
+  return { days, games, rows, leader, done: games.every((g) => g.winner) };
 }
 
 const roundNames: Record<number, string> = {

@@ -1,7 +1,8 @@
 import type { Competition } from "../events/model";
 import { standings, playoff } from "./domain";
 export function tournament(e: Competition) {
-  const league = e.format === "cup" ? null : standings(e.players, e.results);
+  const league =
+    e.format === "cup" ? null : standings(e.players, e.results, e.plan);
   const ranked = league?.rows.map((r) => r.name) ?? [];
   const seeds = ranked.slice(0, e.qualifiers);
   const seeded = seeds

@@ -5,11 +5,13 @@ export function Places({
   count,
   initial = [],
   locked = false,
+  onPlaces,
 }: {
   format: Format;
   count: number;
   initial?: string[];
   locked?: boolean;
+  onPlaces?: (n: number) => void;
 }) {
   const [requested, choose] = useState(initial.length || 1);
   const wheel = format === "wheel";
@@ -24,7 +26,10 @@ export function Places({
         <select
           disabled={locked}
           value={places}
-          onChange={(e) => choose(Number(e.target.value))}
+          onChange={(e) => {
+            choose(Number(e.target.value));
+            onPlaces?.(Number(e.target.value));
+          }}
         >
           {Array.from({ length: max }, (_, i) => (
             <option key={i}>{i + 1}</option>

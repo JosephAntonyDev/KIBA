@@ -55,10 +55,14 @@ export function Access({ identity }: { identity: Identity }) {
   return (
     <main className="access">
       <div className="accessArt">
-        <div className="brand">
+        <a
+          className="brand"
+          href="#portada"
+          aria-label="Volver a la portada de KIBA"
+        >
           <img src="/kiba.svg" alt="" />
           KIBA
-        </div>
+        </a>
         <div>
           <span>Arena de clanes</span>
           <h1>

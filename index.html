@@ -4,7 +4,34 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0d0e11" />
-    <title>KIBA · Arena de clanes</title>
+    <title>KIBA · Torneos y sorteos para tu clan</title>
+    <meta
+      name="description"
+      content="Organiza torneos, ligas y sorteos para hasta 50 jugadores. Comparte tu evento por WhatsApp para seguir los resultados en vivo sin iniciar sesión."
+    />
+    <meta property="og:title" content="KIBA · Torneos y sorteos para tu clan" />
+    <meta
+      property="og:description"
+      content="Crea tu evento y compártelo con tu clan. Sigue los cruces y premios en vivo."
+    />
+    <meta
+      property="og:image"
+      content="https://kiba.josephantonydev.workers.dev/ronin.webp"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://kiba.josephantonydev.workers.dev/" />
+    <script>
+      if (!location.hash || location.hash === "#portada") {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "image";
+        link.fetchPriority = "high";
+        link.imageSrcset = "/ronin-small.webp 1152w, /ronin.webp 2172w";
+        link.imageSizes =
+          "(max-width: 760px) min(100vw, 380px), (max-width: 1100px) 1120px, 120vw";
+        document.head.append(link);
+      }
+    </script>
     <link rel="icon" href="/kiba.svg" />
   </head>
   <body style="margin: 0; background: #0d0e11">

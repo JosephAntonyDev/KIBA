@@ -34,7 +34,10 @@ export function Gate({
   children: (s: Session) => ReactNode;
 }) {
   const [session, set] = useState<Session | null>();
-  useEffect(() => identity.observe(set), [identity]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    return identity.observe(set);
+  }, [identity]);
   if (session === undefined) return <Loading />;
   return session ? children(session) : <Access identity={identity} />;
 }

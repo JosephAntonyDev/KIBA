@@ -1,3 +1,5 @@
+import { Landing } from "./landing/Landing";
+import { exampleFor } from "./landing/examples";
 import { EventClan } from "./events/EventClan";
 import { Edit } from "./events/Edit";
 import { coverUrl } from "./events/manage";
@@ -61,7 +63,7 @@ function App({ session, route }: { session: Session; route: string }) {
   async function logout() {
     try {
       await firebase.logout();
-      location.hash = "inicio";
+      location.hash = "portada";
     } catch {
       setLogoutError("No se pudo cerrar la sesión. Intenta de nuevo.");
     }
@@ -204,10 +206,25 @@ function Router() {
     return () => window.removeEventListener("hashchange", change);
   }, []);
   const [page, token, tab] = hash.slice(1).split("/");
+  if (["", "portada", "explorar", "guia"].includes(page))
+    return <Landing identity={firebase} page={page} filter={token ?? ""} />;
+  if (page === "ejemplo") {
+    const example = exampleFor(token);
+    if (!example)
+      return <Landing identity={firebase} page="explorar" filter="todos" />;
+    return (
+      <Spectator
+        key={hash}
+        token={token}
+        example={example}
+        roster={tab === "participantes"}
+      />
+    );
+  }
   if (page === "ver")
     return (
       <Spectator
-        key={token}
+        key={"live/" + token}
         token={token ?? ""}
         subscribe={subscribe}
         roster={tab === "participantes"}

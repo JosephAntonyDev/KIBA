@@ -1,0 +1,150 @@
+import { useEffect, useState, useRef } from "react";
+import { ArrowRight, Plus, LogIn, Menu, X, ArrowUp } from "lucide-react";
+import { Action } from "../shared/Action";
+import type { Identity } from "../auth/ports";
+import { Examples } from "./Showcase";
+import { Guide } from "./Guide";
+import "./landing.css";
+import "./examples.css";
+
+const links = [
+  ["portada", "Inicio"],
+  ["explorar", "Eventos"],
+  ["guia", "Cómo funciona"],
+] as const;
+function Navigation({
+  identity,
+  section,
+}: {
+  identity: Identity;
+  section: string;
+}) {
+  const [signedIn, set] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
+  useEffect(
+    () => identity.observe((session) => set(Boolean(session))),
+    [identity],
+  );
+  const navigation = (
+    <nav aria-label="Secciones de KIBA">
+      {links.map(([id, title]) => (
+        <a
+          key={id}
+          href={"#" + id}
+          aria-current={section === id ? "location" : undefined}
+          onClick={() => menu.current?.close()}
+        >
+          {title}
+        </a>
+      ))}
+    </nav>
+  );
+  return (
+    <header>
+      <div className="wrap welcomeBar">
+        <a className="brand" href="#portada">
+          <img src="/kiba.svg" alt="" width="43" height="40" />
+          KIBA
+        </a>
+        {navigation}
+        <Action href="#inicio" variant="secondary">
+          {signedIn ? "Mis eventos" : "Iniciar sesión"}
+          {signedIn ? <ArrowRight /> : <LogIn />}
+        </Action>
+        <button
+          className="menuTrigger"
+          aria-label="Abrir menú"
+          onClick={() => menu.current?.showModal()}
+        >
+          <Menu />
+        </button>
+        <dialog
+          ref={menu}
+          className="drawer"
+          aria-label="Menú de portada"
+          onClick={(e) => {
+            if (e.target === menu.current) menu.current?.close();
+          }}
+        >
+          <div>
+            <div className="spread">
+              <h2>Menú</h2>
+              <button
+                aria-label="Cerrar menú"
+                onClick={() => menu.current?.close()}
+              >
+                <X />
+              </button>
+            </div>
+            {navigation}
+          </div>
+        </dialog>
+      </div>
+    </header>
+  );
+}
+export function Landing({
+  identity,
+  page,
+  filter,
+}: {
+  identity: Identity;
+  page: string;
+  filter: string;
+}) {
+  const section = page || "portada";
+  useEffect(() => {
+    const target = document.getElementById(section);
+    target?.scrollIntoView({ block: "start" });
+    if (section !== "portada") target?.focus({ preventScroll: true });
+  }, [section, filter]);
+  return (
+    <div className="welcome" id="portada">
+      <Navigation identity={identity} section={section} />
+      <main>
+        <section className="welcomeHero">
+          <img
+            src="/ronin.webp"
+            srcSet="/ronin-small.webp 1152w, /ronin.webp 2172w"
+            sizes="(max-width: 760px) min(100vw, 380px), (max-width: 1100px) 1120px, 120vw"
+            alt=""
+            fetchPriority="high"
+            width="2172"
+            height="724"
+          />
+          <div className="wrap">
+            <h1>
+              Tu clan.
+              <br />
+              <em>Tu arena.</em>
+            </h1>
+            <p>
+              Organiza torneos y sorteos para hasta 50 jugadores. Comparte los
+              resultados en vivo con tu clan.
+            </p>
+            <div>
+              <Action href="#explorar/torneos">
+                Ver torneos <ArrowRight />
+              </Action>
+              <Action variant="secondary" href="#crear">
+                <Plus />
+                Crear evento
+              </Action>
+            </div>
+          </div>
+        </section>
+        <Examples filter={filter} />
+        <Guide />
+      </main>
+      <footer className="wrap">
+        <a className="brand" href="#portada">
+          <img src="/kiba.svg" width="30" height="28" alt="" />
+          KIBA
+        </a>
+        <a href="#portada">
+          Volver arriba <ArrowUp />
+        </a>
+      </footer>
+    </div>
+  );
+}

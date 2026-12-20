@@ -18,24 +18,26 @@ export function Spectator({
   token,
   subscribe,
   roster,
+  example,
 }: {
   token: string;
-  subscribe: Subscribe;
+  subscribe?: Subscribe;
+  example?: Competition;
   roster: boolean;
 }) {
-  const [event, show] = useState<Competition>();
+  const [event, show] = useState<Competition | undefined>(example);
   const [state, set] = useState<LiveState>("connecting");
-  useEffect(() => subscribe(token, show, set), [token, subscribe]);
+  useEffect(() => subscribe?.(token, show, set), [token, subscribe]);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [roster]);
-  const back = "#ver/" + token;
+  const back = (example ? "#ejemplo/" : "#ver/") + token;
   const participants = back + "/participantes";
   return (
     <>
       <header>
         <div className="wrap bar">
-          <a className="brand" href={back}>
+          <a className="brand" href="#portada">
             <img src="/kiba.svg" alt="" />
             KIBA
           </a>
@@ -57,11 +59,18 @@ export function Spectator({
         ) : (
           <>
             <div className="liveRow">
-              <span className={state} role="status">
-                <Radio />
-                {labels[state]}
-              </span>
-              Modo espectador
+              {example ? (
+                <a className="action secondary" href="#explorar">
+                  <ArrowLeft />
+                  Ver ejemplos
+                </a>
+              ) : (
+                <span className={state} role="status">
+                  <Radio />
+                  {labels[state]}
+                </span>
+              )}
+              {example ? "Evento de ejemplo" : "Modo espectador"}
             </div>
             {event &&
               (roster ? (
@@ -89,9 +98,10 @@ export function Spectator({
                       event={event}
                       participants={participants}
                       audible={false}
+                      example={!!example}
                     />
                   ) : (
-                    <Board event={event} audible={false} />
+                    <Board event={event} audible={false} example={!!example} />
                   )}
                 </>
               ))}

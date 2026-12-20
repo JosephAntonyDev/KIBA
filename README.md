@@ -2,6 +2,10 @@
 
 Aplicación React, TypeScript y Vite con Firebase Auth y [KIBA-API](https://github.com/JosephAntonyDev/KIBA-API). Con Node 24 ejecuta `npm ci`, `npm run dev` y abre [KIBA](http://localhost:5196/). Usa `npm test` y `npm run build` para verificar la aplicación. El servidor de desarrollo reenvía /v1 a producción. Usa una cuenta de prueba. Los cambios son reales.
 
+## Portada
+
+La raíz abre una portada pública. Los ejemplos de #explorar reutilizan el modo espectador con datos estáticos y no exponen eventos reales. #inicio y #crear pasan por Firebase. Las rutas #ver siguen abriendo los enlaces del clan sin registro.
+
 ## Compartir en vivo
 
 En un evento propio, abre Compartir y crea el enlace. Puedes copiarlo o abrir WhatsApp para elegir el destinatario. Cualquiera con la URL puede ver los nombres, el juego, los premios y los resultados. Desactivar enlace corta el acceso. Volver a activarlo genera otro enlace. La vista de espectador usa EventSource y reintenta si pierde la conexión.
@@ -23,6 +27,8 @@ Elige de uno a tres lugares en copas o formato mixto. En liga y ruleta puedes el
 Los datos se cargan al iniciar sesión y recargar la página. Las ediciones concurrentes se rechazan si la revisión está desactualizada. El contenido del antiguo prototipo no se importa. Cloudflare Workers Builds publica dist con Wrangler.
 
 ## Referencias de diseño
+
+La portada toma como referencia la composición de [esta propuesta para eSports](https://dribbble.com/shots/27104861-Gaming-Website-Design-Esports-Tournament-Landing-Page-UI-UX) y la entrada a torneos de [TeamWars](https://teamwars.pro/es). KIBA muestra ejemplos sin publicar los eventos de los usuarios y adapta el encuadre del samurái en móvil.
 
 La [tabla M7 Arena](https://dribbble.com/shots/27234445-Daily-UI-019-M7-Arena-eSports-Leaderboard) inspiró separar el ganador destacado del detalle de lugares para mantener legibles los nombres en móvil. [Ruleta Aleatoria](https://ruleta-aleatoria.es/) reúne audio y resultados. Aquí el volumen se mantiene bajo mediante síntesis Web Audio y se puede silenciar desde Ajustes. El selector usa un diálogo nativo con cierre por Escape siguiendo el [patrón de WAI](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 

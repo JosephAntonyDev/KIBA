@@ -1,3 +1,4 @@
+import { coverGroups } from "../src/shared/artwork";
 import { portraitGroups, logoGroups } from "../src/shared/artwork";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -81,5 +82,11 @@ test("Los personajes disponibles para el perfil también se pueden elegir como l
   for (const name of ["Nolan", "Alpha", "Sun"]) {
     assert.ok(Object.values(portraitGroups["Mobile Legends"]).includes(name));
     assert.ok(Object.values(covers).includes(name));
+  }
+});
+test("Cada categoría de portadas completa páginas de cuatro tarjetas", () => {
+  for (const [name, group] of Object.entries(coverGroups)) {
+    assert.ok(Object.keys(group).length > 0);
+    assert.equal(Object.keys(group).length % 4, 0, name);
   }
 });

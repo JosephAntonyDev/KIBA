@@ -126,6 +126,7 @@ button.zoomPhoto {
   color: var(--orange);
   border-color: currentColor;
 }
+.identity .expandSample,
 .covers .expandSample {
   position: relative;
   display: block;

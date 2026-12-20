@@ -50,22 +50,59 @@
 .clans .line:last-child {
   align-self: end;
 }
-.identity {
+.identity.panel {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.identity .expandSample {
+  border-radius: 0;
+}
+.profileBanner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.identityInfo {
+  padding: 18px 22px;
   flex-wrap: wrap;
-  background:
-    linear-gradient(90deg, #151016ee, #0b0a16a3) border-box no-repeat,
-    var(--profile-cover) center 30% / cover border-box no-repeat;
-  min-height: 166px;
+  gap: 16px;
+}
+.identityInfo .line:first-child {
+  flex: 1;
+  min-width: min(100%, 240px);
+  gap: 14px;
+}
+.identityInfo .line:first-child div {
+  min-width: 0;
+}
+.identityInfo .line:last-child {
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .identity h3 {
   font: var(--display);
-  font-size: 36px;
+  font-size: 32px;
 }
 .identity p {
-  color: #eee;
+  color: #c6c6d0;
+  font-size: 14px;
 }
-.identity .line {
-  flex-wrap: wrap;
+@media (max-width: 640px) {
+  .identityInfo {
+    padding: 14px;
+  }
+  .identityInfo .line:last-child {
+    width: 100%;
+  }
+  .identityInfo .line:last-child > * {
+    flex: auto;
+    padding-inline: 8px;
+  }
+  .identity .avatar {
+    width: 58px;
+    height: 58px;
+  }
 }
 .avatar {
   width: 72px;

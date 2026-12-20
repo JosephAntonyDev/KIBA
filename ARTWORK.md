@@ -51,3 +51,11 @@ Los retratos se sirven desde `public/avatars` en WebP. Alpha y Sun también tien
 - [Valorant API](https://valorant-api.com/v1/agents?isPlayableCharacter=true), iconos de agentes de Riot Games.
 - [Data Dragon](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json), iconos de campeones de League of Legends, versión 16.24.1.
 - [Brawlify](https://brawlify.com/brawlers/), retratos de Brawl Stars de Supercell.
+
+## Más portadas
+
+- Mobile Legends incluye también los retratos panorámicos de Gusion, Layla, Fanny, Lancelot y Alucard de las fichas enlazadas arriba.
+- League of Legends utiliza ilustraciones de [Data Dragon de Riot Games](https://developer.riotgames.com/docs/lol#data-dragon) de Ahri, Jinx, Yasuo, Akali, Zed, Lux, Ekko y Vi.
+- Kitsune de otoño, Castillo lunar, Islas del cielo, Rōnin estelar y Ciudad neón se generaron para KIBA.
+
+Las portadas de Valorant, Rocket League, Fortnite y Rainbow Six Siege utilizan arte promocional y capturas de las fichas de Xbox enlazadas en el catálogo.

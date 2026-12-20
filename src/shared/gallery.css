@@ -38,10 +38,16 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-.artGallery.cover .artGrid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+.artGallery.cover {
+  container-type: inline-size;
+}
+@container (max-width: 510px) {
+  .artGallery.cover .artGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .artGrid button {
+  width: 100%;
   padding: 2px;
   border-radius: 10px;
   min-width: 0;

@@ -32,32 +32,39 @@ export function Profile({
     <>
       <h2>Mi perfil</h2>
       <section className="panel identity">
-        <div className="line">
-          <ZoomImage
-            compact
-            className="avatar"
-            src={coverUrl(editing ? avatar : user.avatar)}
-            title={"Foto de perfil de " + user.alias}
-          />
-          <div>
-            <h3>{user.alias}</h3>
-            <p>{user.bio}</p>
+        <ZoomImage
+          className="profileBanner"
+          src={coverUrl(user.banner ?? "ronin")}
+          title="Portada de perfil"
+        />
+        <div className="identityInfo">
+          <div className="line">
+            <ZoomImage
+              compact
+              className="avatar"
+              src={coverUrl(editing ? avatar : user.avatar)}
+              title={"Foto de perfil de " + user.alias}
+            />
+            <div>
+              <h3>{user.alias}</h3>
+              <p>{user.bio}</p>
+            </div>
           </div>
-        </div>
-        <div className="line">
-          <button
-            onClick={() => {
-              pick(user.avatar);
-              set(!editing);
-            }}
-          >
-            <Pencil />
-            {editing ? "Cancelar" : "Editar perfil"}
-          </button>
-          <Action href="#ajustes" className="prefs" variant="secondary">
-            <Settings />
-            Ajustes
-          </Action>
+          <div className="line">
+            <button
+              onClick={() => {
+                pick(user.avatar);
+                set(!editing);
+              }}
+            >
+              <Pencil />
+              {editing ? "Cancelar" : "Editar perfil"}
+            </button>
+            <Action href="#ajustes" className="prefs" variant="secondary">
+              <Settings />
+              Ajustes
+            </Action>
+          </div>
         </div>
       </section>
       {editing && (

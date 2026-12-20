@@ -1,0 +1,161 @@
+.back {
+  margin-bottom: 24px;
+  width: fit-content;
+}
+.back + .status {
+  margin-bottom: 10px;
+}
+.panel,
+.match {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(15px, 3vw, 30px);
+  margin-top: 22px;
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+form.panel {
+  max-width: 830px;
+}
+.pair,
+.formats,
+.duels,
+.rounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 14px;
+}
+.formats {
+  grid-template-columns: repeat(2, 1fr);
+}
+form label {
+  display: grid;
+  gap: 9px;
+  font-size: 14px;
+}
+form input,
+textarea,
+form select {
+  background: #111216;
+  width: 100%;
+  resize: vertical;
+}
+.formats button[aria-pressed="true"] {
+  color: var(--orange);
+  border-color: currentColor;
+  background: #33221d;
+}
+[role="alert"] {
+  color: #ff936a;
+}
+.rounds {
+  align-items: start;
+}
+.match {
+  padding: 8px;
+  gap: 4px;
+  margin-top: 12px;
+}
+.match button {
+  justify-content: space-between;
+  background: #24252c;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.match button:not(:disabled):hover {
+  background: #64321f;
+}
+button:disabled {
+  cursor: default;
+  color: var(--dim);
+}
+.winner,
+button.winner {
+  color: #65e8b1;
+}
+summary {
+  font-weight: 700;
+}
+details.panel > * + * {
+  margin-top: 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+td,
+th {
+  padding: 9px 5px;
+  border-bottom: 1px solid var(--line);
+}
+td:nth-child(2) {
+  width: 55%;
+}
+.history {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.wheel {
+  justify-items: center;
+  text-align: center;
+  font-weight: 600;
+  grid-template-columns: 100%;
+}
+.rim {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  margin: 15px auto;
+}
+.rim:after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: calc(50% - 14px);
+  border: 14px solid transparent;
+  border-top: 30px solid white;
+  filter: drop-shadow(0 3px 4px black);
+}
+.disk {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 5px solid #43454e;
+  position: relative;
+}
+.disk b {
+  position: absolute;
+  display: block;
+  width: 49%;
+  left: 50%;
+  top: calc(50% - 8px);
+  font-size: clamp(10px, 2.5vw, 13px);
+  line-height: 16px;
+  transform-origin: left center;
+  padding-left: 15%;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.disk:after {
+  content: "";
+  position: absolute;
+  inset: 41%;
+  background: #121317 url(/kiba.svg) center/65% no-repeat;
+  border-radius: 50%;
+}
+ol {
+  text-align: left;
+  line-height: 1.9;
+  max-width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

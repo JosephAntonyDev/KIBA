@@ -1,0 +1,28 @@
+export const formats = {
+  cup: "Eliminación directa",
+  league: "Liga",
+  mixed: "Liga + eliminatorias",
+  wheel: "Ruleta",
+};
+export type Format = keyof typeof formats;
+export type Award = { name: string; prize: string; at: number };
+export type Competition = {
+  id: string;
+  title: string;
+  game: string;
+  cover: string;
+  format: Format;
+  players: string[];
+  prizes: string[];
+  qualifiers: number;
+  results: Record<string, string>;
+  awards: Award[];
+};
+export interface EventStore {
+  load(): Competition[];
+  save(events: Competition[]): void;
+}
+export type Editor = {
+  event: Competition;
+  save: (event: Competition) => boolean;
+};

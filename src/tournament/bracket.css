@@ -1,0 +1,101 @@
+.tree {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(var(--count), minmax(175px, 1fr));
+  overflow: auto;
+  padding-bottom: 14px;
+}
+.tree section {
+  display: flex;
+  flex-direction: column;
+}
+.tree h3 {
+  font-size: 18px;
+  margin: 12px 0;
+  position: sticky;
+  top: 0;
+}
+.tree .active h3 {
+  color: var(--orange);
+}
+.slot {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding: 7px 0;
+}
+.tree .match {
+  margin: 0;
+  padding: 5px;
+  border-radius: 10px;
+  min-width: 0;
+}
+.tree .match button {
+  padding: 8px 10px;
+  min-height: 36px;
+}
+.tree .match button:not(:disabled) {
+  border-color: #845038;
+}
+.tree .waiting {
+  background: #14151a;
+  color: #9495a1;
+  border-style: dashed;
+  padding: 12px 15px;
+  min-height: 88px;
+  align-items: center;
+  font-size: 14px;
+}
+.tree section:not(:last-child) .slot:after,
+.tree section:not(:first-child) .slot:before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 50%;
+  border: solid #555663;
+  border-width: 1px 1px 0 0;
+  left: 100%;
+  top: 50%;
+}
+.tree section:not(:last-child) .slot:nth-child(odd):after {
+  top: 0;
+  border-width: 0 1px 1px 0;
+}
+.tree section:not(:first-child) .slot:before {
+  height: 0;
+  border-width: 1px 0 0;
+  left: -15px;
+}
+.stagePicker {
+  display: none;
+}
+.bronze {
+  max-width: 420px;
+}
+@media (max-width: 960px) {
+  .stagePicker {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .stagePicker button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .stagePicker button[aria-pressed="true"] {
+    color: var(--orange);
+  }
+  .tree {
+    display: block;
+  }
+  .tree section:not(.active),
+  .tree .slot:before,
+  .tree .slot:after {
+    display: none;
+  }
+  .tree .match button {
+    min-height: 44px;
+  }
+}

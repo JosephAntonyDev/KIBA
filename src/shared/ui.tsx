@@ -62,17 +62,25 @@ export function Type({ event: e }: { event: Competition }) {
     </span>
   );
 }
-export function Meta({ event: e }: { event: Competition }) {
+export function Meta({
+  event: e,
+  hideCount,
+}: {
+  event: Competition;
+  hideCount?: boolean;
+}) {
   return (
     <div className="meta">
       <span>
         <Gamepad2 />
         {e.game}
       </span>
-      <span>
-        <Users />
-        {e.players.length} participantes
-      </span>
+      {!hideCount && (
+        <span>
+          <Users />
+          {e.players.length} participantes
+        </span>
+      )}
       <span>{formats[e.format]}</span>
       {e.clan && <span>{e.clan}</span>}
     </div>

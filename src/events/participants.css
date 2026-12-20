@@ -1,0 +1,237 @@
+main.arena {
+  width: min(94%, 1530px);
+  padding-top: 20px;
+}
+.arena .back {
+  margin-bottom: 14px;
+}
+.eventBanner,
+.eventBanner > a,
+.peopleTools,
+.people article,
+.lineup a,
+.lineup h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eventBanner,
+.peopleTools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.eventBanner {
+  background:
+    linear-gradient(90deg, #100e15 0%, #1a1015ae 46%, #18111e44 70%, #100e16ba),
+    url(/ronin.webp) center 38% / cover;
+  border-radius: 18px;
+  padding: 22px 30px;
+  border: 1px solid #ffffff20;
+  overflow-wrap: anywhere;
+}
+.eventBanner h2 {
+  font-size: clamp(32px, 3vw, 50px);
+  margin: 6px 0 10px;
+}
+.eventBanner .meta {
+  margin: 0;
+  font-size: 14px;
+}
+.eventBanner > a,
+.poolLink {
+  font-size: 14px;
+  font-weight: 600;
+}
+.eventBanner > a {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #16121bea;
+  border: 1px solid #ffaf7659;
+}
+.eventBanner > a svg:first-child,
+.lineup h3 svg,
+.lineup > a {
+  color: #ff9963;
+}
+.eventBanner > a:hover,
+.people article:hover {
+  border-color: var(--orange);
+}
+.lineup {
+  display: none;
+}
+.poolLink {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px;
+  color: #ffe4be;
+}
+.peopleTools {
+  margin: 24px 0;
+}
+.peopleTools input {
+  width: min(100%, 370px);
+}
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 335px), 1fr));
+  gap: 12px;
+}
+.people article,
+.lineup {
+  background: var(--panel);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 14px;
+}
+.people article {
+  gap: 6px;
+}
+.people article > div,
+.lineup strong {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.people article > div {
+  padding-left: 6px;
+}
+.people article button {
+  padding: 11px;
+  background: #24252d;
+  color: #dfdce7;
+}
+.people article button:last-child:hover {
+  color: #ff895f;
+}
+.face {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-weight: 750;
+  font-size: 13px;
+  flex: none;
+  border: 1px solid #ffffff19;
+}
+.personForm {
+  display: grid;
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+.arena .stage {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 43%, #aa543241, #100e1cf5 78%),
+    url(/shadow.webp) center/cover;
+}
+.arena .target h3 {
+  font: var(--display);
+  font-size: 32px;
+}
+.arena .rim {
+  width: min(90%, clamp(295px, 45dvh, 530px));
+}
+.arena .prizeList {
+  background: linear-gradient(160deg, #27232c, #16171c 70%);
+}
+.arena .award:not(.awarded) svg {
+  color: #ffbd75;
+}
+.arena .reveal {
+  padding: 18px;
+}
+.arena .reveal h2 {
+  font-size: 42px;
+}
+@media (min-width: 1180px) {
+  .arena .lottery:not(.finished) {
+    grid-template-columns: minmax(235px, 0.76fr) minmax(0, 1.65fr) minmax(
+        310px,
+        1fr
+      );
+    align-items: stretch;
+  }
+  .lineup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    padding: 22px 16px;
+  }
+  .lineup > div {
+    height: 0;
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .lineup a {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
+  .lineup a:hover {
+    background: #ffffff08;
+  }
+  .lineup > a {
+    justify-content: center;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .arena .poolLink {
+    display: none;
+  }
+  .arena .stage {
+    align-self: start;
+  }
+  .lottery:not(.finished) > div:last-child {
+    max-height: max(540px, calc(45dvh + 226px));
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}
+@media (max-width: 900px) {
+  .arena .lottery {
+    gap: 14px;
+  }
+  .arena .prizeList {
+    padding: 16px;
+  }
+  .eventBanner {
+    padding: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .eventBanner {
+    padding: 16px;
+    background-position: 62% 38%;
+    background-image:
+      linear-gradient(90deg, #110d15ef, #170d1444), url(/ronin.webp);
+  }
+  .eventBanner .meta {
+    font-size: 12px;
+  }
+  .eventBanner > a {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .arena .stage {
+    padding: 14px 8px 8px;
+  }
+  .arena .rim {
+    width: min(87%, 390px);
+    margin: 27px auto 18px;
+  }
+  .arena .poolLink {
+    margin-top: 6px;
+    padding: 12px;
+  }
+  .arena .target h3 {
+    font-size: 26px;
+  }
+  .arena .lottery {
+    margin-top: 14px;
+  }
+  .people article {
+    padding: 10px;
+  }
+}

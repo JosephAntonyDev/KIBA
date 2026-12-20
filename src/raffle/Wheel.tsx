@@ -5,6 +5,7 @@ import type { Editor } from "../events/model";
 import { complete } from "../shared/ui";
 import { Results } from "../shared/Results";
 import { sound } from "../shared/audio";
+import { Preview } from "../events/Participants";
 import { Disc } from "./Disc";
 export function Wheel({
   event,
@@ -60,6 +61,7 @@ export function Wheel({
   }
   return (
     <div className={"lottery " + (finished ? "finished" : "")}>
+      {!finished && <Preview event={e} />}
       {!finished && (
         <section className="stage" aria-busy={!!snapshot}>
           <div className="target">
@@ -77,19 +79,9 @@ export function Wheel({
                 ? "Siguiente giro"
                 : "Girar ruleta"}
           </button>
-          <details>
-            <summary>
-              {pool.length}{" "}
-              {pool.length === 1
-                ? "participante disponible"
-                : "participantes disponibles"}
-            </summary>
-            <ol>
-              {pool.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ol>
-          </details>
+          <a className="poolLink" href={"#participantes/" + e.id}>
+            {pool.length} en la ruleta · Ver lista
+          </a>
         </section>
       )}
       <div ref={results}>

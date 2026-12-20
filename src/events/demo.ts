@@ -12,6 +12,7 @@ function sample(
 ): Competition {
   return {
     id,
+    owned: id === "gold",
     title,
     format,
     game,

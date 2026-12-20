@@ -1,3 +1,5 @@
+import { Participants } from "./events/Participants";
+import { Users, ChevronRight } from "lucide-react";
 import { Profile } from "./community/Profile";
 import { Clans } from "./community/Clans";
 import {
@@ -32,6 +34,7 @@ import "./community/community.css";
 import "./events/create.css";
 import "./shared/results.css";
 import "./raffle/wheel.css";
+import "./events/participants.css";
 function App({ store }: { store: EventStore }) {
   const [events, update] = useState(() => store.load());
   const [error, warn] = useState(false);
@@ -60,7 +63,9 @@ function App({ store }: { store: EventStore }) {
     },
   };
   const [page = "inicio", id, clanId] = route.slice(1).split("/");
-  const e = page === "evento" ? events.find((e) => e.id === id) : undefined;
+  const e = ["evento", "participantes"].includes(page)
+    ? events.find((e) => e.id === id)
+    : undefined;
   function save(next: Competition) {
     const data = updateEvents(events, next);
     try {
@@ -82,7 +87,7 @@ function App({ store }: { store: EventStore }) {
           e ? (e.format === "wheel" ? "sorteos" : "torneos") : page || "inicio"
         }
       />
-      <main className="wrap" key={route}>
+      <main className={e ? "wrap arena" : "wrap"} key={route}>
         {error && (
           <strong role="alert">
             No se pudo guardar. Revisa el almacenamiento del navegador.
@@ -119,12 +124,23 @@ function App({ store }: { store: EventStore }) {
           <Create save={save} clans={user.clans} initial={id} clanId={clanId} />
         ) : page === "historial" ? (
           <History events={events} />
+        ) : e && page === "participantes" ? (
+          <Participants event={e} save={save} />
         ) : e ? (
           <>
             <Back />
-            <Status event={e} />
-            <h2>{e.title}</h2>
-            <Meta event={e} />
+            <section className="eventBanner">
+              <div>
+                <Status event={e} />
+                <h2>{e.title}</h2>
+                <Meta event={e} hideCount />
+              </div>
+              <a href={"#participantes/" + e.id}>
+                <Users />
+                {e.players.length} participantes
+                <ChevronRight />
+              </a>
+            </section>
             {e.format === "wheel" ? (
               <Wheel
                 audible={user.sound}

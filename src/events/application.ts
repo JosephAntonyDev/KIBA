@@ -26,6 +26,7 @@ export function create(draft: Draft, id: string): Competition {
   const { format } = draft;
   return {
     ...draft,
+    owned: true,
     id,
     results: {},
     awards: [],

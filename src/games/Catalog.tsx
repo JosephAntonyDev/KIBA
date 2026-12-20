@@ -103,7 +103,7 @@ export function GamePicker({ initial }: { initial?: string }) {
         onClick={() => {
           change("");
           dialog.current?.showModal();
-          dialog.current?.querySelector("input")?.focus();
+          dialog.current?.querySelector(".choices")?.scrollTo(0, 0);
         }}
       >
         <img src={game.image} alt="" />

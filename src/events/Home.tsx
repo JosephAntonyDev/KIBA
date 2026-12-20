@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  Star,
   ArrowRight,
   ChevronDown,
   Search,
@@ -17,8 +18,11 @@ function Featured({ event: e }: { event: Competition }) {
   return (
     <section className="hero">
       <div className="line">
+        <b>
+          <Star fill="currentColor" />
+          Destacado
+        </b>
         <Status event={e} />
-        <b>Evento destacado</b>
       </div>
       <h1>{e.title}</h1>
       <Meta event={e} />

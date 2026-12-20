@@ -20,14 +20,18 @@
 }
 dialog.drawer {
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: max(8px, env(safe-area-inset-top)) 8px auto auto;
   margin: 0;
   width: min(355px, 92vw);
-  height: 100dvh;
-  max-height: none;
+  height: fit-content;
+  max-height: calc(
+    100dvh - max(8px, env(safe-area-inset-top)) -
+      max(8px, env(safe-area-inset-bottom))
+  );
+  overscroll-behavior: contain;
   max-width: none;
   padding: 0;
-  border-radius: 22px 0 0 22px;
+  border-radius: 20px;
   background: #14151b;
 }
 .drawer[open] {
@@ -42,13 +46,12 @@ body:has(.drawer[open]) {
   overflow: hidden;
 }
 .drawer > div {
-  padding: 0 20px 24px;
-  min-height: 100%;
+  padding: 0 16px 12px;
 }
 .drawer .spread {
   position: sticky;
   top: 0;
-  padding: 18px 0;
+  padding: 12px 0;
   background: #14151b;
 }
 .accountLink {
@@ -58,14 +61,14 @@ body:has(.drawer[open]) {
   background:
     linear-gradient(90deg, #110e15ed, #150c12a6),
     url(/ronin.webp) center/cover;
-  padding: 18px 12px;
+  padding: 12px;
   border-radius: 14px;
   font-weight: 700;
 }
 .drawer nav {
   display: grid;
-  margin-top: 18px;
-  gap: 6px;
+  margin-top: 12px;
+  gap: 3px;
 }
 .drawer nav a {
   padding: 14px 16px;

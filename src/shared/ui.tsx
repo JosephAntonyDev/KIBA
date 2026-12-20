@@ -1,4 +1,13 @@
-import { ArrowLeft, Gift, Trophy, Users, Gamepad2 } from "lucide-react";
+import {
+  Clock3,
+  Radio,
+  CircleCheck,
+  ArrowLeft,
+  Gift,
+  Trophy,
+  Users,
+  Gamepad2,
+} from "lucide-react";
 import { formats, type Competition } from "../events/model";
 export function Back() {
   return (
@@ -27,14 +36,20 @@ export function Status({ event: e }: { event: Competition }) {
         (complete(e) ? "done" : status(e) === "Pendiente" ? "pending" : "")
       }
     >
-      <i />
+      {complete(e) ? (
+        <CircleCheck />
+      ) : status(e) === "Pendiente" ? (
+        <Clock3 />
+      ) : (
+        <Radio />
+      )}
       {status(e)}
     </span>
   );
 }
 export function Type({ event: e }: { event: Competition }) {
   return (
-    <span className="type">
+    <span className={e.format === "wheel" ? "type giveaway" : "type"}>
       {e.format === "wheel" ? (
         <>
           <Gift /> Sorteo

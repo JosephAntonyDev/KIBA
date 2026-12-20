@@ -104,7 +104,20 @@
   color: #ffab76;
   width: 16px;
 }
+.eventTarget {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.eventTarget:focus-visible {
+  outline-offset: -4px;
+}
 .tileClan {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  max-width: 100%;
   display: flex;
   gap: 10px;
   align-items: center;
@@ -113,6 +126,10 @@
   padding: 12px 32px 0 0;
   font-size: 14px;
   font-weight: 600;
+}
+.tileClan:hover,
+.tileClan:focus-visible {
+  color: #ffad7d;
 }
 .tileClan span {
   overflow: hidden;

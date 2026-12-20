@@ -9,6 +9,7 @@ export const filters = {
 export type Filter = keyof typeof filters;
 export const statuses = ["Pendiente", "En curso", "Finalizado"] as const;
 export type Criteria = {
+  clan?: string;
   q: string;
   game: string;
   status: "" | (typeof statuses)[number];
@@ -20,7 +21,7 @@ export type Listing = Pick<
 > & {
   playerCount: number;
   status: (typeof statuses)[number];
-  clan?: { name: string; logo: string };
+  clan?: { id: string; name: string; logo: string };
 };
 export type Directory = (
   type: Filter,
@@ -33,9 +34,10 @@ export const publicEvents: Directory = async (
   type,
   before,
   signal,
-  { q, game, status } = emptyCriteria,
+  { q, game, status, clan } = emptyCriteria,
 ) => {
   const query = new URLSearchParams({ type });
+  if (clan) query.set("clan", clan);
   if (q.trim()) query.set("q", q.trim());
   if (game) query.set("game", game);
   if (status) query.set("status", status);

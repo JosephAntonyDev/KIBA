@@ -13,7 +13,7 @@ const choices = [
     value: "public",
     label: "Público",
     Icon: Globe2,
-    hint: "Aparece en Explorar. Cualquiera puede ver los participantes, premios y resultados.",
+    hint: "Aparece en Explorar. Cualquiera puede ver los participantes, premios y resultados. Si pertenece a un clan, también se verá su perfil con todos sus integrantes.",
   },
 ] as const;
 

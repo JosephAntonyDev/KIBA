@@ -19,7 +19,12 @@ export function EventTile({ item: e }: { item: Listing }) {
         ? Trophy
         : ChartNoAxesColumn;
   return (
-    <a className="eventTile" href={"#ver/" + e.id}>
+    <article className="eventTile">
+      <a
+        className="eventTarget"
+        aria-label={"Ver evento " + e.title}
+        href={"#ver/" + e.id}
+      />
       <img
         src={coverUrl(e.cover)}
         alt=""
@@ -46,7 +51,11 @@ export function EventTile({ item: e }: { item: Listing }) {
           </span>
         </div>
         {e.clan && (
-          <div className="tileClan">
+          <a
+            href={"#clan/" + e.clan.id}
+            className="tileClan"
+            aria-label={"Ver clan " + e.clan.name}
+          >
             <img
               width="32"
               height="32"
@@ -56,10 +65,10 @@ export function EventTile({ item: e }: { item: Listing }) {
               alt=""
             />
             <span title={e.clan.name}>{e.clan.name}</span>
-          </div>
+          </a>
         )}
       </div>
       <ArrowUpRight aria-hidden="true" />
-    </a>
+    </article>
   );
 }

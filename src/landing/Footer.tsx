@@ -1,4 +1,4 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import "./footer.css";
 export function Footer() {
   return (
@@ -26,7 +26,16 @@ export function Footer() {
           </div>
         </div>
         <div className="footerBase">
-          <small>© {new Date().getFullYear()} KIBA</small>
+          <small>
+            © {new Date().getFullYear()} KIBA{" "}
+            <a
+              href="https://josephantony.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              by josephantonydev <ArrowUpRight />
+            </a>
+          </small>
           <button
             onClick={() => {
               window.scrollTo(0, 0);

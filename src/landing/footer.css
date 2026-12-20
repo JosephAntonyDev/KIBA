@@ -65,3 +65,33 @@
     min-height: 44px;
   }
 }
+.footerBase small,
+.footerBase a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.footerBase a {
+  color: #ffab78;
+  font-weight: 600;
+  gap: 3px;
+  min-height: 36px;
+}
+.footerBase a:hover {
+  text-decoration: underline;
+}
+.footerBase a svg {
+  width: 15px;
+}
+.footerBase button {
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .footerBase small {
+    display: block;
+  }
+  .footerBase button {
+    font-size: 12px;
+  }
+}

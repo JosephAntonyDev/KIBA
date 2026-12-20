@@ -209,6 +209,15 @@ function Router() {
     return () => window.removeEventListener("hashchange", change);
   }, []);
   const [page, token, tab] = hash.slice(1).split("/");
+  if (page === "clan")
+    return (
+      <Landing
+        identity={firebase}
+        page={page}
+        clanId={token ?? ""}
+        filter={tab ?? ""}
+      />
+    );
   if (["", "portada", "explorar", "guia"].includes(page))
     return <Landing identity={firebase} page={page} filter={token ?? ""} />;
   if (page === "ejemplo")

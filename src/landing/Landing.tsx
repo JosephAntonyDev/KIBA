@@ -1,3 +1,4 @@
+import { PublicClan } from "./PublicClan";
 import { useEffect, useState, useRef } from "react";
 import { ArrowRight, Plus, LogIn, Menu, X } from "lucide-react";
 import { Action } from "../shared/Action";
@@ -10,8 +11,8 @@ import "./showcase.css";
 
 const links = [
   ["portada", "Inicio"],
-  ["explorar", "Eventos"],
   ["guia", "Cómo funciona"],
+  ["explorar", "Eventos"],
 ] as const;
 function Navigation({
   identity,
@@ -88,13 +89,16 @@ export function Landing({
   identity,
   page,
   filter,
+  clanId,
 }: {
   identity: Identity;
   page: string;
   filter: string;
+  clanId?: string;
 }) {
   const section = page || "portada";
   useEffect(() => {
+    if (section === "clan") return;
     const target = document.getElementById(
       section === "explorar" ? "portada" : section,
     );
@@ -106,7 +110,9 @@ export function Landing({
     <div className="welcome" id="portada">
       <Navigation identity={identity} section={section} />
       <main>
-        {section === "explorar" ? (
+        {clanId !== undefined ? (
+          <PublicClan key={clanId} id={clanId} filter={filter} />
+        ) : section === "explorar" ? (
           <Showcase filter={filter} />
         ) : (
           <>
@@ -141,8 +147,8 @@ export function Landing({
                 </div>
               </div>
             </section>
-            <Showcase key="recent" filter="todos" preview />
             <Guide />
+            <Showcase key="recent" filter="todos" preview />
           </>
         )}
       </main>

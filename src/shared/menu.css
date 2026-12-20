@@ -20,18 +20,19 @@
 }
 dialog.drawer {
   position: fixed;
-  inset: max(8px, env(safe-area-inset-top)) 8px auto auto;
+  inset: 0 0 0 auto;
   margin: 0;
   width: min(355px, 92vw);
-  height: fit-content;
-  max-height: calc(
-    100dvh - max(8px, env(safe-area-inset-top)) -
-      max(8px, env(safe-area-inset-bottom))
-  );
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  overflow-y: auto;
   overscroll-behavior: contain;
   max-width: none;
   padding: 0;
-  border-radius: 20px;
+  border-radius: 0;
+  border-block: 0;
+  border-right: 0;
   background: #14151b;
 }
 .drawer[open] {
@@ -46,12 +47,15 @@ body:has(.drawer[open]) {
   overflow: hidden;
 }
 .drawer > div {
-  padding: 0 16px 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) 16px;
 }
 .drawer .spread {
   position: sticky;
   top: 0;
-  padding: 12px 0;
+  padding: max(16px, env(safe-area-inset-top)) 0 16px;
   background: #14151b;
 }
 .accountLink {
@@ -67,18 +71,24 @@ body:has(.drawer[open]) {
 }
 .drawer nav {
   display: grid;
+  flex: 1;
+  grid-auto-rows: minmax(max-content, 1fr);
   margin-top: 12px;
-  gap: 3px;
+  gap: 4px;
 }
 .drawer nav a {
   padding: 14px 16px;
+  max-height: 68px;
+  align-self: center;
   border-radius: 9px;
   gap: 14px;
   font-weight: 550;
 }
 .drawer nav a:last-child {
   border-top: 1px solid var(--line);
-  margin-top: 10px;
+  margin-top: 8px;
+  align-self: end;
+  border-radius: 0;
 }
 .drawer nav svg {
   display: block;

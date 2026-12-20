@@ -72,20 +72,6 @@ button:not(:disabled):hover,
 button[aria-pressed="true"] {
   background: #34353d;
 }
-.primary {
-  background: var(--orange);
-  color: #120e0b;
-  border: none;
-  padding: 13px 20px;
-  border-radius: 9px;
-  width: fit-content;
-  font-weight: 750 !important;
-}
-.primary:hover,
-button.primary:hover:not(:disabled) {
-  background: #ff844c;
-  transform: translateY(-1px);
-}
 svg {
   width: 18px;
   height: 18px;

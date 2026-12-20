@@ -1,3 +1,4 @@
+import { Action } from "../shared/Action";
 import { useRef, useState, useEffect } from "react";
 import { RotateCw, Gift } from "lucide-react";
 import { draw, eligible, type RandomSource } from "./application";
@@ -71,14 +72,14 @@ export function Wheel({
             <h3>{e.prizes[e.awards.length] || "Selección de ganador"}</h3>
           </div>
           <Disc pool={pool} disk={disk} />
-          <button className="primary" disabled={!!snapshot} onClick={spin}>
+          <Action disabled={!!snapshot} onClick={spin}>
             <RotateCw />
             {snapshot
               ? "Eligiendo ganador…"
               : e.awards.length
                 ? "Siguiente giro"
                 : "Girar ruleta"}
-          </button>
+          </Action>
           <a className="poolLink" href={"#participantes/" + e.id}>
             {pool.length} en la ruleta · Ver todos los participantes
           </a>

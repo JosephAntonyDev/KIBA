@@ -2,20 +2,13 @@ import {
   Clock3,
   Radio,
   CircleCheck,
-  ArrowLeft,
   Gift,
   Trophy,
   Users,
   Gamepad2,
 } from "lucide-react";
 import { formats, type Competition } from "../events/model";
-export function Back() {
-  return (
-    <a className="back" href="#inicio">
-      <ArrowLeft /> Volver al inicio
-    </a>
-  );
-}
+export { Back } from "./Action";
 export function complete(e: Competition) {
   return e.format === "wheel"
     ? e.awards.length === e.prizes.length

@@ -1,3 +1,4 @@
+import { Action } from "../shared/Action";
 import { useRef } from "react";
 import {
   Menu,
@@ -74,10 +75,10 @@ export function Header({ page, avatar }: { page: string; avatar: string }) {
             </nav>
           </div>
         </dialog>
-        <a className="primary" href="#crear">
+        <Action href="#crear">
           <Plus />
           Crear evento
-        </a>
+        </Action>
         <button
           className="opener"
           aria-label="Abrir menú"

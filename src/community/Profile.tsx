@@ -1,3 +1,4 @@
+import { Action } from "../shared/Action";
 import { coverUrl } from "../events/manage";
 import { useState } from "react";
 import {
@@ -91,7 +92,7 @@ export function Profile({
               </button>
             ))}
           </div>
-          <button className="primary">Guardar cambios</button>
+          <Action>Guardar cambios</Action>
         </form>
       )}
       <div className="shortcuts">
@@ -117,7 +118,7 @@ export function Profile({
       <section className="panel myEvents">
         <div className="spread">
           <h3>Mis eventos</h3>
-          <a href="#crear">+ Crear</a>
+          <Action href="#crear">+ Crear</Action>
         </div>
         {events.map((e) => (
           <a key={e.id} href={"#evento/" + e.id}>

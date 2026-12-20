@@ -1,3 +1,4 @@
+import { Action } from "../shared/Action";
 import { GamePicker } from "../games/Catalog";
 import { Roster } from "../community/Roster";
 import { parseNames, type Clan } from "../community/account";
@@ -108,7 +109,7 @@ export function Create({
         <Roster clans={clans} initial={clanId} names={names} edit={edit} />
         <Places count={players.length} format={format} />
         {error && <strong role="alert">{error}</strong>}
-        <button className="primary">Crear {wheel ? "sorteo" : "torneo"}</button>
+        <Action>Crear {wheel ? "sorteo" : "torneo"}</Action>
       </form>
     </>
   );

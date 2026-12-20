@@ -54,30 +54,6 @@
 .eventControls .back {
   margin: 0;
 }
-.eventControls a:last-child:not(.back) {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  padding: 11px 14px;
-  border: 1px solid #41414b;
-  border-radius: 10px;
-  background: var(--panel);
-  font-size: 14px;
-}
-.eventControls a:hover {
-  color: var(--orange);
-}
-@media (max-width: 420px) {
-  .eventControls .back {
-    font-size: 13px;
-  }
-  .eventControls a:last-child:not(.back) {
-    font-size: 13px;
-    padding: 11px 8px;
-  }
-}
-
 .covers input[type="file"] {
   font-size: 0 !important;
   padding: 0;

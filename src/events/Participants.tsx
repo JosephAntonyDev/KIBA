@@ -1,13 +1,6 @@
+import { Action, Back } from "../shared/Action";
 import { useRef, useState } from "react";
-import {
-  Pencil,
-  Trash2,
-  UserPlus,
-  ArrowLeft,
-  ChevronRight,
-  Users,
-  X,
-} from "lucide-react";
+import { Pencil, Trash2, UserPlus, ChevronRight, Users, X } from "lucide-react";
 import { changePlayer, type Change } from "./changePlayer";
 import type { Competition, Editor } from "./model";
 import { eligible } from "../raffle/application";
@@ -70,25 +63,12 @@ export function Participants({ event: e, save }: Editor) {
   }
   return (
     <>
-      <a className="back" href={"#evento/" + e.id}>
-        <ArrowLeft />
-        Volver al evento
-      </a>
+      <Back eventId={e.id} />
       <section className="eventBanner">
         <div>
           <small>{e.title}</small>
           <h2>Participantes · {e.players.length}</h2>
         </div>
-        {e.owned && !locked && !(wheel && complete(e)) && (
-          <button
-            className="primary"
-            disabled={e.players.length >= 50}
-            onClick={() => open({ kind: "add" })}
-          >
-            <UserPlus />
-            Agregar
-          </button>
-        )}
       </section>
       <div className="peopleTools">
         <input
@@ -107,6 +87,17 @@ export function Participants({ event: e, save }: Editor) {
                 ? "Sorteo finalizado"
                 : e.players.length + " de 50 plazas ocupadas"}
         </small>
+        {e.owned && !locked && !(wheel && complete(e)) && (
+          <Action
+            disabled={e.players.length >= 50}
+            onClick={() => open({ kind: "add" })}
+          >
+            <UserPlus />
+            <span>
+              Agregar<span className="longLabel"> participante</span>
+            </span>
+          </Action>
+        )}
       </div>
       <div className="people">
         {filtered.map((name) => {
@@ -130,19 +121,21 @@ export function Participants({ event: e, save }: Editor) {
               </div>
               {e.owned && (
                 <>
-                  <button
+                  <Action
+                    variant="secondary"
                     aria-label={"Editar " + name}
                     onClick={() => open({ kind: "rename", name })}
                   >
                     <Pencil />
-                  </button>
+                  </Action>
                   {!a && !locked && !complete(e) && (
-                    <button
+                    <Action
+                      variant="danger"
                       aria-label={"Eliminar " + name}
                       onClick={() => open({ kind: "remove", name })}
                     >
                       <Trash2 />
-                    </button>
+                    </Action>
                   )}
                 </>
               )}
@@ -203,9 +196,7 @@ export function Participants({ event: e, save }: Editor) {
             </label>
           )}
           {error && <strong role="alert">{error}</strong>}
-          <button className="primary">
-            {action.kind === "remove" ? "Eliminar" : "Guardar"}
-          </button>
+          <Action>{action.kind === "remove" ? "Eliminar" : "Guardar"}</Action>
         </form>
       </dialog>
     </>

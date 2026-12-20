@@ -31,13 +31,8 @@ form.panel {
   margin-inline: auto;
   gap: 20px;
 }
-main:has(form) > h2,
-main:has(form) > .back {
+main.wrap:has(> form.panel) {
   max-width: 830px;
-  margin-inline: auto;
-}
-main:has(form) > .back {
-  width: 100%;
 }
 form.panel input,
 form.panel textarea,

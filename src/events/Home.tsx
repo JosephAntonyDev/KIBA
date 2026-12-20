@@ -1,3 +1,4 @@
+import { Action } from "../shared/Action";
 import { coverUrl } from "./manage";
 import { useState } from "react";
 import {
@@ -27,9 +28,9 @@ function Featured({ event: e }: { event: Competition }) {
       </div>
       <h1>{e.title}</h1>
       <Meta event={e} />
-      <a href={"#evento/" + e.id} className="primary">
+      <Action href={"#evento/" + e.id}>
         Ver torneo <ArrowRight />
-      </a>
+      </Action>
     </section>
   );
 }

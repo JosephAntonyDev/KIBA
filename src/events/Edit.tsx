@@ -1,5 +1,6 @@
+import { Action, Back } from "../shared/Action";
 import { useState, useRef } from "react";
-import { ArrowLeft, RotateCcw, Trash2 } from "lucide-react";
+import { RotateCcw, Trash2 } from "lucide-react";
 import { GamePicker } from "../games/Catalog";
 import { Places } from "./Places";
 import { CoverPicker } from "./CoverPicker";
@@ -20,10 +21,7 @@ export function Edit({
   const started = !!(e.awards.length || Object.keys(e.results).length);
   return (
     <div className="editEvent">
-      <a href={back} className="back">
-        <ArrowLeft />
-        Volver al evento
-      </a>
+      <Back eventId={e.id} />
       <h2>Editar evento</h2>
       <form
         className="panel"
@@ -73,11 +71,12 @@ export function Edit({
           </small>
         )}
         {error && <strong role="alert">{error}</strong>}
-        <button className="primary">Guardar cambios</button>
+        <Action>Guardar cambios</Action>
       </form>
       <section className="panel actions">
         <h3>Administrar evento</h3>
-        <button
+        <Action
+          variant="secondary"
           onClick={() => {
             set(false);
             dialog.current?.showModal();
@@ -85,9 +84,9 @@ export function Edit({
         >
           <RotateCcw />
           Reiniciar evento
-        </button>
-        <button
-          className="danger"
+        </Action>
+        <Action
+          variant="danger"
           onClick={() => {
             set(true);
             dialog.current?.showModal();
@@ -95,7 +94,7 @@ export function Edit({
         >
           <Trash2 />
           Eliminar evento
-        </button>
+        </Action>
       </section>
       <dialog ref={dialog} aria-label="Confirmar acción">
         <h3>
@@ -109,8 +108,7 @@ export function Edit({
         </p>
         <div className="line">
           <button onClick={() => dialog.current?.close()}>Cancelar</button>
-          <button
-            className="primary"
+          <Action
             onClick={() => {
               dialog.current?.close();
               if (deleting ? remove() : save(resetEvent(e)))
@@ -118,7 +116,7 @@ export function Edit({
             }}
           >
             {deleting ? "Eliminar" : "Reiniciar"}
-          </button>
+          </Action>
         </div>
       </dialog>
     </div>

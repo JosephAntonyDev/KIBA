@@ -38,6 +38,8 @@ import "./events/create.css";
 import "./shared/results.css";
 import "./raffle/wheel.css";
 import "./events/participants.css";
+import "./shared/action.css";
+import { Action } from "./shared/Action";
 function App({ store }: { store: EventStore }) {
   const [events, update] = useState(() => store.load());
   const [error, warn] = useState(false);
@@ -144,10 +146,10 @@ function App({ store }: { store: EventStore }) {
             <div className="spread eventControls">
               <Back />
               {e.owned && (
-                <a href={"#editar/" + e.id}>
+                <Action variant="secondary" href={"#editar/" + e.id}>
                   <Pencil />
                   Editar evento
-                </a>
+                </Action>
               )}
             </div>
             <section

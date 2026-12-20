@@ -1,0 +1,149 @@
+.action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 18px;
+  width: fit-content;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 700;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.action svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.3;
+}
+.action.primary {
+  color: #1c1008;
+  background: linear-gradient(110deg, #ffac53, #ff702f 85%);
+  border-color: #ffab66;
+  box-shadow:
+    0 2px 0 #a34419,
+    0 4px 14px #ff631526;
+}
+.action.primary:not(:disabled):hover {
+  background: #ffac62;
+  box-shadow:
+    0 2px 0 #b5521c,
+    0 4px 18px #ff772f55;
+}
+.action.secondary,
+.action.danger {
+  background: #202127;
+  border-color: #41424d;
+  color: #f5f5f6;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+.action.secondary svg {
+  color: #ffa264;
+}
+.action.danger {
+  color: #ffab9b;
+}
+.action.secondary:hover,
+.action.danger:hover {
+  border-color: #ff9b68;
+  background: #302720;
+}
+.action:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.action:disabled {
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.64;
+}
+.action:focus-visible {
+  outline: 3px solid #ffd59b;
+  outline-offset: 4px;
+}
+.action.back {
+  display: flex;
+}
+.action.back:hover svg {
+  transform: translateX(-2px);
+}
+.people article .action {
+  padding: 11px;
+  min-height: 44px;
+}
+.peopleTools small {
+  margin-left: auto;
+}
+.peopleTools input {
+  height: 46px;
+}
+@media (max-width: 760px) {
+  .peopleTools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .peopleTools input {
+    width: 100%;
+    max-width: none;
+    grid-column: 1/-1;
+    grid-row: 2;
+    font-size: 16px;
+  }
+  .peopleTools small {
+    margin-left: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .peopleTools .action {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (max-width: 600px) {
+  .bar .action.primary {
+    font-size: 13px;
+    min-height: 42px;
+    padding: 9px 10px;
+    gap: 5px;
+  }
+  .action.secondary,
+  .action.danger {
+    font-size: 13px;
+    min-height: 44px;
+    padding: 9px 12px;
+  }
+  .eventControls {
+    gap: 5px;
+  }
+  .eventControls .action {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .peopleTools .action {
+    font-size: 14px;
+    padding: 10px 13px;
+  }
+  .peopleTools .action .longLabel {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .bar {
+    gap: 6px;
+  }
+  .bar .action.primary {
+    padding-inline: 7px;
+  }
+  .eventControls .action {
+    font-size: 12px;
+  }
+}

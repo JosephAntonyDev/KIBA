@@ -1,3 +1,4 @@
+import { Action } from "../shared/Action";
 import { useState } from "react";
 import { Pencil, Plus, Shield, Users } from "lucide-react";
 import { parseNames, validNames, type Account, type Clan } from "./account";
@@ -61,7 +62,7 @@ export function Clans({ user, update }: Account) {
           </label>
           {error && <strong role="alert">{error}</strong>}
           <div className="line">
-            <button className="primary">Guardar clan</button>
+            <Action>Guardar clan</Action>
             <button type="button" onClick={() => set(undefined)}>
               Cancelar
             </button>
@@ -73,8 +74,7 @@ export function Clans({ user, update }: Account) {
     <>
       <div className="spread">
         <h2>Mis clanes</h2>
-        <button
-          className="primary"
+        <Action
           onClick={() => {
             warn("");
             set({ id: "", name: "", members: [] });
@@ -82,7 +82,7 @@ export function Clans({ user, update }: Account) {
         >
           <Plus />
           Nuevo clan
-        </button>
+        </Action>
       </div>
       <div className="clans">
         {user.clans.map((c) => (
@@ -98,9 +98,7 @@ export function Clans({ user, update }: Account) {
               <p>{c.members.join(" · ")}</p>
             </details>
             <div className="line">
-              <a className="primary" href={"#crear/clan/" + c.id}>
-                Crear evento
-              </a>
+              <Action href={"#crear/clan/" + c.id}>Crear evento</Action>
               <button
                 onClick={() => {
                   warn("");

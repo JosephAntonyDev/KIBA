@@ -1,4 +1,4 @@
-import { useState, useRef, type ReactNode } from "react";
+import { useSyncExternalStore, useState, useRef, type ReactNode } from "react";
 import { Trophy, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { Game } from "./domain";
 import "./bracket.css";
@@ -7,6 +7,11 @@ type Props = {
   rounds: { label: string; games: Game[] }[];
   match: (g: Game) => ReactNode;
 };
+const narrow = window.matchMedia("(max-width:760px)");
+function subscribe(callback: () => void) {
+  narrow.addEventListener("change", callback);
+  return () => narrow.removeEventListener("change", callback);
+}
 const labels = ["Final", "Semis", "Cuartos", "Octavos", "Ronda 32", "Ronda 64"];
 function stages({ players, rounds }: Props) {
   const size = 2 ** Math.ceil(Math.log2(players.length));
@@ -26,6 +31,7 @@ function stages({ players, rounds }: Props) {
   });
 }
 export function Bracket(props: Props) {
+  const vertical = useSyncExternalStore(subscribe, () => narrow.matches);
   const [list, toggle] = useState(false);
   const [zoom, scale] = useState(false);
   const [chosen, pick] = useState("");
@@ -38,7 +44,17 @@ export function Bracket(props: Props) {
   const current = props.rounds.at(-1)!;
   const active = games.find((g) => g.id === chosen);
   const bronze = games.find((g) => g.id === "bronze");
-  const height = Math.max(285, tree[0].slots.length * 54);
+  const branches = Math.max(1, tree[0].slots.length / 2);
+  const height = vertical
+    ? Math.max(240, cols * 118)
+    : Math.max(310, branches * 130);
+  const minWidth = vertical
+    ? zoom
+      ? Math.max(520, branches * 240)
+      : branches * 84
+    : zoom
+      ? Math.max(1620, cols * 230)
+      : cols * 105;
   return (
     <section className="cup">
       <div className="cupTabs">
@@ -48,7 +64,7 @@ export function Bracket(props: Props) {
         <button aria-pressed={list} onClick={() => toggle(true)}>
           Partidos
         </button>
-        {!list && (
+        {!list && cols > 1 && (
           <button
             aria-label={zoom ? "Reducir" : "Ampliar"}
             onClick={() => scale(!zoom)}
@@ -64,6 +80,11 @@ export function Bracket(props: Props) {
           {current.games.length} duelos
         </small>
       </div>
+      <progress
+        aria-label="Avance de la ronda"
+        value={current.games.filter((g) => g.winner).length}
+        max={current.games.length}
+      />
       {list ? (
         <div>
           {props.rounds.map((r) => (
@@ -75,11 +96,8 @@ export function Bracket(props: Props) {
         </div>
       ) : (
         <>
-          <div className="pan">
-            <div
-              className="map"
-              style={{ height, minWidth: zoom ? cols * 150 : cols * 42 }}
-            >
+          <div className={"pan " + (vertical ? "vertical" : "")}>
+            <div className="map" style={{ height, minWidth }}>
               {tree.map(({ slots, label }, i) =>
                 slots.map(({ game, names, winner }, j) => {
                   const final = i === mid;
@@ -103,6 +121,9 @@ export function Bracket(props: Props) {
                           preserveAspectRatio="none"
                         >
                           <path
+                            transform={
+                              vertical ? "matrix(0 1 1 0 0 0)" : undefined
+                            }
                             d={
                               "M" +
                               x +
@@ -125,9 +146,14 @@ export function Bracket(props: Props) {
                       <button
                         className={"tie " + (final ? "final" : "")}
                         style={{
-                          left: x + "%",
-                          top: y + "%",
-                          width: (cols === 1 ? 60 : 85 / cols) + "%",
+                          left: (vertical ? y : x) + "%",
+                          top: (vertical ? x : y) + "%",
+                          width:
+                            (vertical
+                              ? Math.min(65, 88 / Math.max(1, slots.length / 2))
+                              : cols === 1
+                                ? 60
+                                : 85 / cols) + "%",
                         }}
                         disabled={!game}
                         onClick={() => {
@@ -146,7 +172,7 @@ export function Bracket(props: Props) {
                             key={k}
                             className={winner && n === winner ? "advanced" : ""}
                           >
-                            {n || "—"}
+                            {n || "Por definir"}
                           </span>
                         ))}
                       </button>

@@ -1,6 +1,8 @@
+import { CoverPicker } from "../events/CoverPicker";
+import { coverUrl } from "../events/manage";
 import { Action } from "../shared/Action";
 import { useState } from "react";
-import { Pencil, Plus, Shield, Users } from "lucide-react";
+import { Pencil, Plus, Users } from "lucide-react";
 import { parseNames, validNames, type Account, type Clan } from "./account";
 export function Clans({ user, update }: Account) {
   const [draft, set] = useState<Clan>();
@@ -29,7 +31,15 @@ export function Clans({ user, update }: Account) {
               return warn(
                 "Escribe entre 1 y 50 nombres únicos de hasta 28 caracteres.",
               );
-            const clan = { name, members, id: draft.id || crypto.randomUUID() };
+            if (!data.has("cover") || !data.has("logo"))
+              return warn("Espera a que se carguen las imágenes.");
+            const clan = {
+              name,
+              members,
+              cover: String(data.get("cover")),
+              logo: String(data.get("logo")),
+              id: draft.id || crypto.randomUUID(),
+            };
             if (
               update({
                 ...user,
@@ -39,6 +49,10 @@ export function Clans({ user, update }: Account) {
               })
             )
               set(undefined);
+            else
+              warn(
+                "No se pudo guardar. Revisa el espacio disponible en tu navegador.",
+              );
           }}
         >
           <label>
@@ -50,6 +64,17 @@ export function Clans({ user, update }: Account) {
               required
             />
           </label>
+          <div className="clanArt">
+            <CoverPicker
+              initial={draft.cover ?? "dragon"}
+              label="Fondo del clan"
+            />
+            <CoverPicker
+              logo
+              initial={draft.logo ?? "kiba"}
+              label="Logo del clan"
+            />
+          </div>
           <label>
             Integrantes
             <textarea
@@ -86,9 +111,21 @@ export function Clans({ user, update }: Account) {
       </div>
       <div className="clans">
         {user.clans.map((c) => (
-          <article key={c.id} className="panel">
+          <article
+            key={c.id}
+            className="panel"
+            style={
+              {
+                "--clan-art": "url(" + coverUrl(c.cover ?? "dragon") + ")",
+              } as React.CSSProperties
+            }
+          >
             <div className="line">
-              <Shield />
+              <img
+                className="clanLogo"
+                src={coverUrl(c.logo ?? "kiba")}
+                alt=""
+              />
               <h3>{c.name}</h3>
             </div>
             <details>

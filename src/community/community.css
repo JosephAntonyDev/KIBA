@@ -6,7 +6,42 @@
 .clans article {
   background:
     linear-gradient(110deg, #16161cec, #141420bd) border-box no-repeat,
-    url(/dragon.webp) center/cover border-box no-repeat;
+    var(--clan-art) center/cover border-box no-repeat;
+}
+.clanArt {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+.clanArt .sample {
+  height: 164px;
+}
+.clanArt .logoPicker img,
+.clanLogo {
+  object-fit: contain;
+  background: #12121a;
+  padding: 6px;
+}
+.clanLogo {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  border: 1px solid #ffffff42;
+}
+.clanArt .logoPicker div {
+  gap: 4px;
+}
+.clanArt .logoPicker button img {
+  height: 50px;
+  padding: 0;
+}
+@media (max-width: 760px) {
+  .clanArt {
+    grid-template-columns: 100%;
+  }
+  .clanArt .sample {
+    height: 124px;
+  }
 }
 .clans svg {
   vertical-align: middle;

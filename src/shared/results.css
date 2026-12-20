@@ -1,3 +1,22 @@
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.export label {
+  width: 100%;
+  text-align: center;
+}
+.export .action {
+  min-height: 46px;
+}
+@media (max-width: 540px) {
+  .export .action {
+    width: 100%;
+  }
+}
 .results {
   display: grid;
   gap: 16px;

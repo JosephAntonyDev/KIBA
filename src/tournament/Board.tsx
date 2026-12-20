@@ -42,7 +42,7 @@ export function Board({
   const last = Object.keys(e.results).at(-1);
   return (
     <>
-      <div className="toolbar">
+      <div className="toolbar boardTools">
         <p>
           {podium.length
             ? "Resultados finales"

@@ -24,5 +24,6 @@ export function editEvent(
   return next;
 }
 export function coverUrl(cover: string) {
+  if (cover === "kiba") return "/kiba.svg";
   return cover.startsWith("data:image/") ? cover : "/" + cover + ".webp";
 }

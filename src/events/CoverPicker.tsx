@@ -6,13 +6,13 @@ const covers = {
   dragon: "Dragón",
   gold: "Diamantes",
 };
-async function compress(file: File) {
+async function compress(file: File, logo: boolean) {
   const bitmap = await createImageBitmap(file);
   try {
     const canvas = document.createElement("canvas");
-    canvas.width = 1200;
-    canvas.height = 450;
-    const scale = Math.max(
+    canvas.width = logo ? 320 : 1200;
+    canvas.height = logo ? 320 : 450;
+    const scale = (logo ? Math.min : Math.max)(
       canvas.width / bitmap.width,
       canvas.height / bitmap.height,
     );
@@ -21,26 +21,43 @@ async function compress(file: File) {
     canvas
       .getContext("2d")!
       .drawImage(bitmap, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-    return canvas.toDataURL("image/jpeg", 0.82);
+    return canvas.toDataURL(logo ? "image/webp" : "image/jpeg", 0.82);
   } finally {
     bitmap.close();
   }
 }
-export function CoverPicker({ initial }: { initial: string }) {
+export function CoverPicker({
+  initial,
+  label = "Portada",
+  logo = false,
+}: {
+  initial: string;
+  label?: string;
+  logo?: boolean;
+}) {
   const [value, pick] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [error, warn] = useState(false);
   return (
-    <fieldset className="covers" disabled={busy}>
-      <legend>Portada</legend>
-      <input type="hidden" name="cover" value={value} />
+    <fieldset className={logo ? "covers logoPicker" : "covers"} disabled={busy}>
+      <legend>{label}</legend>
+      <input type="hidden" name={logo ? "logo" : "cover"} value={value} />
       <img
         className="sample"
         src={coverUrl(value)}
-        alt="Vista previa de la portada"
+        alt={"Vista previa · " + label}
       />
       <div>
-        {Object.entries(covers).map(([key, title]) => (
+        {Object.entries(
+          logo
+            ? {
+                kiba: "KIBA",
+                "games/chess": "Mago",
+                "games/brawl": "Calavera",
+                "games/r6": "Casco",
+              }
+            : covers,
+        ).map(([key, title]) => (
           <button
             type="button"
             key={key}
@@ -66,7 +83,7 @@ export function CoverPicker({ initial }: { initial: string }) {
             setBusy(true);
             warn(false);
             try {
-              pick(await compress(file));
+              pick(await compress(file, logo));
             } catch {
               warn(true);
             } finally {

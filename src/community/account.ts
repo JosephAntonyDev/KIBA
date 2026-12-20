@@ -1,4 +1,10 @@
-export type Clan = { id: string; name: string; members: string[] };
+export type Clan = {
+  cover?: string;
+  logo?: string;
+  id: string;
+  name: string;
+  members: string[];
+};
 export type Profile = {
   alias: string;
   bio: string;

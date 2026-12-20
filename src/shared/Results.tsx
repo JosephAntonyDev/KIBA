@@ -1,3 +1,4 @@
+import { ExportResults } from "../events/ExportResults";
 import { Trophy, Gift, Medal, Crown } from "lucide-react";
 import type { Competition } from "../events/model";
 import { complete } from "./ui";
@@ -27,6 +28,7 @@ export function Results({ event: e }: { event: Competition }) {
           )}
         </div>
       )}
+      {done && <ExportResults event={e} />}
       <div className="prizeList">
         <div className="spread">
           <h3>

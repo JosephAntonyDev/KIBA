@@ -1,3 +1,4 @@
+import { ChooseUsername } from "./community/Username";
 import { Landing } from "./landing/Landing";
 import { EventClan } from "./events/EventClan";
 import { Edit } from "./events/Edit";
@@ -75,6 +76,10 @@ function App({ session, route }: { session: Session; route: string }) {
   const { user, events, update, busy } = workspace;
   const account = { user, update };
   const error = workspace.error || logoutError;
+  if (!user.username)
+    return (
+      <ChooseUsername {...account} logout={logout} busy={busy} error={error} />
+    );
   const [page = "inicio", id, clanId] = route.slice(1).split("/");
   const e = ["evento", "editar", "participantes"].includes(page)
     ? events.find((e) => e.id === id)
@@ -94,6 +99,8 @@ function App({ session, route }: { session: Session; route: string }) {
       <Header
         key={"nav" + route}
         avatar={user.avatar}
+        username={user.username}
+        logout={logout}
         page={
           e ? (e.format === "wheel" ? "sorteos" : "torneos") : page || "inicio"
         }

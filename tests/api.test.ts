@@ -53,6 +53,7 @@ test("Guarda preferencias sin enviar datos de identidad", async (t) => {
   t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
     const { revision, ...data } = JSON.parse(String(init.body));
     assert.deepEqual(data, {
+      username: "sun_1",
       name: "Sun",
       cover: "gold",
       avatar: "ronin",
@@ -67,6 +68,7 @@ test("Guarda preferencias sin enviar datos de identidad", async (t) => {
   });
   const next = await communityApi(apiClient(session)).update(
     {
+      username: "sun_1",
       alias: "Sun",
       banner: "gold",
       avatar: "ronin",
@@ -76,6 +78,7 @@ test("Guarda preferencias sin enviar datos de identidad", async (t) => {
     },
     3,
   );
+  assert.equal(next.data.username, "sun_1");
   assert.equal(next.data.alias, "Sun");
   assert.equal(next.revision, 4);
 });

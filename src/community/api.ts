@@ -17,12 +17,13 @@ export function communityApi(http: Http): Community {
   return {
     profile: async () => profile(await http("/me")),
     update: async (
-      { alias, banner, avatar, bio, favorites, sound },
+      { username, alias, banner, avatar, bio, favorites, sound },
       revision,
     ) =>
       profile(
         await http("/me", "PUT", {
           revision,
+          username,
           name: alias,
           cover: banner,
           avatar,

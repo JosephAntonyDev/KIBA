@@ -6,6 +6,7 @@ export type Clan = {
   members: string[];
 };
 export type Profile = {
+  username?:string;
   alias: string;
   bio: string;
   avatar: string;

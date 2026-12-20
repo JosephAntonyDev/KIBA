@@ -2,6 +2,7 @@ import { Action } from "../shared/Action";
 import { useRef } from "react";
 import {
   Menu,
+  LogOut,
   X,
   Settings,
   House,
@@ -23,7 +24,17 @@ const links = [
   ["Historial", History],
   ["Ajustes", Settings],
 ] as const;
-export function Header({ page, avatar }: { page: string; avatar: string }) {
+export function Header({
+  page,
+  avatar,
+  username,
+  logout,
+}: {
+  page: string;
+  avatar: string;
+  username: string;
+  logout: () => void;
+}) {
   const menu = useRef<HTMLDialogElement>(null);
   const photo = <img className="avatar" src={"/" + avatar + ".webp"} alt="" />;
   return (
@@ -53,7 +64,10 @@ export function Header({ page, avatar }: { page: string; avatar: string }) {
               </button>
             </div>
             <a href="#perfil" className="accountLink">
-              {photo}Mi perfil
+              {photo}
+              <span>
+                Mi perfil<small className="username">@{username}</small>
+              </span>
             </a>
             <nav>
               {links.map(([name, Icon]) => (
@@ -75,6 +89,15 @@ export function Header({ page, avatar }: { page: string; avatar: string }) {
                 </a>
               ))}
             </nav>
+            <button
+              className="drawerLogout"
+              onClick={() => {
+                menu.current?.close();
+                logout();
+              }}
+            >
+              <LogOut /> Cerrar sesión
+            </button>
           </div>
         </dialog>
         <Action href="#crear">

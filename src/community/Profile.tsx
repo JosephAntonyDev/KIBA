@@ -1,3 +1,4 @@
+import { UsernameField } from "./Username";
 import { ArtGallery } from "../shared/ArtGallery";
 import { portraitGroups } from "../shared/artwork";
 import { portraits, covers, preset } from "../shared/artwork";
@@ -47,6 +48,7 @@ export function Profile({
             />
             <div>
               <h3>{user.alias}</h3>
+              <small className="username">@{user.username}</small>
               <p>{user.bio}</p>
             </div>
           </div>
@@ -76,6 +78,7 @@ export function Profile({
             if (
               await update({
                 ...user,
+                username: String(data.get("username")),
                 alias: String(data.get("alias")).trim() || user.alias,
                 bio: String(data.get("bio")).trim(),
                 avatar,
@@ -85,6 +88,7 @@ export function Profile({
               set(false);
           }}
         >
+          <UsernameField initial={user.username} />
           <label>
             Alias
             <input

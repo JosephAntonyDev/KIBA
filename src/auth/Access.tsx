@@ -13,6 +13,8 @@ type Mode = keyof typeof modes;
 const errors: Record<string, string> = {
   "auth/email-already-in-use":
     "Este correo ya está registrado. Inicia sesión o recupera tu contraseña.",
+  "auth/account-exists-with-different-credential":
+    "Ya hay una cuenta con ese correo. Usa tu método de inicio de sesión original.",
   "auth/invalid-email": "Revisa tu correo electrónico.",
   "auth/weak-password": "Usa una contraseña de al menos 6 caracteres.",
   "auth/popup-blocked": "Permite ventanas emergentes para entrar con Google.",

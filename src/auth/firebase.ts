@@ -43,7 +43,11 @@ export const firebase: Identity = {
     await signInWithEmailAndPassword(auth, email, password);
   },
   async register(email, password) {
-    await createUserWithEmailAndPassword(auth, email, password);
+    await createUserWithEmailAndPassword(
+      auth,
+      email.trim().toLowerCase(),
+      password,
+    );
   },
   async recover(email) {
     try {

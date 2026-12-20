@@ -4,7 +4,7 @@ import { CoverPicker } from "../events/CoverPicker";
 import { coverUrl } from "../events/manage";
 import { Action } from "../shared/Action";
 import { useState } from "react";
-import { Pencil, Plus, Users } from "lucide-react";
+import { Shield, Pencil, Plus, Users } from "lucide-react";
 import { parseNames, validNames, type Account, type Clan } from "./account";
 export function Clans({
   user,
@@ -103,6 +103,13 @@ export function Clans({
           Nuevo clan
         </Action>
       </div>
+      {!user.clans.length && (
+        <section className="panel emptyClans">
+          <Shield />
+          <h3>Aún no formas parte de un clan</h3>
+          <p>Cuando crees un clan o te unas a uno, aparecerá aquí.</p>
+        </section>
+      )}
       <div className="clans">
         {user.clans.map((c) => (
           <article

@@ -1,3 +1,5 @@
+import { ArtGallery } from "../shared/ArtGallery";
+import { coverGroups, logoGroups } from "../shared/artwork";
 import { ZoomImage } from "../shared/ZoomImage";
 import { useState } from "react";
 import { coverUrl } from "./manage";
@@ -21,24 +23,13 @@ export function CoverPicker({
       </legend>
       <input type="hidden" name={logo ? "logo" : "cover"} value={value} />
       <ZoomImage className="sample" src={coverUrl(value)} title={label} />
-      <div>
-        {Object.entries(choices).map(([key, title]) => (
-          <button
-            type="button"
-            key={key}
-            aria-pressed={key === value}
-            onClick={() => pick(key)}
-            title={title}
-          >
-            <img
-              loading="lazy"
-              decoding="async"
-              src={coverUrl(key)}
-              alt={title}
-            />
-          </button>
-        ))}
-      </div>
+      <ArtGallery
+        label={label}
+        kind={logo ? "logo" : "cover"}
+        groups={logo ? logoGroups : coverGroups}
+        value={value}
+        pick={pick}
+      />
     </fieldset>
   );
 }

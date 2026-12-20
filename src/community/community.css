@@ -28,13 +28,6 @@
   border-radius: 18px;
   border: 1px solid #ffffff42;
 }
-.clanArt .logoPicker div {
-  gap: 4px;
-}
-.clanArt .logoPicker button[aria-pressed] img {
-  height: 50px;
-  padding: 0;
-}
 @media (max-width: 760px) {
   .clanArt {
     grid-template-columns: 100%;
@@ -71,8 +64,7 @@
 .identity p {
   color: #eee;
 }
-.identity .line,
-.portraits {
+.identity .line {
   flex-wrap: wrap;
 }
 .avatar {
@@ -82,32 +74,4 @@
   border: 2px solid var(--orange);
   object-fit: cover;
   object-position: 60% center;
-}
-.line.portraits {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 620px;
-}
-@media (max-width: 620px) {
-  .line.portraits {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-.portraits button {
-  width: 100%;
-  aspect-ratio: 1;
-  min-width: 0;
-  padding: 4px;
-  border-radius: 50%;
-}
-.portraits button[aria-pressed="true"] {
-  border-color: var(--orange);
-  background: #ff772633;
-}
-.portraits img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  border: none;
 }

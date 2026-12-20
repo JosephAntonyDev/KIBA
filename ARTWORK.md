@@ -41,3 +41,13 @@ Ilustraciones oficiales de MOONTON recortadas para los banners de KIBA. Las imá
 - [Ling](https://play.mobilelegends.com/lore/hero/Ling)
 
 Samurái del ocaso, Dragón de hielo y Katana neón son ilustraciones originales generadas para KIBA.
+
+## Retratos de personajes
+
+Los retratos se sirven desde `public/avatars` en WebP. Alpha y Sun también tienen versiones panorámicas en `public/covers`.
+
+- Mobile Legends, arte de MOONTON en las fichas de [Nolan](https://play.mobilelegends.com/lore/hero/Nolan), [Alpha](https://play.mobilelegends.com/lore/hero/Alpha), [Miya](https://play.mobilelegends.com/lore/hero/Miya), [Hayabusa](https://play.mobilelegends.com/lore/hero/Hayabusa), [Kagura](https://play.mobilelegends.com/lore/hero/Kagura), [Ling](https://play.mobilelegends.com/lore/hero/Ling), [Layla](https://play.mobilelegends.com/lore/hero/Layla), [Gusion](https://play.mobilelegends.com/lore/hero/Gusion), [Fanny](https://play.mobilelegends.com/lore/hero/Fanny), [Alucard](https://play.mobilelegends.com/lore/hero/Alucard), [Lancelot](https://play.mobilelegends.com/lore/hero/Lancelot).
+- [Sun, Spring Blessings](https://www.uhdpaper.com/2021/11/sun-spring-blessings-skin-4k-1061f.html) de Mobile Legends, vía UHDpaper.
+- [Valorant API](https://valorant-api.com/v1/agents?isPlayableCharacter=true), iconos de agentes de Riot Games.
+- [Data Dragon](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json), iconos de campeones de League of Legends, versión 16.24.1.
+- [Brawlify](https://brawlify.com/brawlers/), retratos de Brawl Stars de Supercell.

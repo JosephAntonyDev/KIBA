@@ -1,0 +1,87 @@
+.avatarPicker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.avatarPicker legend {
+  font-size: 14px;
+}
+.avatarPicker legend span {
+  color: #ffb47b;
+  font-weight: 600;
+}
+.artGallery {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.artGallery select {
+  min-width: 0;
+  text-overflow: ellipsis;
+  font-size: 16px;
+}
+.artGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.artGallery.portrait {
+  max-width: 560px;
+}
+.artGallery.portrait .artGrid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+@media (max-width: 620px) {
+  .artGallery.portrait .artGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.artGallery.cover .artGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+}
+.artGrid button {
+  padding: 2px;
+  border-radius: 10px;
+  min-width: 0;
+  background: #101117;
+  overflow: hidden;
+}
+.artGrid button[aria-pressed="true"] {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 1px var(--orange);
+}
+.artGallery .artGrid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  padding: 0;
+  border-radius: 7px;
+}
+.artGallery.portrait :is(.artGrid button, img) {
+  border-radius: 50%;
+}
+.artGallery.cover .artGrid img {
+  aspect-ratio: 2.2;
+  object-position: 62% center;
+}
+.artPages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.artPages button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.artPages button:disabled {
+  opacity: 0.45;
+}
+.artPages small {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,3 +1,5 @@
+import { ArtGallery } from "../shared/ArtGallery";
+import { portraitGroups } from "../shared/artwork";
 import { portraits, covers, preset } from "../shared/artwork";
 import { CoverPicker } from "../events/CoverPicker";
 import { ZoomImage } from "../shared/ZoomImage";
@@ -89,20 +91,18 @@ export function Profile({
             Sobre mí
             <input name="bio" maxLength={120} defaultValue={user.bio} />
           </label>
-          <strong>Foto de perfil</strong>
-          <div className="line portraits">
-            {Object.entries(portraits).map(([a, label]) => (
-              <button
-                type="button"
-                key={a}
-                aria-label={"Avatar " + label}
-                aria-pressed={avatar === a}
-                onClick={() => pick(a)}
-              >
-                <img className="avatar" src={coverUrl(a)} alt="" />
-              </button>
-            ))}
-          </div>
+          <fieldset className="avatarPicker">
+            <legend>
+              Foto de perfil <span>· {portraits[avatar]}</span>
+            </legend>
+            <ArtGallery
+              kind="portrait"
+              label="Foto de perfil"
+              groups={portraitGroups}
+              value={avatar}
+              pick={pick}
+            />
+          </fieldset>
           <CoverPicker
             initial={user.banner ?? "ronin"}
             label="Portada de perfil"

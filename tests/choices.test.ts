@@ -1,3 +1,4 @@
+import { portraitGroups, logoGroups } from "../src/shared/artwork";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { games, searchGames } from "../src/games/library";
@@ -65,4 +66,20 @@ test("Cincuenta giros, sin premios obligatorios ni ganadores repetidos", () => {
   for (let i = 0; i < 50; i++) e = draw(e, () => 47).event;
   assert.equal(new Set(e.awards.map((a) => a.name)).size, 50);
   assert.throws(() => draw(e, () => 0));
+});
+test("Los personajes disponibles para el perfil también se pueden elegir como logo", () => {
+  for (const game of [
+    "Mobile Legends",
+    "Brawl Stars",
+    "League of Legends",
+    "Valorant",
+  ] as const) {
+    const group = portraitGroups[game];
+    assert.deepEqual(group, logoGroups[game]);
+    assert.ok(Object.keys(group).length >= 8);
+  }
+  for (const name of ["Nolan", "Alpha", "Sun"]) {
+    assert.ok(Object.values(portraitGroups["Mobile Legends"]).includes(name));
+    assert.ok(Object.values(covers).includes(name));
+  }
 });

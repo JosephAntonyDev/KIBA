@@ -91,6 +91,8 @@ dialog.imagePreview {
   flex-shrink: 0;
 }
 button.zoomPhoto {
+  justify-self: start;
+  width: fit-content;
   position: relative;
   display: block;
   flex: none;

@@ -36,18 +36,6 @@
 .covers .sample {
   height: clamp(100px, 22vw, 220px);
 }
-.covers div {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin: 12px 0 18px;
-}
-.covers button {
-  padding: 3px;
-}
-.covers button[aria-pressed="true"] {
-  border-color: var(--orange);
-}
 .arena .eventControls {
   margin-bottom: 14px;
 }
@@ -58,23 +46,10 @@
   color: #ffb47b;
   font-weight: 600;
 }
-.covers:not(.logoPicker) div {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
-}
-.covers:not(.logoPicker) button[aria-pressed] img {
-  aspect-ratio: 2.2;
-  height: auto;
-  object-position: 62% center;
-}
-.covers button[aria-pressed="true"] {
-  box-shadow: 0 0 0 1px var(--orange);
-}
 .covers:not(.logoPicker) .sample {
   object-position: 62% center;
 }
-.covers button[aria-pressed] {
-  min-width: 0;
-}
+
 form.panel details:has(.covers) summary {
   cursor: pointer;
 }

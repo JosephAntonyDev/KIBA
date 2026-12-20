@@ -1,92 +1,185 @@
-import { useState, type ReactNode } from "react";
+import { useState, useRef, type ReactNode } from "react";
+import { Trophy, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { Game } from "./domain";
 import "./bracket.css";
-type Round = { games: Game[]; label: string };
 type Props = {
   players: string[];
-  rounds: Round[];
-  match: (game: Game) => ReactNode;
+  rounds: { label: string; games: Game[] }[];
+  match: (g: Game) => ReactNode;
 };
-function columns({ players, rounds, match }: Props) {
+const labels = ["Final", "Semis", "Cuartos", "Octavos", "Ronda 32", "Ronda 64"];
+function stages({ players, rounds }: Props) {
   const size = 2 ** Math.ceil(Math.log2(players.length));
   const byes = size - players.length;
-  const titles = [
-    "Final",
-    "Semifinales",
-    "Cuartos de final",
-    "Octavos de final",
-    "Ronda de 32",
-    "Ronda de 64",
-  ];
-  let pool = players.map((n) => n as string | undefined);
+  let pool: string[] = players;
   return Array.from({ length: Math.log2(size) }, (_, i) => {
     const count = size / 2 ** (i + 1);
-    const round = rounds[i];
-    const next: (string | undefined)[] = [];
-    const nodes = Array.from({ length: count }, (_, j) => {
-      const skip = i === 0 ? byes : 0;
-      if (j < skip) {
-        next.push(pool[j]);
-        return (
-          <div className="match waiting">
-            {pool[j]}
-            <small>Pase directo</small>
-          </div>
-        );
-      }
-      const game = round?.games[j - skip];
-      next.push(game?.winner);
-      if (game) return match(game);
-      const first = j * 2 - skip;
-      return (
-        <div className="match waiting">
-          <span>{pool[first] || "Por definir"}</span>
-          <span>{pool[first + 1] || "Por definir"}</span>
-        </div>
-      );
+    const skip = i ? 0 : byes;
+    const slots = Array.from({ length: count }, (_, j) => {
+      const game = j < skip ? undefined : rounds[i]?.games[j - skip];
+      const a = j < skip ? pool[j] : pool[2 * j - skip];
+      const b = j < skip ? "Pase" : pool[2 * j - skip + 1];
+      return { game, names: [a, b], winner: j < skip ? a : game?.winner };
     });
-    pool = next;
-    return { nodes, label: titles[Math.log2(count)] };
+    pool = slots.map((s) => s.winner ?? "");
+    return { slots, label: labels[Math.log2(count)] };
   });
 }
 export function Bracket(props: Props) {
-  const [selected, select] = useState<number>();
+  const [list, toggle] = useState(false);
+  const [zoom, scale] = useState(false);
+  const [chosen, pick] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
   if (!props.rounds.length) return null;
-  const stages = columns(props);
-  const current = props.rounds.length - 1;
-  const bronze = props.rounds[current].games.find((g) => g.id === "bronze");
+  const tree = stages(props);
+  const mid = tree.length - 1,
+    cols = mid * 2 + 1;
+  const games = props.rounds.flatMap((r) => r.games);
+  const current = props.rounds.at(-1)!;
+  const active = games.find((g) => g.id === chosen);
+  const bronze = games.find((g) => g.id === "bronze");
+  const height = Math.max(285, tree[0].slots.length * 54);
   return (
-    <>
-      <div className="stagePicker">
-        {stages.map(({ label }, i) => (
+    <section className="cup">
+      <div className="cupTabs">
+        <button aria-pressed={!list} onClick={() => toggle(false)}>
+          Llaves
+        </button>
+        <button aria-pressed={list} onClick={() => toggle(true)}>
+          Partidos
+        </button>
+        {!list && (
           <button
-            key={label}
-            aria-pressed={(selected ?? current) === i}
-            onClick={() => select(i)}
+            aria-label={zoom ? "Reducir" : "Ampliar"}
+            onClick={() => scale(!zoom)}
           >
-            {label}
+            {zoom ? <ZoomOut /> : <ZoomIn />}
           </button>
-        ))}
+        )}
       </div>
-      <div
-        className="tree"
-        style={{ "--count": stages.length } as React.CSSProperties}
-      >
-        {stages.map(({ nodes, label }, i) => (
-          <section
-            key={label}
-            className={(selected ?? current) === i ? "active" : ""}
-          >
-            <h3>{label}</h3>
-            {nodes.map((node, j) => (
-              <div key={j} className="slot">
-                {node}
-              </div>
-            ))}
-          </section>
-        ))}
+      <div className="spread phase">
+        <strong>{current.label}</strong>
+        <small>
+          {current.games.filter((g) => g.winner).length} /{" "}
+          {current.games.length} duelos
+        </small>
       </div>
-      {bronze && <div className="bronze">{props.match(bronze)}</div>}
-    </>
+      {list ? (
+        <div>
+          {props.rounds.map((r) => (
+            <section key={r.label}>
+              <h3>{r.label}</h3>
+              <div className="duels">{r.games.map(props.match)}</div>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="pan">
+            <div
+              className="map"
+              style={{ height, minWidth: zoom ? cols * 150 : cols * 42 }}
+            >
+              {tree.map(({ slots, label }, i) =>
+                slots.map(({ game, names, winner }, j) => {
+                  const final = i === mid;
+                  const right = !final && j >= slots.length / 2;
+                  const col = right ? cols - 1 - i : i;
+                  const x = ((col + 0.5) * 100) / cols;
+                  const y = final
+                    ? 50
+                    : (((j % (slots.length / 2)) + 0.5) * 200) / slots.length;
+                  const nx = x + ((right ? -1 : 1) * 100) / cols;
+                  const ny =
+                    slots.length === 2
+                      ? 50
+                      : y + ((j % 2 ? -1 : 1) * 100) / slots.length;
+                  return (
+                    <div key={i + "-" + j}>
+                      {!final && (
+                        <svg
+                          className="wire"
+                          viewBox="0 0 100 100"
+                          preserveAspectRatio="none"
+                        >
+                          <path
+                            d={
+                              "M" +
+                              x +
+                              " " +
+                              y +
+                              " H" +
+                              (nx + x) / 2 +
+                              " V" +
+                              ny +
+                              " H" +
+                              nx
+                            }
+                            fill="none"
+                            stroke={winner ? "#ff7733" : "#666574"}
+                            strokeWidth="1.6"
+                            vectorEffect="non-scaling-stroke"
+                          />
+                        </svg>
+                      )}
+                      <button
+                        className={"tie " + (final ? "final" : "")}
+                        style={{
+                          left: x + "%",
+                          top: y + "%",
+                          width: (cols === 1 ? 60 : 85 / cols) + "%",
+                        }}
+                        disabled={!game}
+                        onClick={() => {
+                          pick(game!.id);
+                          dialog.current?.showModal();
+                        }}
+                      >
+                        {(final || j % (slots.length / 2) === 0) && (
+                          <b>
+                            {final && <Trophy />}
+                            {label}
+                          </b>
+                        )}
+                        {names.map((n, k) => (
+                          <span
+                            key={k}
+                            className={winner && n === winner ? "advanced" : ""}
+                          >
+                            {n || "—"}
+                          </span>
+                        ))}
+                      </button>
+                    </div>
+                  );
+                }),
+              )}
+            </div>
+          </div>
+          {bronze && props.match(bronze)}
+        </>
+      )}
+      <dialog className="duelDialog" ref={dialog}>
+        <div className="spread">
+          <h3>{props.rounds.find((r) => r.games.includes(active!))?.label}</h3>
+          <button aria-label="Cerrar" onClick={() => dialog.current?.close()}>
+            <X />
+          </button>
+        </div>
+        <p>
+          {active?.winner
+            ? "Ganador · " + active.winner
+            : "Selecciona al ganador"}
+        </p>
+        <div
+          onClick={(e) => {
+            if ((e.target as Element).closest("button"))
+              dialog.current?.close();
+          }}
+        >
+          {active && props.match(active)}
+        </div>
+      </dialog>
+    </section>
   );
 }

@@ -1,4 +1,8 @@
+import { useRef } from "react";
 import {
+  Menu,
+  X,
+  Settings,
   House,
   Trophy,
   Gift,
@@ -14,8 +18,11 @@ const links = [
   ["Juegos", Gamepad2],
   ["Mis clanes", Shield],
   ["Historial", History],
+  ["Ajustes", Settings],
 ] as const;
 export function Header({ page, avatar }: { page: string; avatar: string }) {
+  const menu = useRef<HTMLDialogElement>(null);
+  const photo = <img className="avatar" src={"/" + avatar + ".webp"} alt="" />;
   return (
     <header>
       <div className="wrap bar">
@@ -23,36 +30,62 @@ export function Header({ page, avatar }: { page: string; avatar: string }) {
           <img src="/kiba.svg" alt="" />
           KIBA
         </a>
-        <nav>
-          {links.map(([name, Icon]) => (
-            <a
-              key={name}
-              href={
-                "#" + (name === "Mis clanes" ? "clanes" : name.toLowerCase())
-              }
-              aria-current={
-                page === (name === "Mis clanes" ? "clanes" : name.toLowerCase())
-                  ? "page"
-                  : undefined
-              }
-            >
-              <Icon />
-              {name}
+        <dialog
+          ref={menu}
+          className="drawer"
+          aria-label="Menú"
+          onClick={(e) => {
+            if (e.target === menu.current || (e.target as Element).closest("a"))
+              menu.current?.close();
+          }}
+        >
+          <div>
+            <div className="spread">
+              <h2>Menú</h2>
+              <button
+                aria-label="Cerrar menú"
+                onClick={() => menu.current?.close()}
+              >
+                <X />
+              </button>
+            </div>
+            <a href="#perfil" className="accountLink">
+              {photo}Mi perfil
             </a>
-          ))}
-        </nav>
+            <nav>
+              {links.map(([name, Icon]) => (
+                <a
+                  key={name}
+                  href={
+                    "#" +
+                    (name === "Mis clanes" ? "clanes" : name.toLowerCase())
+                  }
+                  aria-current={
+                    page ===
+                    (name === "Mis clanes" ? "clanes" : name.toLowerCase())
+                      ? "page"
+                      : undefined
+                  }
+                >
+                  <Icon />
+                  {name}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </dialog>
         <a className="primary" href="#crear">
           <Plus />
           Crear evento
         </a>
-        <a href="#perfil" aria-label="Mi perfil" className="profile">
-          <span
-            style={{
-              backgroundImage: "url(/" + avatar + ".webp)",
-              backgroundPosition: avatar === "ronin" ? "66% 37%" : "center",
-            }}
-          />
-        </a>
+        <button
+          className="opener"
+          aria-label="Abrir menú"
+          onClick={() => menu.current?.showModal()}
+        >
+          {photo}
+          <Menu />
+        </button>
       </div>
     </header>
   );

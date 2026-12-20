@@ -44,8 +44,16 @@ export function validNames(names: string[]) {
   );
 }
 export function loadProfile(): Profile {
-  return JSON.parse(localStorage.getItem("kiba.profile") ?? "null") ?? initial;
+  return (
+    JSON.parse(
+      localStorage.getItem(import.meta.env.VITE_KIBA_BUILD + ".profile") ??
+        "null",
+    ) ?? initial
+  );
 }
 export function storeProfile(data: Profile) {
-  localStorage.setItem("kiba.profile", JSON.stringify(data));
+  localStorage.setItem(
+    import.meta.env.VITE_KIBA_BUILD + ".profile",
+    JSON.stringify(data),
+  );
 }

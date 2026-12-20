@@ -26,6 +26,7 @@ import "./shared/base.css";
 import "./events/home.css";
 import "./shared/detail.css";
 import "./shared/layout.css";
+import "./shared/menu.css";
 import "./games/catalog.css";
 import "./community/community.css";
 import "./events/create.css";
@@ -75,6 +76,7 @@ function App({ store }: { store: EventStore }) {
   return (
     <>
       <Header
+        key={"nav" + route}
         avatar={user.avatar}
         page={
           e ? (e.format === "wheel" ? "sorteos" : "torneos") : page || "inicio"
@@ -86,7 +88,28 @@ function App({ store }: { store: EventStore }) {
             No se pudo guardar. Revisa el almacenamiento del navegador.
           </strong>
         )}
-        {page === "juegos" ? (
+        {page === "ajustes" ? (
+          <>
+            <Back />
+            <h2>Ajustes</h2>
+            <section className="panel">
+              <div className="spread">
+                <div>
+                  <h3>Sonido</h3>
+                  <small>Ruleta, duelos y ganadores</small>
+                </div>
+                <SoundButton {...account} />
+              </div>
+            </section>
+            <section className="panel">
+              <h3>Datos de prueba</h3>
+              <p>
+                Los eventos, clanes y preferencias se guardan en este navegador
+                hasta que se publique una versión nueva.
+              </p>
+            </section>
+          </>
+        ) : page === "juegos" ? (
           <Catalog {...account} />
         ) : page === "clanes" ? (
           <Clans {...account} />
@@ -98,10 +121,7 @@ function App({ store }: { store: EventStore }) {
           <History events={events} />
         ) : e ? (
           <>
-            <div className="spread eventTop">
-              <Back />
-              <SoundButton {...account} />
-            </div>
+            <Back />
             <Status event={e} />
             <h2>{e.title}</h2>
             <Meta event={e} />
@@ -117,7 +137,10 @@ function App({ store }: { store: EventStore }) {
             )}
           </>
         ) : (
-          <Home events={events} page={page || "inicio"} />
+          <Home
+            events={events}
+            page={page === "evento" ? "inicio" : page || "inicio"}
+          />
         )}
       </main>
     </>

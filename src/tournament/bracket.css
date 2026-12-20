@@ -1,101 +1,116 @@
-.tree {
-  display: grid;
-  gap: 30px;
-  grid-template-columns: repeat(var(--count), minmax(175px, 1fr));
-  overflow: auto;
-  padding-bottom: 14px;
+.cup {
+  margin: 18px 0;
 }
-.tree section {
+.cupTabs {
   display: flex;
-  flex-direction: column;
+  gap: 8px;
 }
-.tree h3 {
-  font-size: 18px;
-  margin: 12px 0;
-  position: sticky;
-  top: 0;
+.cupTabs button[aria-pressed="true"] {
+  color: #ff915d;
+  background: #39231b;
+  border-color: #8e492b;
 }
-.tree .active h3 {
-  color: var(--orange);
+.cupTabs button:last-child:not([aria-pressed]) {
+  margin-left: auto;
 }
-.slot {
+.phase {
+  margin: 18px 0;
+  color: #ff9e6d;
+}
+.pan {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at center, #43281966, transparent 65%), #131419;
+}
+.map {
   position: relative;
-  flex: 1;
-  display: grid;
-  align-items: center;
-  padding: 7px 0;
+  margin: 0 auto;
+  max-width: 1200px;
 }
-.tree .match {
-  margin: 0;
-  padding: 5px;
-  border-radius: 10px;
-  min-width: 0;
-}
-.tree .match button {
-  padding: 8px 10px;
-  min-height: 36px;
-}
-.tree .match button:not(:disabled) {
-  border-color: #845038;
-}
-.tree .waiting {
-  background: #14151a;
-  color: #9495a1;
-  border-style: dashed;
-  padding: 12px 15px;
-  min-height: 88px;
-  align-items: center;
-  font-size: 14px;
-}
-.tree section:not(:last-child) .slot:after,
-.tree section:not(:first-child) .slot:before {
-  content: "";
+.map .wire {
   position: absolute;
-  width: 15px;
-  height: 50%;
-  border: solid #555663;
-  border-width: 1px 1px 0 0;
-  left: 100%;
-  top: 50%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-.tree section:not(:last-child) .slot:nth-child(odd):after {
-  top: 0;
-  border-width: 0 1px 1px 0;
+button.tie {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: 100%;
+  padding: 0;
+  gap: 0;
+  border: 1px solid #565763;
+  background: #25262e;
+  color: #fff;
+  border-radius: 8px;
+  z-index: 1;
 }
-.tree section:not(:first-child) .slot:before {
-  height: 0;
-  border-width: 1px 0 0;
-  left: -15px;
+button.tie:not(:disabled):hover {
+  background: #583221;
+  border-color: var(--orange);
 }
-.stagePicker {
-  display: none;
+.tie:disabled {
+  color: #aaaaba;
+  background: #191a20;
 }
-.bronze {
-  max-width: 420px;
+.tie b {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  width: 100%;
+  color: #bdbbc6;
+  font-size: 12px;
 }
-@media (max-width: 960px) {
-  .stagePicker {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
+.tie span {
+  padding: 7px 3px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.tie span + span {
+  border-top: 1px solid #ffffff21;
+}
+.tie .advanced {
+  color: #71efbe;
+  background: #134236;
+  border-radius: 6px;
+}
+button.tie.final {
+  border-color: #e8a340;
+  box-shadow: 0 0 22px #ffae2926;
+}
+.final b {
+  color: #ffd182;
+  text-transform: uppercase;
+}
+.final svg {
+  display: block;
+  margin: 0 auto 6px;
+  width: 38px;
+  height: 38px;
+}
+.duelDialog {
+  width: min(92%, 390px);
+}
+.duelDialog p {
+  margin-top: 14px;
+}
+.cup .duels {
+  margin-bottom: 20px;
+}
+@media (max-width: 760px) {
+  .tie span {
+    font-size: 11px;
+    padding: 9px 1px;
   }
-  .stagePicker button {
-    font-size: 12px;
-    padding: 10px;
+  .tie b {
+    font-size: 10px;
   }
-  .stagePicker button[aria-pressed="true"] {
-    color: var(--orange);
-  }
-  .tree {
-    display: block;
-  }
-  .tree section:not(.active),
-  .tree .slot:before,
-  .tree .slot:after {
-    display: none;
-  }
-  .tree .match button {
-    min-height: 44px;
+  .final svg {
+    width: 30px;
+    height: 30px;
   }
 }

@@ -24,7 +24,7 @@ function SearchBox({
 }
 export function Catalog({ user, update }: Account) {
   const [query, change] = useState("");
-  const [favorites, filter] = useState(false);
+  const [favorites, filter] = useState(location.hash === "#juegos/favoritos");
   const list = searchGames(query).filter(
     (g) => !favorites || user.favorites.includes(g.id),
   );

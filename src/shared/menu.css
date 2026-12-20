@@ -1,0 +1,207 @@
+.bar {
+  gap: 16px;
+}
+.brand {
+  margin-right: auto;
+}
+.opener {
+  background: transparent;
+  border: none;
+  padding: 0;
+  gap: 12px;
+}
+.opener .avatar {
+  width: 42px;
+  height: 42px;
+}
+.opener svg {
+  width: 23px;
+  height: 23px;
+}
+dialog.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(355px, 92vw);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  padding: 0;
+  border-radius: 22px 0 0 22px;
+  background: #14151b;
+}
+.drawer[open] {
+  animation: slideIn 0.23s ease-out;
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+}
+body:has(.drawer[open]) {
+  overflow: hidden;
+}
+.drawer > div {
+  padding: 0 20px 24px;
+  min-height: 100%;
+}
+.drawer .spread {
+  position: sticky;
+  top: 0;
+  padding: 18px 0;
+  background: #14151b;
+}
+.accountLink {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #110e15ed, #150c12a6),
+    url(/ronin.webp) center/cover;
+  padding: 18px 12px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+.drawer nav {
+  display: grid;
+  margin-top: 18px;
+  gap: 6px;
+}
+.drawer nav a {
+  padding: 14px 16px;
+  border-radius: 9px;
+  gap: 14px;
+  font-weight: 550;
+}
+.drawer nav a:last-child {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+.drawer nav svg {
+  display: block;
+}
+.drawer nav a:hover,
+.drawer nav a[aria-current] {
+  color: #ff8c57;
+  background: #39241e;
+}
+main:has(.identity) {
+  max-width: 850px;
+}
+.identity.panel {
+  padding: 32px;
+  background:
+    linear-gradient(90deg, #100c12fa, #100c1255),
+    url(/ronin.webp) center 30% / cover;
+}
+.identity .line:last-child {
+  align-items: center;
+  gap: 20px;
+}
+.prefs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.shortcuts a {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px 4px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #29252a, #16171e);
+  border: 1px solid var(--line);
+  color: #ccc;
+  font-size: 14px;
+}
+.shortcuts strong {
+  font-size: 26px;
+  color: white;
+}
+.shortcuts svg,
+.myEvents .spread a {
+  color: var(--orange);
+}
+.myEvents > a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.myEvents img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.myEvents .status {
+  margin-left: auto;
+}
+.myEvents > a:hover,
+.prefs:hover {
+  color: var(--orange);
+}
+@media (max-width: 600px) {
+  .bar {
+    height: 66px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 30px;
+    gap: 5px;
+  }
+  .brand img {
+    width: 31px;
+  }
+  .bar .primary {
+    font-size: 12px;
+    padding: 11px 10px;
+    gap: 5px;
+  }
+  .opener {
+    gap: 6px;
+  }
+  .opener .avatar {
+    width: 35px;
+    height: 35px;
+  }
+  .identity.panel {
+    padding: 20px;
+    background:
+      linear-gradient(0deg, #121016 28%, #12101622),
+      url(/ronin.webp) 66% 20% / cover;
+    padding-top: 84px;
+  }
+  .identity .line:first-child {
+    display: grid;
+    gap: 8px;
+  }
+  .identity p {
+    font-size: 14px;
+  }
+  .shortcuts {
+    gap: 7px;
+  }
+  .shortcuts a {
+    font-size: 12px;
+  }
+  .myEvents > a {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .myEvents img {
+    width: 40px;
+    height: 44px;
+  }
+  .myEvents > a svg {
+    display: none;
+  }
+}

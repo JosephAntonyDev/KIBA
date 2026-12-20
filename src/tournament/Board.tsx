@@ -46,7 +46,7 @@ export function Board({
         <p>
           {podium.length
             ? "Resultados finales"
-            : "Selecciona al ganador de cada duelo para avanzar."}
+            : "Toca un duelo para elegir al ganador."}
         </p>
         {last && (
           <button
@@ -127,7 +127,6 @@ export function Board({
         </details>
       )}
       <Bracket
-        key={rounds.length}
         players={
           league
             ? league.rows.slice(0, e.qualifiers).map((r) => r.name)

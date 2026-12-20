@@ -27,23 +27,12 @@ function sample(
   };
 }
 export const demo = [
-  {
-    ...sample("ronin", "Copa Rōnin", "cup", 16),
-    results: Object.fromEntries(
-      players
-        .slice(0, 16)
-        .filter((_, i) => i % 2 === 0)
-        .map((p, i) => ["k16-" + i * 2, p]),
-    ),
-  },
-  {
-    ...sample("shadow", "Duelo de sombras", "cup", 8),
-    results: { "k8-0": "Akira" },
-  },
+  sample("ronin", "Copa Rōnin", "cup", 16),
+  sample("shadow", "Duelo de sombras", "cup", 8),
   sample("gold", "Lluvia de diamantes", "wheel", 24),
   {
     ...sample("dragon", "Liga del dragón", "mixed", 12, "Free Fire"),
-    results: { "l0-1": "Kuro" },
+
     prizes: ["Pase Booyah", "200 diamantes", "100 diamantes"],
   },
 ] as Competition[];

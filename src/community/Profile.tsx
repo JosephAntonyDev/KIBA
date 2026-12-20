@@ -1,10 +1,17 @@
 import { useState } from "react";
-import { Pencil, Star, Users, History } from "lucide-react";
+import {
+  Settings,
+  ChevronRight,
+  Pencil,
+  Star,
+  Users,
+  History,
+} from "lucide-react";
 import { games } from "../games/library";
 import type { Competition } from "../events/model";
-import { status } from "../shared/ui";
+import { Status } from "../shared/ui";
 import type { Account } from "./account";
-import { SoundButton } from "../shared/SoundButton";
+
 export function Profile({
   user,
   update,
@@ -34,7 +41,10 @@ export function Profile({
             <Pencil />
             {editing ? "Cancelar" : "Editar perfil"}
           </button>
-          <SoundButton user={user} update={update} />
+          <a href="#ajustes" className="prefs">
+            <Settings />
+            Ajustes
+          </a>
         </div>
       </section>
       {editing && (
@@ -83,42 +93,43 @@ export function Profile({
           <button className="primary">Guardar cambios</button>
         </form>
       )}
-      <div className="clans">
-        <a className="panel" href="#clanes">
-          <h3>
-            <Users /> Mis clanes · {user.clans.length}
-          </h3>
-          <small>{user.clans.map((c) => c.name).join(" · ")}</small>
-        </a>
-        <a className="panel" href="#juegos">
-          <h3>
-            <Star /> Favoritos · {saved.length}
-          </h3>
-          <small>
-            {saved.map((g) => g.name).join(" · ") ||
-              "Marca una estrella en Juegos"}
-          </small>
-        </a>
-        <a className="panel" href="#historial">
-          <h3>
-            <History /> Historial
-          </h3>
-          <small>
-            {events.reduce((n, e) => n + e.awards.length, 0)} resultados
-            guardados
-          </small>
-        </a>
+      <div className="shortcuts">
+        {(
+          [
+            ["clanes", "Mis clanes", Users, user.clans.length],
+            ["juegos/favoritos", "Favoritos", Star, saved.length],
+            [
+              "historial",
+              "Resultados",
+              History,
+              events.reduce((n, e) => n + e.awards.length, 0),
+            ],
+          ] as const
+        ).map(([path, title, Icon, total]) => (
+          <a key={path} href={"#" + path}>
+            <Icon />
+            <strong>{total}</strong>
+            {title}
+          </a>
+        ))}
       </div>
-      <section className="panel">
-        <h3>Mis eventos · {events.length}</h3>
+      <section className="panel myEvents">
+        <div className="spread">
+          <h3>Mis eventos</h3>
+          <a href="#crear">+ Crear</a>
+        </div>
         {events.map((e) => (
-          <a className="spread" key={e.id} href={"#evento/" + e.id}>
-            {e.title}
-            <small>{status(e)}</small>
+          <a key={e.id} href={"#evento/" + e.id}>
+            <img src={"/" + e.cover + ".webp"} alt="" />
+            <div>
+              <strong>{e.title}</strong>
+              <small>{e.game}</small>
+            </div>
+            <Status event={e} />
+            <ChevronRight />
           </a>
         ))}
       </section>
-      <p>Perfil local · Los datos se guardan en este navegador.</p>
     </>
   );
 }

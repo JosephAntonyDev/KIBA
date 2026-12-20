@@ -14,6 +14,7 @@ export function SoundButton({ user, update }: Account) {
       }}
     >
       {user.sound ? <Volume2 /> : <VolumeX />}
+      {user.sound ? "Activo" : "Apagado"}
     </button>
   );
 }

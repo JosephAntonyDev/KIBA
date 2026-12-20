@@ -90,7 +90,13 @@ function App({ store }: { store: EventStore }) {
     }
   }
   return (
-    <>
+    <div
+      style={
+        {
+          "--profile-cover": "url(" + coverUrl(user.banner ?? "ronin") + ")",
+        } as React.CSSProperties
+      }
+    >
       <Header
         key={"nav" + route}
         avatar={user.avatar}
@@ -192,7 +198,7 @@ function App({ store }: { store: EventStore }) {
           <Home events={events} page={id ? "inicio" : page || "inicio"} />
         )}
       </main>
-    </>
+    </div>
   );
 }
 const root = createRoot(document.getElementById("root")!);

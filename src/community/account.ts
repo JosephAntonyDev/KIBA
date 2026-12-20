@@ -9,6 +9,7 @@ export type Profile = {
   alias: string;
   bio: string;
   avatar: string;
+  banner?: string;
   clans: Clan[];
   favorites: string[];
   sound: boolean;

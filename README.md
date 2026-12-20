@@ -19,7 +19,7 @@ Elige de uno a tres lugares en copas o formato mixto. En liga y ruleta puedes el
 - **events** define Competition y el puerto EventStore, validación, creación, listado e historial. browser.ts adapta localStorage y Web Crypto.
 - **tournament** separa el cálculo puro de tabla y eliminatorias en domain.ts, el registro de resultados en application.ts y la presentación en Board y Bracket.
 - **raffle** recibe un puerto RandomSource y mantiene el cálculo separado de la animación de Wheel.
-- **games** ofrece un catálogo de doce juegos con ilustraciones propias, búsqueda y favoritos.
+- **games** ofrece un catálogo de doce juegos con [imágenes de las tiendas oficiales](ARTWORK.md), búsqueda y favoritos.
 - **community** gestiona perfiles, clanes y listas de participantes. Incluye un clan de muestra.
 - **shared** reúne navegación, metadatos, estados y estilos comunes. main.tsx conecta los adaptadores y las vistas.
 
@@ -29,4 +29,4 @@ Cada compilación de producción usa claves nuevas de almacenamiento local para 
 
 La [tabla M7 Arena](https://dribbble.com/shots/27234445-Daily-UI-019-M7-Arena-eSports-Leaderboard) inspiró separar el ganador destacado del detalle de lugares para mantener legibles los nombres en móvil. [Ruleta Aleatoria](https://ruleta-aleatoria.es/) reúne audio y resultados. Aquí el volumen se mantiene bajo mediante síntesis Web Audio y se puede silenciar desde Ajustes. El selector usa un diálogo nativo con cierre por Escape siguiendo el [patrón de WAI](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 
-El [flujo de seguimiento de torneos de Arma](https://dribbble.com/shots/24041863-Esports-Tournament-Tracker-Flow) reúne cruces y posiciones. KIBA separa las rondas en pantallas estrechas para no comprimir los nombres. [Wheel and Names](https://www.wheelandnames.com/es/wheel-of-names/) ofrece retirada opcional del ganador. Aquí se aplica siempre dentro del sorteo y se numeran los segmentos con más de 24 jugadores para mantenerlos legibles. Las ilustraciones se generaron para KIBA y el símbolo es un SVG propio.
+El [flujo de seguimiento de torneos de Arma](https://dribbble.com/shots/24041863-Esports-Tournament-Tracker-Flow) reúne cruces y posiciones. KIBA separa las rondas en pantallas estrechas para no comprimir los nombres. [Wheel and Names](https://www.wheelandnames.com/es/wheel-of-names/) ofrece retirada opcional del ganador. Aquí se aplica siempre dentro del sorteo y se numeran los segmentos con más de 24 jugadores para mantenerlos legibles. Los emblemas de animales se generaron para KIBA y el símbolo es un SVG propio.

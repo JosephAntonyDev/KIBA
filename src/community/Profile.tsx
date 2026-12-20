@@ -1,3 +1,5 @@
+import { portraits } from "../shared/artwork";
+import { CoverPicker } from "../events/CoverPicker";
 import { ZoomImage } from "../shared/ZoomImage";
 import { Action } from "../shared/Action";
 import { coverUrl } from "../events/manage";
@@ -32,7 +34,7 @@ export function Profile({
           <ZoomImage
             compact
             className="avatar"
-            src={coverUrl(user.avatar)}
+            src={coverUrl(editing ? avatar : user.avatar)}
             title={"Foto de perfil de " + user.alias}
           />
           <div>
@@ -68,6 +70,7 @@ export function Profile({
                 alias: String(data.get("alias")).trim() || user.alias,
                 bio: String(data.get("bio")).trim(),
                 avatar,
+                banner: String(data.get("cover")),
               })
             )
               set(false);
@@ -86,19 +89,25 @@ export function Profile({
             Sobre mí
             <input name="bio" maxLength={120} defaultValue={user.bio} />
           </label>
+          <strong>Foto de perfil</strong>
           <div className="line portraits">
-            {["ronin", "shadow", "dragon", "gold"].map((a) => (
+            {Object.entries(portraits).map(([a, label]) => (
               <button
                 type="button"
                 key={a}
-                aria-label={"Avatar " + a}
+                aria-label={"Avatar " + label}
                 aria-pressed={avatar === a}
                 onClick={() => pick(a)}
               >
-                <img className="avatar" src={"/" + a + ".webp"} alt="" />
+                <img className="avatar" src={coverUrl(a)} alt="" />
               </button>
             ))}
           </div>
+          <CoverPicker
+            presetsOnly
+            initial={user.banner ?? "ronin"}
+            label="Portada de perfil"
+          />
           <Action>Guardar cambios</Action>
         </form>
       )}

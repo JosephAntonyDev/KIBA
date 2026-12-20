@@ -1,12 +1,7 @@
 import { ZoomImage } from "../shared/ZoomImage";
 import { useState } from "react";
 import { coverUrl } from "./manage";
-const covers = {
-  ronin: "Rōnin",
-  shadow: "Sombras",
-  dragon: "Dragón",
-  gold: "Diamantes",
-};
+import { covers, logos } from "../shared/artwork";
 async function compress(file: File, logo: boolean) {
   const bitmap = await createImageBitmap(file);
   try {
@@ -31,10 +26,12 @@ export function CoverPicker({
   initial,
   label = "Portada",
   logo = false,
+  presetsOnly = false,
 }: {
   initial: string;
   label?: string;
   logo?: boolean;
+  presetsOnly?: boolean;
 }) {
   const [value, pick] = useState(initial);
   const [busy, setBusy] = useState(false);
@@ -45,16 +42,7 @@ export function CoverPicker({
       <input type="hidden" name={logo ? "logo" : "cover"} value={value} />
       <ZoomImage className="sample" src={coverUrl(value)} title={label} />
       <div>
-        {Object.entries(
-          logo
-            ? {
-                kiba: "KIBA",
-                "games/chess": "Mago",
-                "games/brawl": "Calavera",
-                "games/r6": "Casco",
-              }
-            : covers,
-        ).map(([key, title]) => (
+        {Object.entries(logo ? logos : covers).map(([key, title]) => (
           <button
             type="button"
             key={key}
@@ -68,27 +56,29 @@ export function CoverPicker({
           </button>
         ))}
       </div>
-      <label>
-        Subir una imagen
-        <input
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          onChange={async (ev) => {
-            const file = ev.target.files?.[0];
-            if (!file) return;
-            ev.target.value = "";
-            setBusy(true);
-            warn(false);
-            try {
-              pick(await compress(file, logo));
-            } catch {
-              warn(true);
-            } finally {
-              setBusy(false);
-            }
-          }}
-        />
-      </label>
+      {!presetsOnly && (
+        <label>
+          Subir una imagen
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={async (ev) => {
+              const file = ev.target.files?.[0];
+              if (!file) return;
+              ev.target.value = "";
+              setBusy(true);
+              warn(false);
+              try {
+                pick(await compress(file, logo));
+              } catch {
+                warn(true);
+              } finally {
+                setBusy(false);
+              }
+            }}
+          />
+        </label>
+      )}
       {error && (
         <small role="alert">
           No se pudo leer la imagen. Prueba con JPG, PNG o WebP.

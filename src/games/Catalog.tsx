@@ -44,7 +44,7 @@ export function Catalog({ user, update }: Account) {
           return (
             <article key={g.id}>
               <a href={"#crear/" + g.id}>
-                <img src={g.image} alt="" />
+                <img src={g.image} loading="lazy" decoding="async" alt="" />
                 <div>
                   <small>{g.genre}</small>
                   <h3>{g.name}</h3>

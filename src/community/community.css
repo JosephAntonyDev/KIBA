@@ -61,7 +61,7 @@
   flex-wrap: wrap;
   background:
     linear-gradient(90deg, #151016ee, #0b0a16a3) border-box no-repeat,
-    url(/ronin.webp) center 30% / cover border-box no-repeat;
+    var(--profile-cover) center 30% / cover border-box no-repeat;
   min-height: 166px;
 }
 .identity h3 {
@@ -83,14 +83,31 @@
   object-fit: cover;
   object-position: 60% center;
 }
+.line.portraits {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 620px;
+}
+@media (max-width: 620px) {
+  .line.portraits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .portraits button {
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
   padding: 4px;
   border-radius: 50%;
 }
 .portraits button[aria-pressed="true"] {
-  border-color: white;
+  border-color: var(--orange);
+  background: #ff772633;
 }
 .portraits img {
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: none;
 }

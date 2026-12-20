@@ -6,12 +6,23 @@ import { demo } from "../src/events/demo";
 import { parseNames, validNames } from "../src/community/account";
 import { playoff } from "../src/tournament/domain";
 import { tournament } from "../src/tournament/application";
+import { portraits, logos, covers } from "../src/shared/artwork";
+import { coverUrl } from "../src/events/manage";
 import { existsSync } from "node:fs";
 test("Catálogo con portadas locales, alias y búsqueda sin acentos", () => {
-  for (const game of games) assert.ok(existsSync("public" + game.image));
+  for (const game of games) {
+    assert.ok(game.image.startsWith("/games/"));
+    assert.ok(existsSync("public" + game.image.split("?")[0]));
+  }
   assert.equal(searchGames("MLBB")[0].id, "mlbb");
   assert.equal(searchGames("rainbow six")[0].id, "r6");
   assert.equal(searchGames("accion")[0].id, "brawl");
+});
+test("Avatares, logos y fondos locales separados de los juegos", () => {
+  for (const key of Object.keys({ ...portraits, ...logos, ...covers })) {
+    const path = coverUrl(key);
+    assert.ok(!path.startsWith("/games/") && existsSync("public" + path), path);
+  }
 });
 test("Nombres por línea y comas, sin duplicados", () => {
   const roster = parseNames("A, B\n C\n");

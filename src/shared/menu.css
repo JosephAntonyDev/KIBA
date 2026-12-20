@@ -65,7 +65,7 @@ body:has(.drawer[open]) {
   align-items: center;
   background:
     linear-gradient(90deg, #110e15ed, #150c12a6) border-box no-repeat,
-    url(/ronin.webp) center/cover border-box no-repeat;
+    var(--profile-cover) center/cover border-box no-repeat;
   padding: 12px;
   border-radius: 14px;
   font-weight: 700;
@@ -113,7 +113,7 @@ main:has(.identity) {
   padding: 32px;
   background:
     linear-gradient(90deg, #100c12fa, #100c1255) border-box no-repeat,
-    url(/ronin.webp) center 30% / cover border-box no-repeat;
+    var(--profile-cover) center 30% / cover border-box no-repeat;
 }
 .identity .line:last-child {
   align-items: center;
@@ -197,7 +197,7 @@ main:has(.identity) {
     padding: 20px;
     background:
       linear-gradient(0deg, #121016 28%, #12101622) border-box no-repeat,
-      url(/ronin.webp) 66% 20% / cover border-box no-repeat;
+      var(--profile-cover) 66% 20% / cover border-box no-repeat;
     padding-top: 84px;
   }
   .identity .line:first-child {

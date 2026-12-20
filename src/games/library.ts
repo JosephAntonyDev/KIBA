@@ -16,7 +16,7 @@ export const games = [
   name,
   genre,
   aliases,
-  image: "/games/" + id + ".webp",
+  image: "/games/" + id + ".webp?v=2",
 }));
 export type Game = (typeof games)[number];
 const normalize = (s: string) =>

@@ -99,14 +99,15 @@ export function Landing({
       section === "explorar" ? "portada" : section,
     );
     target?.scrollIntoView({ block: "start" });
-    if (section === "guia") target?.focus({ preventScroll: true });
+    if (section === "guia")
+      document.getElementById("guideTitle")?.focus({ preventScroll: true });
   }, [section, filter]);
   return (
-    <div className="welcome" id="portada" tabIndex={-1}>
+    <div className="welcome" id="portada">
       <Navigation identity={identity} section={section} />
       <main>
         {section === "explorar" ? (
-          <Showcase key={filter} filter={filter} />
+          <Showcase filter={filter} />
         ) : (
           <>
             <section className="welcomeHero">

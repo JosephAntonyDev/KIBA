@@ -32,17 +32,32 @@ export function EventTile({ item: e }: { item: Listing }) {
         <Icon />
         {formats[e.format]}
       </div>
-      <div className="tileInfo">
-        <strong data-status={e.status}>{e.status}</strong>
-        <h3>{e.title}</h3>
-        <span>
-          <Gamepad2 />
-          {gameFor(e.game)?.name ?? e.game}
-        </span>
-        <span>
-          <Users />
-          {e.playerCount}
-        </span>
+      <div className="tileDetails">
+        <div className="tileInfo">
+          <strong data-status={e.status}>{e.status}</strong>
+          <h3>{e.title}</h3>
+          <span>
+            <Gamepad2 />
+            {gameFor(e.game)?.name ?? e.game}
+          </span>
+          <span>
+            <Users />
+            {e.playerCount}
+          </span>
+        </div>
+        {e.clan && (
+          <div className="tileClan">
+            <img
+              width="32"
+              height="32"
+              loading="lazy"
+              decoding="async"
+              src={coverUrl(e.clan.logo)}
+              alt=""
+            />
+            <span title={e.clan.name}>{e.clan.name}</span>
+          </div>
+        )}
       </div>
       <ArrowUpRight aria-hidden="true" />
     </a>

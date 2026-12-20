@@ -4,7 +4,7 @@ Aplicación React, TypeScript y Vite con Firebase Auth y [KIBA-API](https://gith
 
 ## Portada
 
-La raíz abre una portada pública. #explorar muestra eventos reales publicados por sus creadores. Los eventos privados, incluidos los anteriores a esta función, solo se comparten con el enlace de espectador. Cambiar a privado cierra el acceso desde Explorar y conserva el enlace de Compartir hasta que se desactive. #inicio y #crear pasan por Firebase. Las rutas #ver siguen abriendo los enlaces del clan sin registro.
+La raíz abre una portada pública. #explorar muestra eventos reales publicados por sus creadores. La búsqueda por evento, clan o juego se combina con los filtros de tipo, juego y estado antes de paginar. Las tarjetas muestran el nombre y el logo actuales del clan organizador. Los eventos privados, incluidos los anteriores a esta función, solo se comparten con el enlace de espectador. Cambiar a privado cierra el acceso desde Explorar y conserva el enlace de Compartir hasta que se desactive. #inicio y #crear pasan por Firebase. Las rutas #ver siguen abriendo los enlaces del clan sin registro.
 
 ## Compartir en vivo
 

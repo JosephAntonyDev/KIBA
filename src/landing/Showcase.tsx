@@ -1,6 +1,8 @@
+import { useState } from "react";
+import { DirectoryFilters } from "./DirectoryFilters";
 import { Plus, ArrowRight, RefreshCw } from "lucide-react";
 import { Action } from "../shared/Action";
-import { filters, publicEvents, type Filter } from "./directory";
+import { emptyCriteria, filters, publicEvents, type Filter } from "./directory";
 import { useDirectory } from "./useDirectory";
 import { EventTile } from "./EventTile";
 
@@ -14,7 +16,14 @@ export function Showcase({
   const selected = Object.hasOwn(filters, filter)
     ? (filter as Filter)
     : "todos";
-  const { items, next, state, loadMore } = useDirectory(publicEvents, selected);
+  const [criteria, change] = useState(emptyCriteria);
+  const active = Boolean(criteria.q.trim() || criteria.status || criteria.game);
+  const clear = () => change(emptyCriteria);
+  const { items, next, state, loadMore } = useDirectory(
+    publicEvents,
+    selected,
+    criteria,
+  );
   const noun = selected === "todos" ? "eventos" : selected;
   const Heading = preview ? "h2" : "h1";
   if (preview && !items.length) return null;
@@ -51,6 +60,14 @@ export function Showcase({
         )}
       </div>
       <p>Sigue los torneos y sorteos públicos sin iniciar sesión.</p>
+      {!preview && (
+        <DirectoryFilters
+          value={criteria}
+          change={change}
+          clear={clear}
+          active={active}
+        />
+      )}
       <div aria-live="polite" className="catalogContent">
         {items.length > 0 && (
           <div className="tileGrid">
@@ -67,6 +84,14 @@ export function Showcase({
             <Action variant="secondary" onClick={loadMore}>
               <RefreshCw />
               Reintentar
+            </Action>
+          </div>
+        ) : !items.length && active ? (
+          <div className="directoryNotice">
+            <h3>Sin coincidencias</h3>
+            <p>Prueba con otro nombre o cambia los filtros.</p>
+            <Action variant="secondary" onClick={clear}>
+              Restablecer búsqueda
             </Action>
           </div>
         ) : !items.length ? (

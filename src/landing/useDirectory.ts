@@ -1,35 +1,48 @@
-import { useState, useEffect } from "react";
-import type { Directory, Filter, Listing } from "./directory";
+import { useState, useEffect, useRef } from "react";
+import type { Criteria, Directory, Filter, Listing } from "./directory";
 
-export function useDirectory(read: Directory, filter: Filter) {
+export function useDirectory(
+  read: Directory,
+  filter: Filter,
+  criteria: Criteria,
+) {
   const [items, setItems] = useState<Listing[]>([]);
   const [next, setNext] = useState<number | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
-  const [request, setRequest] = useState<{ before: number | null }>({
-    before: null,
-  });
-
-  useEffect(() => {
+  const current = useRef<AbortController | null>(null);
+  function load(before: number | null) {
+    current.current?.abort();
     const controller = new AbortController();
-    const { signal } = controller;
-    read(filter, request.before, signal)
+    current.current = controller;
+    read(filter, before, controller.signal, criteria)
       .then((page) => {
-        if (signal.aborted) return;
+        if (controller.signal.aborted) return;
         setItems((prev) =>
-          request.before === null ? page.items : prev.concat(page.items),
+          before === null ? page.items : prev.concat(page.items),
         );
         setNext(page.next);
         setState("ready");
       })
       .catch(() => {
-        if (!signal.aborted) setState("error");
+        if (!controller.signal.aborted) setState("error");
       });
-    return () => controller.abort();
-  }, [request, read, filter]);
-
+  }
+  useEffect(() => {
+    setState("loading");
+    setNext(null);
+    setItems([]);
+    const timer = window.setTimeout(
+      () => load(null),
+      criteria.q.trim() ? 300 : 0,
+    );
+    return () => {
+      window.clearTimeout(timer);
+      current.current?.abort();
+    };
+  }, [read, filter, criteria]);
   function loadMore() {
     setState("loading");
-    setRequest({ before: next });
+    load(next);
   }
   return { items, next, state, loadMore };
 }

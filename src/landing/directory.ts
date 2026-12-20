@@ -7,21 +7,38 @@ export const filters = {
   sorteos: "Sorteos",
 };
 export type Filter = keyof typeof filters;
+export const statuses = ["Pendiente", "En curso", "Finalizado"] as const;
+export type Criteria = {
+  q: string;
+  game: string;
+  status: "" | (typeof statuses)[number];
+};
+export const emptyCriteria: Criteria = { q: "", game: "", status: "" };
 export type Listing = Pick<
   Competition,
   "id" | "title" | "game" | "format" | "cover"
 > & {
   playerCount: number;
-  status: "Pendiente" | "En curso" | "Finalizado";
+  status: (typeof statuses)[number];
+  clan?: { name: string; logo: string };
 };
 export type Directory = (
   type: Filter,
   before: number | null,
   signal: AbortSignal,
+  criteria?: Criteria,
 ) => Promise<{ items: Listing[]; next: number | null }>;
 
-export const publicEvents: Directory = async (type, before, signal) => {
+export const publicEvents: Directory = async (
+  type,
+  before,
+  signal,
+  { q, game, status } = emptyCriteria,
+) => {
   const query = new URLSearchParams({ type });
+  if (q.trim()) query.set("q", q.trim());
+  if (game) query.set("game", game);
+  if (status) query.set("status", status);
   if (before !== null) query.set("before", String(before));
   const response = await fetch(apiBase + "/public/events?" + query, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),

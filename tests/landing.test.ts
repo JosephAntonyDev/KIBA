@@ -49,3 +49,21 @@ test("Explorar pagina sin credenciales del organizador", async (t) => {
     { items: [], next: null },
   );
 });
+test("Combina búsqueda literal, juego y estado sin perder el cursor", async (t) => {
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    const query = new URL(url, "https://kiba.test").searchParams;
+    assert.deepEqual(Object.fromEntries(query), {
+      type: "torneos",
+      q: "Fénix & Sol",
+      game: "mlbb",
+      status: "En curso",
+      before: "45",
+    });
+    return Response.json({ items: [], next: null });
+  });
+  await publicEvents("torneos", 45, new AbortController().signal, {
+    q: "  Fénix & Sol ",
+    game: "mlbb",
+    status: "En curso",
+  });
+});

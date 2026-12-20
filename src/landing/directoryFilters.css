@@ -1,0 +1,112 @@
+.directoryFilters {
+  order: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 26%) 215px 48px;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.directoryFilters label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.directoryFilters svg {
+  color: #b0b0bb;
+}
+.directoryFilters label svg {
+  position: absolute;
+  pointer-events: none;
+  left: 14px;
+}
+.directoryFilters label svg:last-child {
+  left: auto;
+  right: 12px;
+  width: 16px;
+}
+.directoryFilters input,
+.directoryFilters select,
+.directoryFilters button {
+  background: #16171c;
+  border: 1px solid #34353d;
+  border-radius: 11px;
+  height: 48px;
+  width: 100%;
+}
+.directoryFilters input,
+.directoryFilters select {
+  padding-left: 43px;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.directoryFilters input {
+  font-size: 16px;
+}
+.directoryFilters input::placeholder {
+  color: #a7a8b1;
+  font-size: 14px;
+}
+.directoryFilters select {
+  appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+}
+.directoryFilters label[data-active="true"] select {
+  border-color: #ac582e;
+}
+.directoryFilters label[data-active="true"] svg:first-child,
+.directoryFilters button:enabled svg {
+  color: #ff985e;
+}
+.directoryFilters button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+@media (max-width: 900px) {
+  .directoryFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .directoryFilters label {
+    flex: 1 1 0;
+  }
+  .directoryFilters .directorySearch {
+    flex-basis: calc(100% - 56px);
+  }
+  .directoryFilters button {
+    width: 48px;
+  }
+  .directoryFilters label:not(.directorySearch) {
+    order: 1;
+  }
+}
+@media (max-width: 600px) {
+  .directoryFilters select {
+    padding-inline: 11px 24px;
+    font-size: 13px;
+  }
+  .directoryFilters label svg:last-child {
+    right: 7px;
+  }
+  .directoryFilters label:not(.directorySearch) svg:first-child {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .directoryFilters input::placeholder {
+    font-size: 12px;
+  }
+  .directoryFilters input {
+    padding-left: 33px;
+    padding-right: 5px;
+  }
+  .directoryFilters label svg {
+    left: 9px;
+  }
+  .directoryFilters select {
+    font-size: 12px;
+    padding-left: 7px;
+  }
+}

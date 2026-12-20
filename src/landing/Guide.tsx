@@ -19,13 +19,10 @@ const steps = [
 ];
 export function Guide() {
   return (
-    <section
-      className="wrap arenaGuide"
-      tabIndex={-1}
-      id="guia"
-      aria-labelledby="guideTitle"
-    >
-      <h2 id="guideTitle">Cómo funciona</h2>
+    <section className="wrap arenaGuide" id="guia" aria-labelledby="guideTitle">
+      <h2 id="guideTitle" tabIndex={-1}>
+        Cómo funciona
+      </h2>
       <ol>
         {steps.map(({ title, icon: Icon, text }, i) => (
           <li key={title}>

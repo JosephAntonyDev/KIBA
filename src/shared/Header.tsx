@@ -1,3 +1,4 @@
+import { NotificationBell } from "../community/Bell";
 import { Action } from "../shared/Action";
 import { useRef } from "react";
 import {
@@ -101,10 +102,13 @@ export function Header({
             </button>
           </div>
         </dialog>
-        <Action href="#crear">
+        <Action href="#crear" aria-label="Crear evento">
           <Plus />
-          Crear evento
+          <span>
+            Crear<span className="createLabel"> evento</span>
+          </span>
         </Action>
+        <NotificationBell />
         <button
           className="opener"
           aria-label="Abrir menú"

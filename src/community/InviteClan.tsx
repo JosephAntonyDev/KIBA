@@ -55,7 +55,7 @@ export function InviteClan({ clan, api }: { clan: Clan; api: Invitations }) {
             void run(async () => {
               await api.send(clan.id, username);
               say(
-                "Invitación enviada. Aparecerá en Mis clanes de @" +
+                "Invitación enviada. Aparecerá en las notificaciones de @" +
                   username.replace(/^@/, "") +
                   ".",
               );

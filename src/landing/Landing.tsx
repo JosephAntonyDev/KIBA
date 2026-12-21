@@ -1,3 +1,5 @@
+import { Notifications } from "../community/Notifications";
+import { invitations, type Invitations } from "../community/invitations";
 import { Header } from "../shared/Header";
 import { apiClient } from "../shared/http";
 import { communityApi } from "../community/api";
@@ -26,7 +28,7 @@ function Navigation({
   identity: Identity;
   section: string;
 }) {
-  const [signedIn, set] = useState(false);
+  const [signedIn, set] = useState<Invitations>();
   const [profile, show] = useState<Settings>();
   const [failed, warn] = useState(false);
   const directory = section === "explorar" || section === "clan";
@@ -36,7 +38,7 @@ function Navigation({
     let uid: string | undefined;
     const stop = identity.observe((session) => {
       uid = session?.uid;
-      set(Boolean(session));
+      set(session ? invitations(apiClient(session)) : undefined);
       show(undefined);
       if (session && directory)
         void communityApi(apiClient(session))
@@ -61,19 +63,21 @@ function Navigation({
           } as React.CSSProperties
         }
       >
-        <Header
-          page="explorar"
-          avatar={profile?.avatar ?? "ronin"}
-          username={profile?.username ?? ""}
-          logout={async () => {
-            try {
-              await identity.logout();
-              location.hash = "portada";
-            } catch {
-              warn(true);
-            }
-          }}
-        />
+        <Notifications api={signedIn}>
+          <Header
+            page="explorar"
+            avatar={profile?.avatar ?? "ronin"}
+            username={profile?.username ?? ""}
+            logout={async () => {
+              try {
+                await identity.logout();
+                location.hash = "portada";
+              } catch {
+                warn(true);
+              }
+            }}
+          />
+        </Notifications>
         {failed && (
           <p role="alert">No se pudo cerrar la sesión. Inténtalo de nuevo.</p>
         )}

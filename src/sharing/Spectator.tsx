@@ -1,12 +1,12 @@
 import { Footer } from "../landing/Footer";
 import { useState, useEffect } from "react";
-import { Radio, ArrowLeft, Plus } from "lucide-react";
+import { Radio, Plus } from "lucide-react";
 import type { Competition } from "../events/model";
 import { Banner } from "../events/Banner";
 import { Face } from "../events/Participants";
 import { Wheel } from "../raffle/Wheel";
 import { Board } from "../tournament/Board";
-import { Action } from "../shared/Action";
+import { Action, Back } from "../shared/Action";
 import type { Subscribe, LiveState } from "./ports";
 
 const labels = {
@@ -67,10 +67,7 @@ export function Spectator({
             {event &&
               (roster ? (
                 <>
-                  <Action variant="secondary" href={back}>
-                    <ArrowLeft />
-                    Volver al evento
-                  </Action>
+                  <Back fallback={back} />
                   <h2>{event.title}</h2>
                   <p>{event.players.length} participantes</p>
                   <div className="people">

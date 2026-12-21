@@ -18,23 +18,22 @@ export function Action({
 
 export function Back({
   eventId,
-  profile = false,
+  fallback = "#inicio",
 }: {
   eventId?: string;
-  profile?: boolean;
+  fallback?: string;
 }) {
   return (
     <Action
       className="back"
       variant="secondary"
-      href={profile ? "#perfil" : eventId ? "#evento/" + eventId : "#inicio"}
+      onClick={() => {
+        if (history.state?.kibaBack) history.back();
+        else location.replace(eventId ? "#evento/" + eventId : fallback);
+      }}
     >
       <ArrowLeft />
-      {profile
-        ? "Volver a mi perfil"
-        : eventId
-          ? "Volver al evento"
-          : "Volver al inicio"}
+      Volver
     </Action>
   );
 }

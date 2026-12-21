@@ -1,0 +1,96 @@
+.bell {
+  position: relative;
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+.bell svg {
+  width: 22px;
+  height: 22px;
+}
+.bell span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 19px;
+  padding: 2px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #160a03;
+  background: #ff883e;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #121317;
+}
+.notifications {
+  position: fixed;
+  inset: 74px max(4vw, (100vw - 1192px)/2) auto auto;
+  margin: 0;
+  width: min(420px, 92vw);
+  padding: 0;
+  max-height: calc(100dvh - 96px);
+  background: var(--panel);
+  border: 1px solid #3d3e48;
+  border-radius: 18px;
+  box-shadow: 0 22px 64px #0008;
+  overflow-wrap: anywhere;
+}
+.notifications::backdrop {
+  background: #06070a80;
+}
+.notifications > div {
+  padding: 18px;
+}
+.notifications .spread {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.notifications .inbox {
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+}
+.notifications .line {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.notifications .line:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.notifications .line img {
+  grid-column: 1;
+  grid-row: 1;
+}
+.notifications .line strong {
+  grid-column: 1/-1;
+  grid-row: 1;
+  padding-left: 54px;
+}
+.notifications .line .action,
+.notifications .line button {
+  width: 100%;
+  min-height: 44px;
+}
+@media (max-width: 440px) {
+  .bar:has(.bell) {
+    gap: 5px;
+  }
+  .bar .createLabel {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .bar:has(.bell) .opener .avatar {
+    display: none;
+  }
+  .bar:has(.bell) .opener {
+    width: 40px;
+    height: 44px;
+  }
+}

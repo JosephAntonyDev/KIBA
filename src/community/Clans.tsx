@@ -15,11 +15,9 @@ export function Clans({
   user,
   saveClan,
   api,
-  token,
   refresh,
 }: Pick<Account, "user"> & {
   api: Invitations;
-  token?: string;
   refresh: () => Promise<unknown>;
   saveClan: (clan: Clan) => Promise<boolean | undefined>;
 }) {
@@ -124,7 +122,7 @@ export function Clans({
           Nuevo clan
         </Action>
       </div>
-      <Inbox api={api} token={token} refresh={refresh} />
+      <Inbox />
       {!user.clans.length && (
         <EmptyState
           icon={Shield}

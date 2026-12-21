@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { ArrowLeft, Users, ChevronDown } from "lucide-react";
+import { Users, ChevronDown } from "lucide-react";
 import { apiBase } from "../shared/http";
-import { Action } from "../shared/Action";
+import { Action, Back } from "../shared/Action";
 import { coverUrl } from "../events/manage";
 import { Face } from "../events/Participants";
 import { Showcase } from "./Showcase";
@@ -34,10 +34,7 @@ export function PublicClan({ id, filter }: { id: string; filter: string }) {
   return (
     <div className="publicClan">
       <div className="wrap">
-        <Action variant="secondary" href="#explorar">
-          <ArrowLeft />
-          Explorar eventos
-        </Action>
+        <Back fallback="#explorar" />
         {error ? (
           <section className="panel">
             <h2>{error}</h2>

@@ -1,3 +1,5 @@
+import { Footer } from "./landing/Footer";
+import { Notifications } from "./community/Notifications";
 import { invitations } from "./community/invitations";
 import { ChooseUsername } from "./community/Username";
 import { Landing } from "./landing/Landing";
@@ -98,128 +100,147 @@ function App({ session, route }: { session: Session; route: string }) {
         } as React.CSSProperties
       }
     >
-      <Header
-        key={"nav" + route}
-        avatar={user.avatar}
-        username={user.username}
-        logout={logout}
-        page={
-          e ? (e.format === "wheel" ? "sorteos" : "torneos") : page || "inicio"
-        }
-      />
-      {error ? (
-        <div className="syncNotice" role="alert">
-          {error}
-          <button onClick={() => location.reload()}>Actualizar</button>
-          <button
-            aria-label="Cerrar aviso"
-            onClick={() => {
-              workspace.dismiss();
-              setLogoutError("");
-            }}
-          >
-            ×
-          </button>
-        </div>
-      ) : (
-        busy && (
-          <div className="syncNotice" role="status">
-            Guardando…
+      <Notifications
+        api={stores.invites}
+        token={page === "clanes" ? id : undefined}
+        refresh={workspace.refreshClans}
+      >
+        <Header
+          key={"nav" + route}
+          avatar={user.avatar}
+          username={user.username}
+          logout={logout}
+          page={
+            e
+              ? e.format === "wheel"
+                ? "sorteos"
+                : "torneos"
+              : page || "inicio"
+          }
+        />
+        {error ? (
+          <div className="syncNotice" role="alert">
+            {error}
+            <button onClick={() => location.reload()}>Actualizar</button>
+            <button
+              aria-label="Cerrar aviso"
+              onClick={() => {
+                workspace.dismiss();
+                setLogoutError("");
+              }}
+            >
+              ×
+            </button>
           </div>
-        )
-      )}
-      <main inert={busy} className={e ? "wrap arena" : "wrap"} key={route}>
-        {page === "ajustes" ? (
-          <>
-            <Back profile />
-            <h2>Ajustes</h2>
-            <section className="panel">
-              <div className="spread">
-                <div>
-                  <h3>Sonido</h3>
-                  <small>Ruleta, duelos y ganadores</small>
-                </div>
-                <SoundButton {...account} />
-              </div>
-            </section>
-            <section className="panel">
-              <h3>Mi cuenta</h3>
-              <small>{session.email}</small>
-              <Action variant="secondary" onClick={logout}>
-                Cerrar sesión
-              </Action>
-            </section>
-          </>
-        ) : page === "juegos" ? (
-          <Catalog {...account} />
-        ) : page === "clanes" ? (
-          <Clans
-            api={stores.invites}
-            token={id}
-            refresh={workspace.refreshClans}
-            user={user}
-            saveClan={workspace.saveClan}
-          />
-        ) : page === "perfil" ? (
-          <Profile {...account} events={events} />
-        ) : page === "crear" ? (
-          <Create
-            save={workspace.create}
-            clans={user.clans.filter((c) => !c.joined)}
-            initial={id}
-            clanId={clanId}
-          />
-        ) : page === "historial" ? (
-          <History events={events} />
-        ) : e && page === "editar" ? (
-          <Edit event={e} save={save} remove={() => workspace.remove(id)} />
-        ) : e && page === "participantes" ? (
-          <Participants event={e} save={save} />
-        ) : e ? (
-          <>
-            <div className="spread eventControls">
-              <Back />
-              {e.owned && (
-                <div className="shareControls">
-                  <Action
-                    variant="secondary"
-                    aria-label="Editar evento"
-                    href={"#editar/" + e.id}
-                  >
-                    <Pencil />
-                    Editar evento
-                  </Action>
-                  <Share
-                    listed={e.visibility === "public"}
-                    links={stores.links(e.id)}
-                    title={e.title}
-                  />
-                </div>
-              )}
-            </div>
-            <Banner
-              event={clan ? { ...e, clan: clan.name } : e}
-              participants={"#participantes/" + e.id}
-            />
-            <EventClan.Provider value={clan}>
-              {e.format === "wheel" ? (
-                <Wheel audible={user.sound} event={e} save={save} />
-              ) : (
-                <Board audible={user.sound} event={e} save={save} />
-              )}
-            </EventClan.Provider>
-          </>
         ) : (
-          <Home events={events} page={id ? "inicio" : page || "inicio"} />
+          busy && (
+            <div className="syncNotice" role="status">
+              Guardando…
+            </div>
+          )
         )}
-      </main>
+        <main inert={busy} className={e ? "wrap arena" : "wrap"} key={route}>
+          {page === "ajustes" ? (
+            <>
+              <Back />
+              <h2>Ajustes</h2>
+              <section className="panel">
+                <div className="spread">
+                  <div>
+                    <h3>Sonido</h3>
+                    <small>Ruleta, duelos y ganadores</small>
+                  </div>
+                  <SoundButton {...account} />
+                </div>
+              </section>
+              <section className="panel">
+                <h3>Mi cuenta</h3>
+                <small>{session.email}</small>
+                <Action variant="secondary" onClick={logout}>
+                  Cerrar sesión
+                </Action>
+              </section>
+            </>
+          ) : page === "juegos" ? (
+            <Catalog {...account} />
+          ) : page === "clanes" ? (
+            <Clans
+              api={stores.invites}
+              refresh={workspace.refreshClans}
+              user={user}
+              saveClan={workspace.saveClan}
+            />
+          ) : page === "perfil" ? (
+            <Profile {...account} events={events} />
+          ) : page === "crear" ? (
+            <Create
+              save={workspace.create}
+              clans={user.clans.filter((c) => !c.joined)}
+              initial={id}
+              clanId={clanId}
+            />
+          ) : page === "historial" ? (
+            <History events={events} />
+          ) : e && page === "editar" ? (
+            <Edit event={e} save={save} remove={() => workspace.remove(id)} />
+          ) : e && page === "participantes" ? (
+            <Participants event={e} save={save} />
+          ) : e ? (
+            <>
+              <div className="spread eventControls">
+                <Back />
+                {e.owned && (
+                  <div className="shareControls">
+                    <Action
+                      variant="secondary"
+                      aria-label="Editar evento"
+                      href={"#editar/" + e.id}
+                    >
+                      <Pencil />
+                      Editar evento
+                    </Action>
+                    <Share
+                      listed={e.visibility === "public"}
+                      links={stores.links(e.id)}
+                      title={e.title}
+                    />
+                  </div>
+                )}
+              </div>
+              <Banner
+                event={clan ? { ...e, clan: clan.name } : e}
+                participants={"#participantes/" + e.id}
+              />
+              <EventClan.Provider value={clan}>
+                {e.format === "wheel" ? (
+                  <Wheel audible={user.sound} event={e} save={save} />
+                ) : (
+                  <Board audible={user.sound} event={e} save={save} />
+                )}
+              </EventClan.Provider>
+            </>
+          ) : (
+            <Home events={events} page={id ? "inicio" : page || "inicio"} />
+          )}
+        </main>
+      </Notifications>
+      {page === "inicio" && <Footer />}
     </div>
   );
 }
 function Router() {
   const [hash, set] = useState(location.hash);
   useEffect(() => {
-    const change = () => set(location.hash);
+    // New hash entries have no state. Traversing history restores their marker.
+    function mark(hasPrevious: boolean) {
+      if (history.state?.kibaBack === undefined)
+        history.replaceState({ ...history.state, kibaBack: hasPrevious }, "");
+    }
+    mark(false);
+    const change = () => {
+      mark(true);
+      set(location.hash);
+    };
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);

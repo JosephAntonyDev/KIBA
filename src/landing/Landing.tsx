@@ -163,7 +163,7 @@ export function Landing({
       document.getElementById("guideTitle")?.focus({ preventScroll: true });
   }, [section, filter]);
   return (
-    <div className="welcome" id="portada">
+    <div className="welcome pageWithFooter" id="portada">
       <Navigation identity={identity} section={section} />
       <main>
         {clanId !== undefined ? (

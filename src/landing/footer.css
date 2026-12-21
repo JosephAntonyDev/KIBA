@@ -1,3 +1,12 @@
+.pageWithFooter {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.pageWithFooter > main {
+  flex: 1 0 auto;
+  margin-block: 0;
+}
 .siteFooter {
   background: #111216;
   border-top: 1px solid var(--line);

@@ -94,6 +94,7 @@ function App({ session, route }: { session: Session; route: string }) {
   const save = (command: Command) => workspace.save(id, command);
   return (
     <div
+      className={page === "inicio" ? "pageWithFooter" : undefined}
       style={
         {
           "--profile-cover": "url(" + coverUrl(user.banner ?? "ronin") + ")",

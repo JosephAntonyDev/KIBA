@@ -1,7 +1,4 @@
 .welcome {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
   --accent: #ff702f;
   background: #0c0d10;
   color: #fafafa;
@@ -135,9 +132,6 @@
   background: var(--accent);
   box-shadow: 9px 0 #ff703055;
   margin: 4px 7px 0 4px;
-}
-.welcome main {
-  flex: 1;
 }
 @media (max-width: 1024px) {
   .welcome .wrap {

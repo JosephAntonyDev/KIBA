@@ -1,3 +1,4 @@
+import { invitations } from "./community/invitations";
 import { ChooseUsername } from "./community/Username";
 import { Landing } from "./landing/Landing";
 import { EventClan } from "./events/EventClan";
@@ -55,6 +56,7 @@ function App({ session, route }: { session: Session; route: string }) {
     return {
       events: eventApi(http),
       community: communityApi(http),
+      invites: invitations(http),
       links: (id: string) => eventLinks(http, id),
     };
   }, [session]);
@@ -151,13 +153,19 @@ function App({ session, route }: { session: Session; route: string }) {
         ) : page === "juegos" ? (
           <Catalog {...account} />
         ) : page === "clanes" ? (
-          <Clans user={user} saveClan={workspace.saveClan} />
+          <Clans
+            api={stores.invites}
+            token={id}
+            refresh={workspace.refreshClans}
+            user={user}
+            saveClan={workspace.saveClan}
+          />
         ) : page === "perfil" ? (
           <Profile {...account} events={events} />
         ) : page === "crear" ? (
           <Create
             save={workspace.create}
-            clans={user.clans}
+            clans={user.clans.filter((c) => !c.joined)}
             initial={id}
             clanId={clanId}
           />

@@ -1,3 +1,4 @@
+import { EmptyState } from "../shared/EmptyState";
 import { Action } from "../shared/Action";
 import { coverUrl } from "./manage";
 import { useState } from "react";
@@ -10,6 +11,7 @@ import {
   GitFork,
   ChartNoAxesColumn,
   Gift,
+  Trophy,
   ArrowUpRight,
   LayoutGrid,
   List,
@@ -172,8 +174,11 @@ export function Home({
       </div>
       {!visible.length &&
         (filtering ? (
-          <p>
-            Sin eventos que coincidan.{" "}
+          <EmptyState
+            icon={Search}
+            title="Sin coincidencias"
+            description="Prueba con otro nombre o cambia el estado."
+          >
             <button
               onClick={() => {
                 setQuery("");
@@ -182,9 +187,21 @@ export function Home({
             >
               Limpiar filtros
             </button>
-          </p>
+          </EmptyState>
         ) : (
-          <p>Aún no hay eventos en esta sección.</p>
+          <EmptyState
+            icon={page === "sorteos" ? Gift : Trophy}
+            title={
+              page === "sorteos"
+                ? "Aún no has creado sorteos"
+                : "Aún no has creado torneos"
+            }
+            description={
+              page === "sorteos"
+                ? "Crea un sorteo para repartir premios entre los integrantes de tu clan."
+                : "Crea tu primer torneo para organizar los duelos de tu clan."
+            }
+          />
         ))}
     </>
   );

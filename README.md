@@ -35,3 +35,5 @@ La [tabla M7 Arena](https://dribbble.com/shots/27234445-Daily-UI-019-M7-Arena-eS
 El [flujo de seguimiento de torneos de Arma](https://dribbble.com/shots/24041863-Esports-Tournament-Tracker-Flow) reúne cruces y posiciones. KIBA separa las rondas en pantallas estrechas para no comprimir los nombres. [Wheel and Names](https://www.wheelandnames.com/es/wheel-of-names/) ofrece retirada opcional del ganador. Aquí se aplica siempre dentro del sorteo y se numeran los segmentos con más de 24 jugadores para mantenerlos legibles. Los emblemas de animales se generaron para KIBA y el símbolo es un SVG propio.
 
 La ruta #clan/ID presenta los integrantes, la portada, el logo y los eventos públicos de un clan mientras tenga al menos uno publicado.
+
+En Mis clanes puedes invitar a una cuenta por @usuario o compartir un enlace revocable de siete días. Las cuentas vinculadas aparecen en el listado de integrantes. Solo el creador administra el clan y organiza eventos en su nombre.

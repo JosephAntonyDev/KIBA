@@ -1,3 +1,4 @@
+import { EmptyState } from "../shared/EmptyState";
 import { useRef, useState } from "react";
 import { Star, Search, ChevronsUpDown, Check, X, Plus } from "lucide-react";
 import { games, gameFor, searchGames, type Game } from "./library";
@@ -73,8 +74,19 @@ export function Catalog({ user, update }: Account) {
         })}
       </div>
       {!list.length && (
-        <p>
-          No hay juegos aquí.{" "}
+        <EmptyState
+          icon={query ? Search : Star}
+          title={
+            query
+              ? "No encontramos ese juego"
+              : "Aún no tienes juegos favoritos"
+          }
+          description={
+            query
+              ? "Busca otro juego o prueba con su género."
+              : "Marca la estrella de tus juegos preferidos para verlos aquí."
+          }
+        >
           <button
             onClick={() => {
               filter(false);
@@ -83,7 +95,7 @@ export function Catalog({ user, update }: Account) {
           >
             Ver catálogo completo
           </button>
-        </p>
+        </EmptyState>
       )}
     </>
   );

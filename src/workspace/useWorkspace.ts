@@ -82,6 +82,12 @@ export function useWorkspace({ community, events }: Stores) {
         });
         return true;
       }),
+    refreshClans: () =>
+      run(async () => {
+        const clans = await community.clans();
+        set((prev) => (prev ? { ...prev, clans } : prev));
+        return true;
+      }),
     saveClan: (clan: Clan) =>
       run(async () => {
         const result = await community.saveClan(

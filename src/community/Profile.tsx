@@ -1,3 +1,4 @@
+import { EmptyState } from "../shared/EmptyState";
 import { UsernameField } from "./Username";
 import { ArtGallery } from "../shared/ArtGallery";
 import { portraitGroups } from "../shared/artwork";
@@ -94,13 +95,19 @@ export function Profile({
             <input
               required
               name="alias"
+              placeholder="Ej. Rōnin"
               maxLength={28}
               defaultValue={user.alias}
             />
           </label>
           <label>
             Sobre mí
-            <input name="bio" maxLength={120} defaultValue={user.bio} />
+            <input
+              name="bio"
+              placeholder="Ej. Juego de jungla y organizo torneos los viernes."
+              maxLength={120}
+              defaultValue={user.bio}
+            />
           </label>
           <fieldset className="avatarPicker">
             <legend>
@@ -148,6 +155,13 @@ export function Profile({
             <Plus /> Crear
           </Action>
         </div>
+        {!events.length && (
+          <EmptyState
+            icon={History}
+            title="Aún no has creado eventos"
+            description="Aquí aparecerán tus torneos y sorteos."
+          />
+        )}
         {events.map((e) => (
           <a key={e.id} href={"#evento/" + e.id}>
             <img src={coverUrl(e.cover)} alt="" />

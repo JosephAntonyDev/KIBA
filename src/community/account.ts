@@ -1,4 +1,6 @@
 export type Clan = {
+  joined?: boolean;
+  linked?: string[];
   cover?: string;
   logo?: string;
   id: string;
@@ -6,7 +8,7 @@ export type Clan = {
   members: string[];
 };
 export type Profile = {
-  username?:string;
+  username?: string;
   alias: string;
   bio: string;
   avatar: string;

@@ -1,3 +1,5 @@
+import { Medal } from "lucide-react";
+import { EmptyState } from "../shared/EmptyState";
 import { gameFor } from "../games/library";
 import type { Competition } from "./model";
 export function History({ events }: { events: Competition[] }) {
@@ -8,10 +10,11 @@ export function History({ events }: { events: Competition[] }) {
     <>
       <h2>Historial de ganadores</h2>
       {!awards.length && (
-        <p>
-          Al girar una ruleta o completar un torneo, aquí verás los ganadores y
-          sus premios.
-        </p>
+        <EmptyState
+          icon={Medal}
+          title="Aún no hay ganadores"
+          description="Al girar una ruleta o completar un torneo, aquí verás los ganadores y sus premios."
+        />
       )}
       {awards.map(({ e, name, prize, at, i }) => (
         <a className="panel history" key={e.id + i} href={"#evento/" + e.id}>

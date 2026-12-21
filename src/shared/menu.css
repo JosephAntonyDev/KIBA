@@ -85,7 +85,7 @@ body:has(.drawer[open]) {
   gap: 14px;
   font-weight: 550;
 }
-.drawer nav a:last-child {
+.drawer:not(.guestMenu) nav a:last-child {
   border-top: 1px solid var(--line);
   margin-top: 8px;
   align-self: end;
@@ -218,4 +218,38 @@ main:has(.identity) {
   color: #ffad7c;
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+.guestMenu nav a {
+  width: 100%;
+  align-self: stretch;
+}
+.drawer .spread {
+  z-index: 1;
+}
+.drawer > div {
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+}
+@media (max-height: 760px) {
+  .drawer .spread {
+    padding-block: 10px;
+  }
+  .drawer .accountLink {
+    padding: 8px 12px;
+  }
+  .drawer .accountLink img {
+    width: 48px;
+    height: 48px;
+  }
+  .drawer nav {
+    margin-top: 8px;
+    gap: 2px;
+  }
+  .drawer nav a,
+  .drawerLogout {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .drawer:not(.guestMenu) nav a:last-child {
+    margin-top: 2px;
+  }
 }

@@ -1,3 +1,8 @@
+import { Header } from "../shared/Header";
+import { apiClient } from "../shared/http";
+import { communityApi } from "../community/api";
+import { coverUrl } from "../events/manage";
+import type { Settings } from "../community/repository";
 import { PublicClan } from "./PublicClan";
 import { useEffect, useState, useRef } from "react";
 import { ArrowRight, Plus, LogIn, Menu, X } from "lucide-react";
@@ -22,11 +27,58 @@ function Navigation({
   section: string;
 }) {
   const [signedIn, set] = useState(false);
+  const [profile, show] = useState<Settings>();
+  const [failed, warn] = useState(false);
+  const directory = section === "explorar" || section === "clan";
   const menu = useRef<HTMLDialogElement>(null);
-  useEffect(
-    () => identity.observe((session) => set(Boolean(session))),
-    [identity],
-  );
+  useEffect(() => {
+    let active = true;
+    let uid: string | undefined;
+    const stop = identity.observe((session) => {
+      uid = session?.uid;
+      set(Boolean(session));
+      show(undefined);
+      if (session && directory)
+        void communityApi(apiClient(session))
+          .profile()
+          .then((result) => {
+            if (active && uid === session.uid) show(result.data);
+          })
+          .catch(() => {});
+    });
+    return () => {
+      active = false;
+      stop();
+    };
+  }, [identity, directory]);
+  if (signedIn && directory)
+    return (
+      <div
+        style={
+          {
+            "--profile-cover":
+              "url(" + coverUrl(profile?.banner ?? "ronin") + ")",
+          } as React.CSSProperties
+        }
+      >
+        <Header
+          page="explorar"
+          avatar={profile?.avatar ?? "ronin"}
+          username={profile?.username ?? ""}
+          logout={async () => {
+            try {
+              await identity.logout();
+              location.hash = "portada";
+            } catch {
+              warn(true);
+            }
+          }}
+        />
+        {failed && (
+          <p role="alert">No se pudo cerrar la sesión. Inténtalo de nuevo.</p>
+        )}
+      </div>
+    );
   const navigation = (
     <nav aria-label="Secciones de KIBA">
       {links.map(([id, title]) => (
@@ -62,7 +114,7 @@ function Navigation({
         </button>
         <dialog
           ref={menu}
-          className="drawer"
+          className="drawer guestMenu"
           aria-label="Menú de portada"
           onClick={(e) => {
             if (e.target === menu.current) menu.current?.close();

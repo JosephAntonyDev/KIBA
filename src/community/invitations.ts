@@ -1,4 +1,10 @@
 import type { Http } from "../shared/http";
+export type AccessEntry = {
+  id: string;
+  username: string | null;
+  kind: "member" | "invite" | "link";
+  expires: number;
+};
 export type Invitation = {
   token: string;
   clan: string;
@@ -8,6 +14,12 @@ export type Invitation = {
 export function invitations(http: Http) {
   const path = "/invites";
   return {
+    access: (id: string) => http<AccessEntry[]>(path + "/" + id + "/access"),
+    cancel: (id: string, key: string) =>
+      http(path + "/" + id + "/pending/" + key, "DELETE"),
+    kick: (id: string, key: string) =>
+      http(path + "/" + id + "/members/" + key, "DELETE"),
+    leave: (id: string) => http(path + "/" + id + "/leave", "DELETE"),
     list: (token?: string) =>
       http<Invitation[]>(
         path + (token ? "?token=" + encodeURIComponent(token) : ""),

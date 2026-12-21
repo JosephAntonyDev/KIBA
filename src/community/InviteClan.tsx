@@ -28,6 +28,7 @@ export function InviteClan({ clan, api }: { clan: Clan; api: Invitations }) {
       <Action
         onClick={() => {
           say("");
+          set("");
           dialog.current?.showModal();
         }}
       >

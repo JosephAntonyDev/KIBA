@@ -1,3 +1,4 @@
+import { ClanActions } from "./ClanActions";
 import { Inbox } from "./Inbox";
 import { InviteClan } from "./InviteClan";
 import type { Invitations } from "./invitations";
@@ -47,7 +48,7 @@ export function Clans({
               return warn("Elige un nombre de clan único.");
             if (
               !validNames(members) ||
-              !members.length ||
+              (!draft.id && !members.length) ||
               members.length + (draft.linked?.length ?? 0) > 50
             )
               return warn(
@@ -89,7 +90,7 @@ export function Clans({
             <textarea
               name="members"
               rows={8}
-              required
+              required={!draft.id}
               defaultValue={draft.members
                 .filter((n) => !draft.linked?.includes(n))
                 .join("\n")}
@@ -157,9 +158,13 @@ export function Clans({
               </summary>
               <p>{c.members.join(" · ")}</p>
             </details>
-            {c.joined ? (
-              <strong>Integrante</strong>
-            ) : (
+            <ClanActions
+              clan={c}
+              api={api}
+              refresh={refresh}
+              saveClan={saveClan}
+            />
+            {c.joined ? null : (
               <div className="line">
                 <InviteClan clan={c} api={api} />
                 <Action variant="secondary" href={"#crear/clan/" + c.id}>

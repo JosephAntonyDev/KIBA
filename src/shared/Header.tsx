@@ -66,7 +66,8 @@ export function Header({
             <a href="#perfil" className="accountLink">
               {photo}
               <span>
-                Mi perfil<small className="username">@{username}</small>
+                Mi perfil
+                {username && <small className="username">@{username}</small>}
               </span>
             </a>
             <nav>

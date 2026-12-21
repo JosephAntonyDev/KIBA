@@ -121,13 +121,13 @@
 .welcomeHero .secondary svg {
   color: white;
 }
-.welcome h2 {
+.welcome main h2 {
   font-size: clamp(36px, 3.1vw, 52px);
   display: flex;
   align-items: center;
   gap: 16px;
 }
-.welcome h2:before {
+.welcome main h2:before {
   content: "";
   width: 6px;
   height: 0.76em;
@@ -191,13 +191,13 @@
     width: 24px;
     height: 24px;
   }
-  .welcome .drawer nav {
+  .welcomeBar .guestMenu nav {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 5px;
   }
-  .welcome .drawer nav a {
+  .welcomeBar .guestMenu nav a {
     align-self: stretch;
   }
   .welcomeHero {
@@ -244,7 +244,7 @@
   .welcomeBar > .action svg {
     display: none;
   }
-  .welcome h2 {
+  .welcome main h2 {
     font-size: 33px;
   }
 }

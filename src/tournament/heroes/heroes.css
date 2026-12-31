@@ -47,7 +47,9 @@ dialog.heroPicker[open] {
 }
 .heroGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  grid-auto-rows: max-content;
+  scrollbar-gutter: stable;
   align-content: start;
   overflow: auto;
   overscroll-behavior: contain;
@@ -58,19 +60,28 @@ dialog.heroPicker[open] {
 .heroGrid button {
   background: var(--ink);
   border: 2px solid transparent;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 2.4em;
+  min-width: 0;
   position: relative;
   padding: 4px;
   gap: 4px;
   font-size: 12px;
-  line-height: 1.15;
+  line-height: 1.2;
   overflow-wrap: anywhere;
-  justify-content: start;
+  text-align: center;
   color: var(--hemp);
+}
+.heroGrid button span {
+  text-wrap: balance;
+}
+.heroGrid > p {
+  grid-column: 1 / -1;
 }
 .heroGrid img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1;
   object-fit: cover;
 }

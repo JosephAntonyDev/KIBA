@@ -139,9 +139,15 @@ export function Picker({
               disabled={!checked && ids.length >= max}
               onClick={() => change(h.id)}
             >
-              <img loading="lazy" alt="" src={"/heroes/" + h.id + ".webp"} />
+              <img
+                loading="lazy"
+                width="112"
+                height="112"
+                alt=""
+                src={"/heroes/" + h.id + ".webp"}
+              />
               {checked && <Check />}
-              {h.name}
+              <span>{h.name}</span>
             </button>
           );
         })}

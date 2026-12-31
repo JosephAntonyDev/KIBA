@@ -1,33 +1,34 @@
 .cup {
-  margin: 18px 0;
+  margin: 28px 0;
 }
 .cupTabs {
   display: flex;
   gap: 8px;
 }
-.cupTabs button[aria-pressed="true"] {
-  color: #ff915d;
-  background: #39231b;
-  border-color: #8e492b;
-}
 .cupTabs button:last-child:not([aria-pressed]) {
   margin-left: auto;
 }
 .phase {
-  margin: 18px 0;
-  color: #ff9e6d;
+  margin: 20px 0 6px;
+}
+.phase strong {
+  font: 700 24px/1 "Barlow Condensed";
+}
+.cup progress,
+.fixtures progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-bottom: 14px;
 }
 .pan {
   overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse at center, #43281966, transparent 65%), #131419;
+  background: var(--ink);
 }
 .map {
   position: relative;
+  max-width: 1350px;
   margin: 0 auto;
-  max-width: 1200px;
 }
 .map .wire {
   position: absolute;
@@ -38,144 +39,53 @@
 }
 button.tie {
   position: absolute;
-  transform: translate(-50%, -50%);
+  z-index: 1;
   display: grid;
   grid-template-columns: 100%;
-  padding: 0;
   gap: 0;
-  border: 1px solid #565763;
-  background: #25262e;
-  color: #fff;
-  border-radius: 8px;
-  z-index: 1;
+  padding: 0;
+  translate: -50% -50%;
+  background: var(--raised);
+  border-radius: 2px;
 }
-button.tie:not(:disabled):hover {
-  background: #583221;
-  border-color: var(--orange);
-}
-.tie:disabled {
-  color: #aaaaba;
-  background: #191a20;
+button.tie:disabled {
+  background: var(--indigo);
+  color: var(--ash);
 }
 .tie b {
   position: absolute;
-  bottom: calc(100% + 6px);
+  bottom: calc(100% + 5px);
   width: 100%;
-  color: #bdbbc6;
-  font-size: 12px;
+  font-size: 13px;
+  color: var(--ash);
 }
 .tie span {
-  padding: 7px 3px;
-  text-overflow: ellipsis;
+  padding: 9px 5px;
   overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 14px;
 }
 .tie span + span {
-  border-top: 1px solid #ffffff21;
+  border-top: 1px solid var(--night);
 }
 .tie .advanced {
-  color: #71efbe;
-  background: #134236;
-  border-radius: 6px;
+  background: var(--moss);
+  color: var(--ink);
 }
-button.tie.final {
-  border-color: #e8a340;
-  box-shadow: 0 0 22px #ffae2926;
+.tie.final:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--mustard);
 }
 .final b {
-  color: #ffd182;
-  text-transform: uppercase;
+  color: var(--mustard);
 }
 .final svg {
   display: block;
+  width: 34px;
+  height: 34px;
   margin: 0 auto 6px;
-  width: 38px;
-  height: 38px;
 }
-.duelDialog {
-  width: min(92%, 390px);
-}
-.duelDialog p {
-  margin-top: 14px;
-}
-.cup .duels {
-  margin-bottom: 20px;
-}
-@media (max-width: 760px) {
-  .tie span {
-    font-size: 11px;
-    padding: 9px 1px;
-  }
-  .tie b {
-    font-size: 10px;
-  }
-  .final svg {
-    width: 30px;
-    height: 30px;
-  }
-}
-
-.arena .boardTools {
-  margin: 18px 0 12px;
-  gap: 8px;
-}
-.boardTools p {
-  font-size: 14px;
-}
-.boardTools button {
-  font-size: 13px;
-  padding: 10px 12px;
-}
-.cup .phase {
-  margin: 16px 0 4px;
-}
-.cup progress {
-  width: 100%;
-  height: 6px;
-  display: block;
-  accent-color: var(--orange);
-  margin-bottom: 14px;
-}
-.cup .pan {
-  background:
-    radial-gradient(ellipse at center, #6d391c40, transparent 62%),
-    radial-gradient(#ffffff0d 1px, transparent 1px) 0 0/16px 16px,
-    #121319;
-}
-.cup .map {
-  max-width: 1350px;
-}
-.cup .tie {
-  box-shadow: 0 4px 14px #0004;
-  border-radius: 10px;
-}
-.cup .tie:not(:disabled) {
-  background: #282933;
-  border-color: #636371;
-}
-.cup .tie:not(:disabled):hover {
-  background: #493026;
-  border-color: var(--orange);
-}
-.cup .tie.final {
-  border-color: #edb14f;
-  box-shadow: 0 0 26px #edaa3f24;
-}
-.cup .tie span {
-  font-size: 14px;
-  padding: 9px 5px;
-}
-.cup .tie b {
-  font-size: 13px;
-}
-.cup .tie:disabled span {
-  font-size: 12px;
-  color: #a9aabb;
-}
-.cup .tie:disabled span.advanced {
-  color: #71efbe;
-}
-.cup .vertical .tie {
+.vertical .tie {
   max-width: 290px;
 }
 .vertical .tie b {
@@ -183,40 +93,39 @@ button.tie.final {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: #16161d;
-  width: fit-content;
   left: 50%;
-  transform: translateX(-50%);
-  padding: 0 5px;
-  white-space: nowrap;
   bottom: calc(100% + 3px);
+  width: fit-content;
+  padding: 0 5px;
+  translate: -50%;
+  background: var(--ink);
+  white-space: nowrap;
 }
 .vertical .tie b svg {
   width: 18px;
   height: 18px;
   margin: 0;
 }
-.vertical .tie span {
-  padding: 7px 4px;
+.duelDialog p {
+  margin-top: 14px;
+}
+.cup .duels {
+  margin-bottom: 20px;
+}
+.boardTools {
+  justify-content: space-between;
+}
+.boardTools p {
+  margin-right: auto;
+}
+.match .winner,
+.match button.winner {
+  background: #20483f;
+  color: #d9f4e6;
 }
 @media (max-width: 760px) {
-  .cup {
-    margin-top: 12px;
-  }
-  .cupTabs button {
-    min-height: 44px;
-    padding: 10px 14px;
-  }
-  .cup .phase {
-    margin-top: 12px;
-  }
-  .arena .boardTools {
-    margin-top: 12px;
-  }
-  .boardTools p {
-    font-size: 13px;
-  }
-  .boardTools button {
-    min-height: 42px;
+  .tie span {
+    padding: 7px 4px;
+    font-size: 12px;
   }
 }

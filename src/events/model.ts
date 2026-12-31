@@ -22,5 +22,14 @@ export type Competition = {
   plan?: import("../tournament/schedule").Plan;
   results: Record<string, string>;
   awards: Award[];
+  /** Inicio previsto en milisegundos. */
+  startsAt?: number | null;
+  raffle?: import("../raffle/application").Raffle;
+  voided?: import("../raffle/application").Voided[];
 };
-export type Editor = {event:Competition;save:(command:import("./repository").Command)=>Promise<Competition|undefined>};
+export type Editor = {
+  event: Competition;
+  save: (
+    command: import("./repository").Command,
+  ) => Promise<Competition | undefined>;
+};

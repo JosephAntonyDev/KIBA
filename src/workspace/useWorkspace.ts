@@ -20,13 +20,18 @@ function replace<T extends { id: string }>(
     ? rows.map((x) => (x.data.id === next.data.id ? next : x))
     : [next, ...rows];
 }
-export function useWorkspace({ community, events }: Stores) {
+/** Datos de la cuenta. Sin `stores` no hay sesión y no se pide nada. */
+export function useWorkspace(stores?: Stores) {
   const [data, set] = useState<Data>();
   const [error, warn] = useState("");
   const [busy, wait] = useState(false);
   const lock = useRef(false);
   const active = useRef(true);
   useEffect(() => {
+    set(undefined);
+    warn("");
+    if (!stores) return;
+    const { community, events } = stores;
     active.current = true;
     let stale = false;
     Promise.all([community.profile(), community.clans(), events.list()])
@@ -43,7 +48,7 @@ export function useWorkspace({ community, events }: Stores) {
       stale = true;
       active.current = false;
     };
-  }, [community, events]);
+  }, [stores]);
   async function run<T>(operation: () => Promise<T>) {
     if (lock.current) return;
     lock.current = true;
@@ -65,7 +70,8 @@ export function useWorkspace({ community, events }: Stores) {
       wait(false);
     }
   }
-  if (!data) return { error };
+  if (!data || !stores) return { error };
+  const { community, events } = stores;
   const { profile, clans, events: rows } = data;
   const user: Profile = { ...profile.data, clans: clans.map((x) => x.data) };
   return {
@@ -95,7 +101,7 @@ export function useWorkspace({ community, events }: Stores) {
           clans.find((c) => c.data.id === clan.id)?.revision,
         );
         set({ ...data, clans: replace(clans, result) });
-        return true;
+        return result.data;
       }),
     create: (draft: Draft) =>
       run(async () => {

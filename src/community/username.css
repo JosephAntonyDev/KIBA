@@ -1,20 +1,13 @@
 .chooseUsername {
-  min-height: 100dvh;
-  padding: 30px 5%;
   display: grid;
   place-items: center;
-  background:
-    linear-gradient(#09090dbb, #0c0d10 90%),
-    url(/ronin.webp) center/cover;
+  min-height: 100dvh;
+  padding: 30px 5%;
+  background: var(--night);
 }
 .chooseUsername form.panel {
-  margin: 0;
   width: min(100%, 460px);
-  gap: 16px;
-  box-shadow: 0 20px 60px #0006;
-}
-.chooseUsername .brand {
-  margin-bottom: 14px;
+  margin: 0;
 }
 .chooseUsername .action {
   width: 100%;
@@ -27,7 +20,7 @@
 .usernameInput svg {
   position: absolute;
   left: 14px;
-  color: #ff965c;
+  color: var(--ash);
 }
 .usernameInput input {
   padding-left: 40px;

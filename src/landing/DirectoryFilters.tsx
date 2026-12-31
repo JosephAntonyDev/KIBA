@@ -40,7 +40,7 @@ export function DirectoryFilters({ value, change, clear, active }: Props) {
           value={value.game}
           onChange={(ev) => change({ ...value, game: ev.target.value })}
         >
-          <option value="">Todos los juegos</option>
+          <option value="">Juego</option>
           {games.map((g) => (
             <option key={g.id} value={g.id}>
               {g.name}
@@ -58,7 +58,7 @@ export function DirectoryFilters({ value, change, clear, active }: Props) {
             change({ ...value, status: ev.target.value as Criteria["status"] })
           }
         >
-          <option value="">Todos los estados</option>
+          <option value="">Estado</option>
           {statuses.map((s) => (
             <option key={s}>{s}</option>
           ))}

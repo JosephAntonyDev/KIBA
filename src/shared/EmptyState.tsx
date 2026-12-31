@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import "./emptyState.css";
+/** Un estandarte sin teñir con el hueco donde irá el emblema. */
 export function EmptyState({
   icon: Icon,
   title,
@@ -13,8 +13,12 @@ export function EmptyState({
   children?: ReactNode;
 }) {
   return (
-    <section className="panel emptyState">
-      <Icon aria-hidden="true" />
+    <section className="emptyState">
+      <div className="blankBanner" aria-hidden="true">
+        <span>
+          <Icon />
+        </span>
+      </div>
       <h3>{title}</h3>
       <p>{description}</p>
       {children}

@@ -1,64 +1,23 @@
 import { Action, Back } from "../shared/Action";
 import { useRef, useState } from "react";
-import { Pencil, Trash2, UserPlus, ChevronRight, Users, X } from "lucide-react";
+import { Pencil, Search, Trash2, UserPlus, X } from "lucide-react";
+import { Portrait } from "../community/Portrait";
+import "./participants.css";
 import { changePlayer, type Change } from "./changePlayer";
-import type { Competition, Editor } from "./model";
-import { eligible } from "../raffle/application";
-import { complete } from "../shared/ui";
-export function Face({ name }: { name: string }) {
-  const hue =
-    Array.from(name).reduce((sum, c) => sum * 7 + c.charCodeAt(0), 0) % 360;
-  return (
-    <span
-      className="face"
-      style={{
-        background: "hsl(" + hue + " 42% 26%)",
-        color: "hsl(" + hue + " 90% 87%)",
-      }}
-    >
-      {Array.from(name).slice(0, 2).join("").toUpperCase()}
-    </span>
-  );
-}
-export function Preview({
-  event: e,
-  href = "#participantes/" + e.id,
-}: {
-  event: Competition;
-  href?: string;
-}) {
-  const pool = eligible(e);
-  return (
-    <section className="lineup">
-      <h3>
-        <Users /> Participantes
-      </h3>
-      <small>
-        {pool.length} de {e.players.length} en la ruleta
-      </small>
-      <div>
-        {pool.slice(0, 6).map((name, i) => (
-          <a key={name} href={href}>
-            <Face name={name} />
-            <strong>{name}</strong>
-            <small>#{i + 1}</small>
-          </a>
-        ))}
-      </div>
-      <a href={href}>
-        Ver todos los participantes <ChevronRight />
-      </a>
-    </section>
-  );
-}
+import type { Editor } from "./model";
+import { eligible, splits } from "../raffle/application";
+import { plural } from "../shared/dates";
 export function Participants({ event: e, save }: Editor) {
   const modal = useRef<HTMLDialogElement>(null);
   const [action, set] = useState<Change>({ kind: "add" });
   const [error, warn] = useState("");
   const [query, search] = useState("");
   const wheel = e.format === "wheel";
+  const split = splits(e);
   const pool = eligible(e);
   const locked = Object.keys(e.results).length > 0;
+  // Al sortear, la lista queda congelada para que el resultado se pueda comprobar.
+  const frozen = wheel && e.awards.length > 0;
   const filtered = e.players.filter((n) =>
     n.toLowerCase().includes(query.trim().toLowerCase()),
   );
@@ -68,64 +27,65 @@ export function Participants({ event: e, save }: Editor) {
     modal.current?.showModal();
   }
   return (
-    <>
+    <main className="wrap">
       <Back eventId={e.id} />
-      <section className="eventBanner">
-        <div>
-          <small>{e.title}</small>
-          <h2>Participantes · {e.players.length}</h2>
-        </div>
-      </section>
+      <h1>Participantes</h1>
+      <p>{e.title}</p>
       <div className="peopleTools">
-        <input
-          type="search"
-          placeholder="Buscar participante"
-          aria-label="Buscar participante"
-          value={query}
-          onChange={(ev) => search(ev.target.value)}
-        />
+        <label className="gameSearch">
+          <Search />
+          <input
+            type="search"
+            placeholder="Buscar participante"
+            aria-label="Buscar participante"
+            value={query}
+            onChange={(ev) => search(ev.target.value)}
+          />
+        </label>
         <small>
           {!e.owned
-            ? "Solo lectura · Evento de otro organizador"
+            ? "Solo quien organiza puede cambiar la lista."
             : locked
               ? "Puedes corregir nombres. Para cambiar los cruces, deshaz los resultados."
-              : wheel && complete(e)
-                ? "Sorteo finalizado"
-                : e.players.length + " de 50 plazas ocupadas"}
+              : frozen
+                ? "La lista quedó fija al empezar el sorteo."
+                : e.players.length + " de 50 lugares ocupados"}
         </small>
-        {e.owned && !locked && !(wheel && complete(e)) && (
+        {e.owned && !locked && !frozen && (
           <Action
             disabled={e.players.length >= 50}
             onClick={() => open({ kind: "add" })}
           >
             <UserPlus />
-            <span>
-              Agregar<span className="longLabel"> participante</span>
-            </span>
+            Agregar participante
           </Action>
         )}
       </div>
-      <div className="people">
+      <ul className="people">
         {filtered.map((name) => {
           const a = e.awards.find((a) => a.name === name);
           return (
-            <article key={name}>
-              <Face name={name} />
+            <li key={name}>
+              <Portrait name={name} />
               <div>
                 <strong>{name}</strong>
                 <small>
                   {a
-                    ? "Ganador · " + (a.prize || "Sin premio")
+                    ? split
+                      ? a.prize
+                      : "Ganó" + (a.prize ? ": " + a.prize : "")
                     : wheel
-                      ? complete(e)
-                        ? "Sin premio"
-                        : "Ruleta · #" + (pool.indexOf(name) + 1)
-                      : "Victorias · " +
-                        Object.values(e.results).filter((n) => n === name)
-                          .length}
+                      ? pool.includes(name)
+                        ? "En el sorteo"
+                        : "Fuera del sorteo"
+                      : plural(
+                          Object.values(e.results).filter((n) => n === name)
+                            .length,
+                          "victoria",
+                        )}
                 </small>
               </div>
-              {e.owned && (
+              {e.owned && !frozen && (
                 <>
                   <Action
                     variant="secondary"
@@ -134,7 +94,7 @@ export function Participants({ event: e, save }: Editor) {
                   >
                     <Pencil />
                   </Action>
-                  {!a && !locked && !complete(e) && (
+                  {!a && !locked && (
                     <Action
                       variant="danger"
                       aria-label={"Eliminar " + name}
@@ -145,11 +105,11 @@ export function Participants({ event: e, save }: Editor) {
                   )}
                 </>
               )}
-            </article>
+            </li>
           );
         })}
-      </div>
-      {!filtered.length && <p>No hay coincidencias.</p>}
+      </ul>
+      {!filtered.length && <p>Nadie coincide con esa búsqueda.</p>}
       <dialog ref={modal} aria-label="Participante">
         <form
           key={action.kind + ("name" in action ? action.name : "")}
@@ -203,6 +163,6 @@ export function Participants({ event: e, save }: Editor) {
           <Action>{action.kind === "remove" ? "Eliminar" : "Guardar"}</Action>
         </form>
       </dialog>
-    </>
+    </main>
   );
 }

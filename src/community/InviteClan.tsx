@@ -2,9 +2,14 @@ import { useState, useRef } from "react";
 import { UserPlus, Copy, MessageCircle, X, Link2 } from "lucide-react";
 import { Action } from "../shared/Action";
 import type { Invitations } from "./invitations";
-import type { Clan } from "./account";
 import "./invites.css";
-export function InviteClan({ clan, api }: { clan: Clan; api: Invitations }) {
+export function InviteClan({
+  clan,
+  api,
+}: {
+  clan: { id: string; name: string };
+  api: Invitations;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const [url, set] = useState("");
@@ -15,6 +20,7 @@ export function InviteClan({ clan, api }: { clan: Clan; api: Invitations }) {
     say("");
     try {
       await fn();
+      window.dispatchEvent(new Event("kiba-invites"));
     } catch (e) {
       say(
         e instanceof Error ? e.message : "No se pudo completar la solicitud.",
@@ -26,6 +32,7 @@ export function InviteClan({ clan, api }: { clan: Clan; api: Invitations }) {
   return (
     <>
       <Action
+        variant="secondary"
         onClick={() => {
           say("");
           set("");
@@ -93,9 +100,7 @@ export function InviteClan({ clan, api }: { clan: Clan; api: Invitations }) {
             <Action
               href={
                 "https://wa.me/?text=" +
-                encodeURIComponent(
-                  "Únete a " + clan.name + " en KIBA ⚔️\n" + url,
-                )
+                encodeURIComponent("Únete a " + clan.name + " en KIBA\n" + url)
               }
               target="_blank"
               rel="noopener noreferrer"

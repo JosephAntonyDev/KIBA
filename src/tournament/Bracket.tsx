@@ -77,7 +77,7 @@ export function Bracket(props: Props) {
       <div className="spread phase">
         <strong>{current.label}</strong>
         <small>
-          {current.games.filter((g) => g.winner).length} /{" "}
+          {current.games.filter((g) => g.winner).length} de{" "}
           {current.games.length} duelos
         </small>
       </div>
@@ -138,7 +138,7 @@ export function Bracket(props: Props) {
                               nx
                             }
                             fill="none"
-                            stroke={winner ? "#ff7733" : "#666574"}
+                            stroke={winner ? "#ff6428" : "#4a5890"}
                             strokeWidth="1.6"
                             vectorEffect="non-scaling-stroke"
                           />
@@ -195,7 +195,7 @@ export function Bracket(props: Props) {
         </div>
         <p>
           {active?.winner
-            ? "Ganador · " + active.winner
+            ? "Ganó " + active.winner
             : props.readOnly
               ? "Pendiente de resultado"
               : "Selecciona al ganador"}

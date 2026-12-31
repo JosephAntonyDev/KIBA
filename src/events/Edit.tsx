@@ -4,31 +4,47 @@ import { readPlan } from "../tournament/schedule";
 import { Action, Back } from "../shared/Action";
 import { useState, useRef } from "react";
 import { RotateCcw, Trash2 } from "lucide-react";
-import { GamePicker } from "../games/Catalog";
+import { GamePicker } from "../games/Picker";
+import { modes, raffleOf, type Mode } from "../raffle/application";
+import {
+  ModePicker,
+  RaffleOptions,
+  readOptions,
+} from "../raffle/RaffleOptions";
+import { readStart, StartsAt } from "./StartsAt";
 import { Places } from "./Places";
 import { CoverPicker } from "./CoverPicker";
 import { editEvent } from "./manage";
 import type { Editor } from "./model";
-import "./edit.css";
+import "./create.css";
+import "../raffle/raffle.css";
 export function Edit({
   event: e,
   save,
   remove,
 }: Editor & { remove: () => Promise<boolean | undefined> }) {
   const [places, place] = useState(e.prizes.length);
+  const [mode, pick] = useState<Mode>(raffleOf(e).mode);
   const [deleting, set] = useState(false);
   const [error, warn] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const back = "#evento/" + e.id;
   if (!e.owned)
-    return <a href={back}>Solo el creador puede editar. Volver al evento</a>;
+    return (
+      <main className="wrap">
+        <p>Solo quien creó el evento puede editarlo.</p>
+        <Action href={back} variant="secondary">
+          Volver al evento
+        </Action>
+      </main>
+    );
   const started = !!(e.awards.length || Object.keys(e.results).length);
+  const wheel = e.format === "wheel";
+  const split = wheel && modes[mode].kind === "split";
   return (
-    <div className="editEvent">
-      <Back eventId={e.id} />
-      <h2>Editar evento</h2>
+    <main className="wrap">
       <form
-        className="panel"
+        className="panel eventForm"
         onSubmit={async (ev) => {
           ev.preventDefault();
           const data = new FormData(ev.currentTarget);
@@ -40,14 +56,28 @@ export function Edit({
               game: read("game"),
               cover: read("cover"),
               plan: started ? e.plan : readPlan(data),
-              prizes: data.getAll("prize").map((p) => String(p).trim()),
+              // Un reparto hecho ya no cambia de equipos.
+              prizes:
+                split && started
+                  ? e.prizes
+                  : data.getAll("prize").map((p) => String(p).trim()),
+              startsAt: readStart(data),
+              ...(wheel &&
+                !started && {
+                  raffle: { ...e.raffle, ...readOptions(data, mode) },
+                }),
             });
-            if (await save({ kind: "edit", event: next })) location.hash = back;
+            const raffle =
+              wheel && !started ? readOptions(data, mode) : undefined;
+            if (await save({ kind: "edit", event: next, raffle }))
+              location.hash = back;
           } catch (err) {
             warn((err as Error).message);
           }
         }}
       >
+        <Back eventId={e.id} />
+        <h1>Editar evento</h1>
         <div className="pair">
           <label>
             Nombre del evento
@@ -60,8 +90,7 @@ export function Edit({
           </label>
           <GamePicker initial={e.game} />
         </div>
-        <Visibility initial={e.visibility} />
-        <CoverPicker initial={e.cover} />
+        {wheel && !started && <ModePicker mode={mode} pick={pick} />}
         {!started && (e.format === "mixed" || e.format === "league") && (
           <LeagueOptions
             initial={e.plan ?? { opponents: 0, target: 0, minutes: 10 }}
@@ -70,24 +99,45 @@ export function Edit({
             places={places}
           />
         )}
-        <Places
-          onPlaces={place}
-          format={e.format}
-          count={e.players.length}
-          initial={e.prizes}
-          locked={started}
-        />
+        {!(split && started) && (
+          <Places
+            key={String(split)}
+            onPlaces={place}
+            format={e.format}
+            split={split}
+            count={e.players.length}
+            initial={
+              split === (modes[raffleOf(e).mode].kind === "split")
+                ? e.prizes
+                : undefined
+            }
+            locked={started}
+          />
+        )}
+        {wheel && !split && !started && (
+          <RaffleOptions
+            initial={e.raffle}
+            players={e.players}
+            clan={e.clanId}
+          />
+        )}
+        <StartsAt initial={e.startsAt} />
+        <Visibility initial={e.visibility} />
+        <details>
+          <summary>Portada del evento</summary>
+          <CoverPicker initial={e.cover} />
+        </details>
         {started && (
           <small>
-            Los premios editados también se actualizarán en el historial. Para
-            cambiar la cantidad de lugares, reinicia el evento.
+            Si cambias un premio, también cambia en el historial. Para cambiar
+            la cantidad de lugares, reinicia el evento.
           </small>
         )}
         {error && <strong role="alert">{error}</strong>}
         <Action>Guardar cambios</Action>
       </form>
-      <section className="panel actions">
-        <h3>Administrar evento</h3>
+      <section className="panel eventAdmin">
+        <h2>Administrar evento</h2>
         <Action
           variant="secondary"
           onClick={() => {
@@ -109,7 +159,7 @@ export function Edit({
           Eliminar evento
         </Action>
       </section>
-      <dialog ref={dialog} aria-label="Confirmar acción">
+      <dialog ref={dialog} className="confirm" aria-label="Confirmar acción">
         <h3>
           {deleting ? "¿Eliminar" : "¿Reiniciar"} {e.title}?
         </h3>
@@ -122,6 +172,7 @@ export function Edit({
         <div className="line">
           <button onClick={() => dialog.current?.close()}>Cancelar</button>
           <Action
+            variant={deleting ? "danger" : "primary"}
             onClick={async () => {
               dialog.current?.close();
               if (deleting ? await remove() : await save({ kind: "reset" }))
@@ -132,6 +183,6 @@ export function Edit({
           </Action>
         </div>
       </dialog>
-    </div>
+    </main>
   );
 }

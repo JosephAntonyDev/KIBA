@@ -28,7 +28,25 @@ NASA Image and Video Library
 
 ## Personalización
 
-Los emblemas de animales en public/avatars son ilustraciones generadas para KIBA. Se usan en perfiles y clanes.
+Los nueve emblemas de animales de `public/avatars` son ilustraciones generadas para KIBA. Se usan en perfiles y clanes y no se reemplazan.
+
+`cat.webp` es una imagen aportada por el dueño del proyecto para usarla de foto de perfil. El personaje parece ser Jiji, de Studio Ghibli, y pertenece a su titular.
+
+## Ilustraciones propias
+
+Trece portadas y doce máscaras modeladas por código en Blender y renderizadas con Cycles. No usan modelos, texturas ni fotografías de terceros. Las telas llevan los mismos emblemas que genera la web.
+
+```sh
+node scripts/artwork.mjs             # todas, unos tres minutos con GPU
+node scripts/artwork.mjs dragon fox  # solo esas
+```
+
+Necesita Blender 4.2 o posterior. Si no está en el PATH, indica el ejecutable en la variable `BLENDER`.
+
+- Portadas: Estandartes, Fauces, Duelo, Dragón, Tesoro, Kitsune, Kabuto, Hielo, Cerezos, Castillo, Torii, Campamento y Velocidad.
+- Máscaras: `mask-*.webp`, `mage.webp`, `skull.webp` y `helmet.webp`.
+
+El script nunca toca Rōnin, Sombras, Katana neón, los emblemas de animales, el gato ni el arte de los juegos.
 
 ## Portadas de Mobile Legends
 
@@ -40,7 +58,7 @@ Ilustraciones oficiales de MOONTON recortadas para los banners de KIBA. Las imá
 - [Kagura](https://play.mobilelegends.com/lore/hero/Kagura)
 - [Ling](https://play.mobilelegends.com/lore/hero/Ling)
 
-Samurái del ocaso, Dragón de hielo y Katana neón son ilustraciones originales generadas para KIBA.
+Rōnin, Sombras y Katana neón son ilustraciones originales generadas para KIBA.
 
 ## Retratos de personajes
 
@@ -56,6 +74,5 @@ Los retratos se sirven desde `public/avatars` en WebP. Alpha y Sun también tien
 
 - Mobile Legends incluye también los retratos panorámicos de Gusion, Layla, Fanny, Lancelot y Alucard de las fichas enlazadas arriba.
 - League of Legends utiliza ilustraciones de [Data Dragon de Riot Games](https://developer.riotgames.com/docs/lol#data-dragon) de Ahri, Jinx, Yasuo, Akali, Zed, Lux, Ekko y Vi.
-- Kitsune de otoño, Castillo lunar, Islas del cielo, Rōnin estelar y Ciudad neón se generaron para KIBA.
 
 Las portadas de Valorant, Rocket League, Fortnite y Rainbow Six Siege utilizan arte promocional y capturas de las fichas de Xbox enlazadas en el catálogo.

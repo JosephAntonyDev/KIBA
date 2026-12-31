@@ -5,24 +5,37 @@ export function Places({
   count,
   initial = [],
   locked = false,
+  split = false,
   onPlaces,
 }: {
   format: Format;
   count: number;
   initial?: string[];
   locked?: boolean;
+  /** Reparto en equipos: cada lugar es el nombre de un equipo. */
+  split?: boolean;
   onPlaces?: (n: number) => void;
 }) {
   const [requested, choose] = useState(initial.length || 1);
   const wheel = format === "wheel";
-  const max = Math.min(count || 50, format === "league" || wheel ? 50 : 3);
-  const places = Math.min(max, requested);
+  const min = split ? 2 : 1;
+  const max = Math.max(
+    min,
+    Math.min(count || 50, format === "league" || wheel ? 50 : 3),
+  );
+  const places = Math.max(min, Math.min(max, requested));
   const [prizes, set] = useState<string[]>(initial);
   return (
     <section className="places">
-      <h3>{wheel ? "Ganadores y premios" : "Podio y premios"}</h3>
+      <h2>
+        {split ? "Equipos" : wheel ? "Ganadores y premios" : "Podio y premios"}
+      </h2>
       <label>
-        {wheel ? "Ganadores" : "Lugares a reconocer"}
+        {split
+          ? "Cuántos equipos"
+          : wheel
+            ? "Cuántos ganadores"
+            : "Lugares a reconocer"}
         <select
           disabled={locked}
           value={places}
@@ -31,32 +44,39 @@ export function Places({
             onPlaces?.(Number(e.target.value));
           }}
         >
-          {Array.from({ length: max }, (_, i) => (
-            <option key={i}>{i + 1}</option>
+          {Array.from({ length: max - min + 1 }, (_, i) => (
+            <option key={i}>{i + min}</option>
           ))}
         </select>
       </label>
-      <small>
-        {wheel ? "Cada giro elige a una persona distinta. " : ""}Puedes dejar
-        los premios en blanco o repetirlos.
-      </small>
+      {!split && (
+        <small>Puedes dejar los premios en blanco o repetirlos.</small>
+      )}
       {Array.from({ length: places }, (_, i) => (
-        <label key={i}>
-          {wheel ? "Giro " + (i + 1) : i + 1 + "º lugar"}
+        <label key={split + "-" + i}>
+          {split
+            ? "Equipo " + (i + 1)
+            : wheel
+              ? "Sorteo " + (i + 1)
+              : i + 1 + ".º lugar"}
           <input
             name="prize"
-            maxLength={80}
-            placeholder="Premio opcional"
-            value={prizes[i] ?? ""}
+            maxLength={split ? 28 : 80}
+            required={split}
+            placeholder={split ? "Nombre del equipo" : "Opcional"}
+            value={prizes[i] ?? (split ? "Equipo " + (i + 1) : "")}
             onChange={(e) => {
-              const next = prizes.slice();
+              const next = Array.from(
+                { length: Math.max(places, prizes.length) },
+                (_, j) => prizes[j] ?? (split ? "Equipo " + (j + 1) : ""),
+              );
               next[i] = e.target.value;
               set(next);
             }}
           />
         </label>
       ))}
-      {places > 1 && prizes[0] && (
+      {!split && places > 1 && prizes[0] && (
         <button
           type="button"
           onClick={() => set(Array(places).fill(prizes[0]))}

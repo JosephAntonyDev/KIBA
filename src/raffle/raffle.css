@@ -1,0 +1,433 @@
+/* El sorteo es el momento de la página: escenario amplio y todo lo demás al lado. */
+.raffle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: 40px 48px;
+  margin-top: 48px;
+}
+.drawStage {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  min-height: 600px;
+  padding: 26px 16px 24px;
+  background: var(--ink);
+  overflow: hidden;
+  scroll-margin: 12px;
+}
+.turn {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  font-weight: 600;
+}
+.turn strong {
+  font: 800 34px/1 "Barlow Condensed";
+  color: var(--hemp);
+}
+.wheel {
+  display: block;
+  width: min(100%, 540px, 68vh);
+  height: auto;
+  overflow: visible;
+}
+.wheel .disc,
+.wheel .needle {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.wheel .disc {
+  will-change: transform;
+}
+.wheel text {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+}
+.drawControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+}
+.drawControls .action.primary {
+  min-height: 56px;
+  padding-inline: 28px 34px;
+  font-size: 18px;
+}
+.drawControls > button:not(.action) {
+  min-height: 48px;
+}
+.drawStatus {
+  min-height: 24px;
+  text-align: center;
+}
+.winnerReveal {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: center;
+  gap: 36px;
+  width: min(100%, 640px);
+}
+.winnerReveal .cloth {
+  height: 460px;
+}
+.winnerReveal p {
+  font-size: 18px;
+  font-weight: 600;
+}
+.winnerReveal h2 {
+  margin: 4px 0 14px;
+  font-size: clamp(44px, 5.6vw, 84px);
+  line-height: 0.88;
+}
+.winnerReveal strong {
+  display: block;
+  font-size: 20px;
+  color: var(--mustard);
+  overflow-wrap: anywhere;
+}
+.drawStage.revealed .winnerReveal > div,
+.results .winnerReveal > div {
+  animation: raise 0.4s var(--ease-out) 0.55s backwards;
+}
+
+/* Tablillas de eliminación */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 30px 14px;
+  width: 100%;
+  min-height: 360px;
+  margin: 0;
+  padding: 26px 0;
+  list-style: none;
+}
+.tags li {
+  position: relative;
+}
+/* Cordel del que cuelga cada una. */
+.tags li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 14px;
+  background: var(--edge);
+}
+.tags li > span {
+  display: grid;
+  gap: 1px;
+  padding: 13px 18px;
+  font: 700 25px/1 "Barlow Condensed";
+  text-align: center;
+  transform-origin: 50% -14px;
+}
+.tags small {
+  color: inherit;
+  font: 600 13px/1.2 "Inter Variable";
+}
+.tags.few {
+  gap: 40px 20px;
+}
+.tags.few li > span {
+  padding: 18px 26px;
+  font-size: 36px;
+}
+.tags.many {
+  gap: 22px 8px;
+  min-height: 0;
+}
+.tags.many li > span {
+  padding: 9px 12px;
+  font-size: 19px;
+}
+
+/* Equipos */
+.deal {
+  width: 100%;
+}
+.teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 14px;
+}
+.team {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 132px;
+  padding: 0 10px 12px;
+  background: var(--indigo);
+}
+.team h3 {
+  margin-inline: -10px;
+  padding: 12px 12px 22px;
+  background: var(--cloth);
+  color: var(--mark);
+  mask:
+    linear-gradient(#000 0 0) 0 0/100% calc(100% - 11px) no-repeat,
+    var(--teeth) 0 100%/16px 12px repeat-x;
+}
+.team ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.team li {
+  padding: 9px 12px;
+  background: var(--hemp);
+  color: var(--ink);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.team small {
+  padding-left: 2px;
+}
+
+/* Premios, probabilidades y registro */
+.raffle.split {
+  grid-template-columns: minmax(0, 1fr);
+}
+.drawSide {
+  display: grid;
+  gap: 26px;
+}
+.drawSide h2,
+.drawLog h2,
+.results h2 {
+  margin-bottom: 14px;
+}
+.odds table {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.odds td + td,
+.odds th + th {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.drawLog {
+  grid-column: 1/-1;
+}
+.drawLog > .action {
+  margin: 18px 0 8px;
+}
+.drawLog ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.drawLog li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.drawLog li > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.verified {
+  color: var(--moss);
+}
+.tampered {
+  color: var(--coral);
+}
+.drawLog details {
+  grid-column: 1/-1;
+  font-size: 14px;
+}
+.drawLog summary {
+  color: var(--ash);
+  font-weight: 500;
+}
+.drawLog dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 18px;
+  margin: 6px 0;
+}
+.drawLog dt {
+  color: var(--ash);
+}
+.drawLog dd {
+  margin: 0;
+  font-family: ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.redraw {
+  display: grid;
+  gap: 16px;
+}
+.redraw .line {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Opciones al crear */
+.modes label,
+.formats label,
+.visibility label {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  gap: 4px 12px;
+  padding: 15px;
+  background: var(--ink);
+  cursor: pointer;
+}
+.formats,
+.modes,
+.visibility {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px;
+}
+.formats legend,
+.modes legend,
+.visibility legend {
+  float: left;
+  grid-column: 1/-1;
+  margin: 0;
+}
+.formats,
+.visibility {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.modes label {
+  grid-template-columns: minmax(0, 1fr);
+}
+:is(.modes, .formats, .visibility) input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+:is(.modes, .formats, .visibility) small {
+  grid-column: 1/-1;
+  font-weight: 400;
+}
+:is(.modes, .formats, .visibility) label > svg:not(.sketch) {
+  width: 22px;
+  height: 22px;
+  color: var(--ash);
+}
+:is(.modes, .formats, .visibility) label:has(:checked) {
+  background: var(--raised);
+  box-shadow: inset 0 -4px 0 var(--kaki);
+}
+:is(.modes, .formats, .visibility) label:has(:checked) > svg:not(.sketch) {
+  color: var(--kaki-text);
+}
+:is(.modes, .formats, .visibility) label:has(:focus-visible) {
+  outline: 3px solid var(--mustard);
+  outline-offset: 2px;
+}
+.sketch {
+  width: 64px;
+  height: 44px;
+  margin-bottom: 6px;
+  fill: var(--edge);
+}
+.sketch .tip {
+  fill: var(--kaki);
+}
+.sketch .faded {
+  fill: #434f80;
+}
+.sketch .cut {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.weights ul {
+  max-height: 340px;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.weights li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px 82px;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.weights li > span {
+  overflow-wrap: anywhere;
+}
+.weights li small {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 980px) {
+  .raffle {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .drawStage {
+    min-height: 480px;
+    margin-inline: -16px;
+    padding: 20px 14px;
+  }
+  .winnerReveal {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .winnerReveal .cloth {
+    height: 300px;
+  }
+  .winnerReveal h2 {
+    font-size: clamp(34px, 11vw, 60px);
+  }
+  .tags {
+    min-height: 280px;
+    gap: 24px 8px;
+  }
+  .tags li > span {
+    padding: 10px 13px;
+    font-size: 21px;
+  }
+  .tags.few {
+    gap: 30px 10px;
+  }
+  .tags.few li > span {
+    padding: 13px 16px;
+    font-size: 26px;
+  }
+  .teams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .drawLog dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drawLog dd {
+    margin-bottom: 8px;
+  }
+}

@@ -1,24 +1,50 @@
-import { Visibility, readVisibility } from "./Visibility";
-import { CoverPicker } from "./CoverPicker";
+import { useState } from "react";
+import { ChartNoAxesColumn, Gift, GitFork, Trophy } from "lucide-react";
+import { parseNames, type Clan } from "../community/account";
+import { Roster } from "../community/Roster";
+import { GamePicker } from "../games/Picker";
+import { modes, type Mode } from "../raffle/application";
+import {
+  ModePicker,
+  RaffleOptions,
+  readOptions,
+} from "../raffle/RaffleOptions";
+import { Action, Back } from "../shared/Action";
 import { LeagueOptions } from "../tournament/LeagueOptions";
 import { readPlan } from "../tournament/schedule";
-import { Action } from "../shared/Action";
-import { GamePicker } from "../games/Catalog";
-import { Roster } from "../community/Roster";
-import { parseNames, type Clan } from "../community/account";
-import { Places } from "./Places";
 import { type Draft, validate, defaultCover } from "./application";
-import { useState } from "react";
-import { Gift, Trophy } from "lucide-react";
+import { CoverPicker } from "./CoverPicker";
 import { formats, type Competition, type Format } from "./model";
-import { Back } from "../shared/ui";
-const hints = {
-  cup: "Quien gana avanza. Si eliges tres lugares, habrá duelo por el bronce cuando haya dos semifinales.",
-  mixed:
-    "Liga y eliminación directa. Con dos finalistas, el tercer lugar se toma de la tabla.",
-  league:
-    "Elige cuántos rivales tendrá cada jugador y cómo se decide el primer lugar.",
-  wheel: "Un premio por giro. Cada persona solo puede ganar una vez.",
+import { Places } from "./Places";
+import { readStart, StartsAt } from "./StartsAt";
+import { Visibility, readVisibility } from "./Visibility";
+import "./create.css";
+import "../raffle/raffle.css";
+
+const options: Record<
+  Format,
+  { Icon: typeof Gift; name: string; hint: string }
+> = {
+  cup: {
+    Icon: GitFork,
+    name: formats.cup,
+    hint: "Quien gana avanza. Con tres lugares hay duelo por el bronce si hubo dos semifinales.",
+  },
+  league: {
+    Icon: ChartNoAxesColumn,
+    name: formats.league,
+    hint: "Todos suman puntos. Eliges cuántos rivales tiene cada quien y cómo se decide el primer lugar.",
+  },
+  mixed: {
+    Icon: Trophy,
+    name: formats.mixed,
+    hint: "Primero liga y después eliminación directa entre los mejores.",
+  },
+  wheel: {
+    Icon: Gift,
+    name: "Sorteo",
+    hint: "Reparte premios o arma equipos al azar, con un resultado que cualquiera puede comprobar.",
+  },
 };
 export function Create({
   save,
@@ -34,40 +60,40 @@ export function Create({
   const [qualified, qualify] = useState(2);
   const [places, place] = useState(1);
   const [format, set] = useState<Format>("cup");
+  const [mode, pick] = useState<Mode>("wheel");
+  const [team, join] = useState(clanId ?? "");
   const [names, edit] = useState(
     clans.find((c) => c.id === clanId)?.members.join("\n") ?? "",
   );
   const [error, warn] = useState("");
   const players = parseNames(names);
   const wheel = format === "wheel";
+  const split = wheel && modes[mode].kind === "split";
   return (
-    <>
-      <Back />
-      <h2>Crear evento</h2>
+    <main className="wrap">
       <form
-        className="panel"
+        className="panel eventForm"
         onChange={() => warn("")}
         onSubmit={async (ev) => {
           ev.preventDefault();
           const data = new FormData(ev.currentTarget);
           const read = (key: string) => String(data.get(key) ?? "").trim();
-          const title = read("title"),
-            game = read("game"),
-            qualifiers = Number(read("count"));
           const prizes = data.getAll("prize").map((p) => String(p).trim());
           const clan = clans.find((c) => c.id === read("clan"));
           const draft = {
-            title,
+            title: read("title"),
             visibility: readVisibility(data),
             cover: read("cover"),
-            game,
+            game: read("game"),
             format,
             players,
             prizes,
-            qualifiers,
+            qualifiers: Number(read("count")),
             plan: readPlan(data),
+            startsAt: readStart(data),
             clan: clan?.name,
             clanId: clan?.id,
+            ...(wheel && { raffle: readOptions(data, mode) }),
           };
           const issue = validate(draft);
           if (issue) return warn(issue);
@@ -75,6 +101,8 @@ export function Create({
           if (event) location.hash = "evento/" + event.id;
         }}
       >
+        <Back />
+        <h1>Crear evento</h1>
         <div className="pair">
           <label>
             Nombre del evento
@@ -83,27 +111,32 @@ export function Create({
               name="title"
               maxLength={45}
               placeholder="Copa del clan"
+              autoComplete="off"
             />
           </label>
-          <GamePicker initial={initial} />
+          <GamePicker initial={initial === "clan" ? undefined : initial} />
         </div>
-        <div className="formats">
-          {(Object.keys(formats) as Format[]).map((f) => (
-            <button
-              type="button"
-              key={f}
-              aria-pressed={format === f}
-              onClick={() => {
-                set(f);
-                warn("");
-              }}
-            >
-              {f === "wheel" ? <Gift /> : <Trophy />}
-              {formats[f]}
-            </button>
-          ))}
-        </div>
-        <small>{hints[format]}</small>
+        <fieldset className="formats">
+          <legend>Formato</legend>
+          {(Object.keys(options) as Format[]).map((f) => {
+            const { Icon, name, hint } = options[f];
+            return (
+              <label key={f}>
+                <input
+                  type="radio"
+                  name="format"
+                  value={f}
+                  checked={format === f}
+                  onChange={() => set(f)}
+                />
+                <Icon />
+                <strong>{name}</strong>
+                <small>{hint}</small>
+              </label>
+            );
+          })}
+        </fieldset>
+        {wheel && <ModePicker mode={mode} pick={pick} />}
         {format === "mixed" && (
           <label>
             Clasificados
@@ -118,7 +151,13 @@ export function Create({
             </select>
           </label>
         )}
-        <Roster clans={clans} initial={clanId} names={names} edit={edit} />
+        <Roster
+          clans={clans}
+          initial={clanId}
+          names={names}
+          edit={edit}
+          onClan={join}
+        />
         {(format === "mixed" || format === "league") && (
           <LeagueOptions
             count={players.length}
@@ -126,15 +165,23 @@ export function Create({
             places={places}
           />
         )}
+        <Places
+          key={String(split)}
+          count={players.length}
+          format={format}
+          split={split}
+          onPlaces={place}
+        />
+        {wheel && !split && <RaffleOptions players={players} clan={team} />}
+        <StartsAt />
         <Visibility />
         <details>
           <summary>Portada del evento</summary>
-          <CoverPicker initial={defaultCover(format)} />
+          <CoverPicker key={format} initial={defaultCover(format)} />
         </details>
-        <Places count={players.length} format={format} onPlaces={place} />
         {error && <strong role="alert">{error}</strong>}
         <Action>Crear {wheel ? "sorteo" : "torneo"}</Action>
       </form>
-    </>
+    </main>
   );
 }

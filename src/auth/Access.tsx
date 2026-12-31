@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Eye, EyeOff, MailCheck } from "lucide-react";
+import { Eye, EyeOff, MailCheck } from "lucide-react";
 import { Action } from "../shared/Action";
 import type { Identity } from "./ports";
 import "./access.css";
@@ -62,21 +62,14 @@ export function Access({ identity }: { identity: Identity }) {
           href="#portada"
           aria-label="Volver a la portada de KIBA"
         >
-          <img src="/kiba.svg" alt="" />
+          <img src="/kiba.svg" alt="" width="43" height="40" />
           KIBA
         </a>
-        <div>
-          <span>Arena de clanes</span>
-          <h1>
-            Tu clan.
-            <br />
-            Tu torneo.
-          </h1>
-        </div>
+        <p>Tu clan te está esperando.</p>
       </div>
       <section>
         <div className="accessBody">
-          <h2>{sent ? "Revisa tu correo" : modes[mode]}</h2>
+          <h1>{sent ? "Revisa tu correo" : modes[mode]}</h1>
           {sent ? (
             <p role="status">
               <MailCheck /> Si existe una cuenta con ese correo, recibirás un
@@ -187,8 +180,7 @@ export function Access({ identity }: { identity: Identity }) {
                     ? "Un momento…"
                     : mode === "recover"
                       ? "Enviar enlace"
-                      : modes[mode]}{" "}
-                  <ArrowRight />
+                      : modes[mode]}
                 </Action>
               </form>
             </>

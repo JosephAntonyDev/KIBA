@@ -1,0 +1,412 @@
+/* Momento de la página: los estandartes se despliegan al llegar. */
+.muster {
+  position: relative;
+  overflow: hidden;
+  height: clamp(560px, 78vh, 780px);
+}
+.muster > .wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.pitch {
+  position: relative;
+  width: min(100%, 500px);
+}
+.pitch h1 {
+  font: italic 900 clamp(58px, 7.4vw, 112px)/0.86 "Barlow Condensed";
+  letter-spacing: -0.025em;
+}
+.pitch p {
+  margin: 26px 0 30px;
+  max-width: 44ch;
+  font-size: 18px;
+  color: #cdd1e6;
+}
+.pitchActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pole {
+  position: absolute;
+  inset: 26px 0 0 max(47%, calc(50% - 40px));
+  display: grid;
+  grid-template-columns: 0.82fr 1fr 1.18fr 0.92fr 0.76fr;
+  gap: clamp(6px, 1vw, 16px);
+  padding: 13px max(20px, calc((100vw - 1500px) / 2)) 0 12px;
+}
+/* Travesaño de donde cuelgan. */
+.pole::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 13px;
+  background: var(--ink);
+}
+.hanging {
+  position: relative;
+  display: block;
+}
+.hanging .cloth {
+  height: 100%;
+}
+.hanging.rank1 {
+  height: 90%;
+}
+.hanging.rank2 {
+  height: 74%;
+}
+.hanging.rank3 {
+  height: 66%;
+}
+.hanging.rank4 {
+  height: 55%;
+}
+.hanging.rank5 {
+  height: 47%;
+}
+a.hanging:focus-visible {
+  outline-offset: -4px;
+}
+
+.frontBody {
+  display: grid;
+  gap: clamp(52px, 7vw, 88px);
+  padding-block: 56px 88px;
+}
+.frontBody section > h2 {
+  margin-bottom: 20px;
+}
+.briefing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 24px clamp(24px, 4vw, 56px);
+}
+.leaderCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  padding: clamp(24px, 3vw, 44px);
+  padding-bottom: calc(clamp(24px, 3vw, 44px) + 30px);
+  background: var(--cloth);
+  color: var(--mark);
+}
+.leaderCard::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42px;
+  background: var(--deep);
+  mask: var(--uroko) 0 0/24px 21px repeat;
+}
+.leaderCard p {
+  color: inherit;
+  font-weight: 600;
+}
+.leaderCard h2 {
+  margin: 6px 0 16px;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.92;
+}
+.leaderCard ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 650;
+}
+.next {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+.frontBody .next > h2 {
+  margin: 0;
+}
+.next .emptyState {
+  margin-top: 0;
+}
+.call {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.call p {
+  margin-top: 8px;
+}
+.dateBlock {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  width: 92px;
+  min-height: 96px;
+  padding: 10px 6px 20px;
+  background: var(--hemp);
+  color: var(--ink);
+  font-weight: 700;
+  mask:
+    linear-gradient(#000 0 0) 0 0/100% calc(100% - 11px) no-repeat,
+    var(--teeth) 0 100%/15.34px 12px repeat-x;
+}
+.dateBlock strong {
+  font: 800 52px/0.85 "Barlow Condensed";
+}
+.dateBlock svg {
+  width: 26px;
+  height: 26px;
+}
+.hosted {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.liveList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.liveList a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+  padding: 14px 18px;
+  background: var(--indigo);
+}
+.liveList small {
+  grid-column: 2;
+}
+.liveDot {
+  width: 10px;
+  height: 10px;
+  background: var(--moss);
+  rotate: 45deg;
+}
+.resultList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.resultList a {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1.4fr) minmax(0, 1fr) 110px;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.resultList img {
+  border-radius: 4px;
+}
+.resultList strong {
+  font: 700 24px/1.1 "Barlow Condensed";
+  overflow-wrap: anywhere;
+}
+.resultList a > small:last-child {
+  grid-column: 4;
+  text-align: right;
+}
+.resultClan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+.resultClan > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .resultList a:hover,
+  .liveList a:hover {
+    background: var(--raised);
+  }
+}
+
+.arenaGuide ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+.arenaGuide li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-top: 26px;
+  background: linear-gradient(var(--line) 0 0) 0 6px/100% 2px no-repeat;
+  position: relative;
+}
+.arenaGuide li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 22px;
+  height: 16px;
+  background: var(--kaki);
+  mask: var(--teeth) 0 0/22px 16px no-repeat;
+}
+
+.siteFooter {
+  position: relative;
+  margin-top: 20px;
+  padding: 44px 0 26px;
+  background: var(--ink);
+}
+.siteFooter::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 12px;
+  background: var(--ink);
+  mask: var(--teeth) 50% 0/18px 12px repeat-x;
+  rotate: 180deg;
+}
+.footerLinks {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 28px;
+}
+.footerLinks > div {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 2px;
+}
+.footerLinks > div:not(:first-child) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ash);
+}
+.footerLinks p {
+  margin-top: 12px;
+}
+.footerBase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+}
+.footerBase a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footerBase svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+}
+@media (hover: hover) and (pointer: fine) {
+  .footerLinks a:hover {
+    color: var(--hemp);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 860px) {
+  .muster {
+    height: auto;
+    padding-top: 26px;
+  }
+  .muster > .wrap {
+    height: auto;
+    padding-bottom: 12px;
+  }
+  .pole {
+    position: relative;
+    inset: auto;
+    height: clamp(270px, 82vw, 440px);
+    margin-bottom: 26px;
+    padding-inline: 10px;
+    gap: 2px;
+  }
+  .hanging.rank1 {
+    height: 100%;
+  }
+  .hanging.rank2 {
+    height: 84%;
+  }
+  .hanging.rank3 {
+    height: 76%;
+  }
+  .hanging.rank4 {
+    height: 62%;
+  }
+  .hanging.rank5 {
+    height: 54%;
+  }
+  .pitch h1 {
+    font-size: clamp(50px, 15.5vw, 92px);
+  }
+  .pitch p {
+    margin: 16px 0 22px;
+    font-size: 17px;
+  }
+  .briefing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+  .frontBody {
+    padding-top: 40px;
+  }
+  .arenaGuide ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resultList a {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding-inline: 0;
+  }
+  .resultList img {
+    grid-row: 1 / span 2;
+  }
+  .resultClan,
+  .resultList a > small:last-child {
+    grid-column: 2;
+    text-align: left;
+  }
+  .resultList a:has(.resultClan) img {
+    grid-row: 1 / span 3;
+    align-self: start;
+  }
+  .footerLinks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footerLinks > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 480px) {
+  .leaderCard {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .leaderCard .emblem {
+    width: 104px !important;
+    height: 104px !important;
+  }
+}

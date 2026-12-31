@@ -25,7 +25,7 @@ export function LeagueOptions({
     : 0;
   return (
     <section className="leagueOptions">
-      <h3>Calendario de liga</h3>
+      <h2>Calendario de liga</h2>
       <div className="pair">
         <label>
           Rivales por jugador
@@ -80,10 +80,13 @@ export function LeagueOptions({
       </small>
       <output>
         <Clock3 />{" "}
-        {extra > 0 && games + " de liga + " + extra + " de eliminatorias · "}
+        {extra > 0 &&
+          games + " de liga y " + extra + " de eliminatorias. En total, "}
         {games + extra} {games + extra === 1 ? "duelo" : "duelos"}
         {+minutes > 0 &&
-          " · ≈ " + duration((games + extra) * Number(minutes)) + " en serie"}
+          ", unas " +
+            duration((games + extra) * Number(minutes)) +
+            " si se juegan uno tras otro"}
       </output>
     </section>
   );

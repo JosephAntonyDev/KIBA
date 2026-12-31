@@ -47,6 +47,7 @@ export function Share({
   return (
     <>
       <Action
+        variant="secondary"
         disabled={busy}
         onClick={() => {
           dialog.current?.showModal();
@@ -70,7 +71,7 @@ export function Share({
         <strong>{title}</strong>
         <p>
           {listed
-            ? "Este evento es público. Para quitarlo de Explorar, elige Privado en Editar evento. El enlace de Compartir seguirá activo hasta que lo desactives."
+            ? "Este evento es público. Para quitarlo de la lista de eventos, elige Privado en Editar evento. El enlace de Compartir seguirá activo hasta que lo desactives."
             : "Solo quienes tengan el enlace podrán ver participantes, premios y resultados en vivo sin iniciar sesión. Solo tú puedes hacer cambios."}
         </p>
         {error && <p role="alert">{error}</p>}
@@ -103,7 +104,7 @@ export function Share({
                 <p>
                   Este enlace dejará de funcionar.{" "}
                   {listed
-                    ? "El evento seguirá visible en Explorar."
+                    ? "El evento seguirá visible en la lista de eventos."
                     : "Si vuelves a compartirlo, el enlace será distinto."}
                 </p>
                 <div className="spread">

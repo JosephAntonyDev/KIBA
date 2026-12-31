@@ -1,0 +1,23 @@
+.movement {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.movement svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 3;
+}
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.streak svg {
+  width: auto;
+  height: 8px;
+}

@@ -6,11 +6,13 @@ export function Roster({
   initial,
   names,
   edit,
+  onClan,
 }: {
   clans: Clan[];
   initial?: string;
   names: string;
   edit: (v: string) => void;
+  onClan?: (id: string) => void;
 }) {
   const [id, choose] = useState(initial ?? "");
   const clan = clans.find((c) => c.id === id);
@@ -34,6 +36,7 @@ export function Roster({
           onChange={(e) => {
             const next = clans.find((c) => c.id === e.target.value);
             choose(e.target.value);
+            onClan?.(e.target.value);
             const manual = players.filter((n) => !clan?.members.includes(n));
             edit(
               [...new Set([...(next?.members ?? []), ...manual])].join("\n"),
@@ -67,17 +70,17 @@ export function Roster({
             ))}
           </div>
           <small>
-            Los cambios solo afectan a este evento. Puedes editar la lista o
-            añadir invitados abajo.
+            Los cambios solo afectan a este evento. Abajo puedes agregar
+            invitados.
           </small>
         </div>
       )}
       <label>
-        Participantes ({players.length}/50)
+        Participantes ({players.length} de 50)
         <textarea
           required
           rows={5}
-          placeholder="Uno por línea o separados por comas, en orden de inscripción."
+          placeholder="Uno por línea o separados por comas, en orden de inscripción"
           value={names}
           onChange={(e) => edit(e.target.value)}
         />

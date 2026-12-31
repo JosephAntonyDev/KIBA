@@ -1,85 +1,72 @@
-import { EmptyState } from "../shared/EmptyState";
-import { Action } from "../shared/Action";
-import { coverUrl } from "./manage";
 import { useState } from "react";
 import {
-  Star,
   ArrowRight,
-  ChevronDown,
-  Search,
-  Users,
-  GitFork,
-  ChartNoAxesColumn,
   Gift,
-  Trophy,
-  ArrowUpRight,
   LayoutGrid,
   List,
+  Plus,
+  Search,
+  Trophy,
 } from "lucide-react";
-import { formats, type Competition } from "./model";
-import { Status, Type, Meta, status } from "../shared/ui";
+import { EventRow } from "../landing/EventRow";
+import type { Listing } from "../landing/directory";
+import { raffleOf, splits } from "../raffle/application";
+import { Action } from "../shared/Action";
+import { EmptyState } from "../shared/EmptyState";
+import { Meta, Status, complete, status } from "../shared/ui";
+import { coverUrl } from "./manage";
+import type { Competition } from "./model";
+import "./home.css";
+
+const states = ["Todos los estados", "En curso", "Pendiente", "Finalizado"];
+const titles: Record<string, string> = {
+  inicio: "Mis eventos",
+  torneos: "Mis torneos",
+  sorteos: "Mis sorteos",
+};
+/** Un evento propio con la misma forma que los públicos. */
+function toListing(e: Competition): Listing {
+  const done = complete(e);
+  return {
+    id: e.id,
+    title: e.title,
+    game: e.game,
+    cover: e.cover,
+    format: e.format,
+    playerCount: e.players.length,
+    status: status(e),
+    startsAt: e.startsAt ?? undefined,
+    ...(e.format === "wheel" && { mode: raffleOf(e).mode }),
+    ...(done && {
+      finishedAt: e.awards.at(-1)?.at,
+      champion: splits(e) ? undefined : e.awards[0]?.name,
+    }),
+  };
+}
 function Featured({ event: e }: { event: Competition }) {
   return (
-    <section
-      className="hero"
-      style={{
-        backgroundImage:
-          "linear-gradient(90deg,#08090be6,transparent 90%),url(" +
-          coverUrl(e.cover) +
-          ")",
-      }}
-    >
-      <div className="line">
-        <b>
-          <Star fill="currentColor" />
-          Destacado
-        </b>
+    <section className="featured" aria-label="Tu evento pendiente">
+      <div>
         <Status event={e} />
+        <h2>{e.title}</h2>
+        <Meta event={e} />
+        <Action href={"#evento/" + e.id}>
+          {e.format === "wheel" ? "Abrir sorteo" : "Abrir torneo"}
+          <ArrowRight />
+        </Action>
       </div>
-      <h1>{e.title}</h1>
-      <Meta event={e} />
-      <Action href={"#evento/" + e.id}>
-        {e.format === "wheel" ? "Ver sorteo" : "Ver torneo"} <ArrowRight />
-      </Action>
+      <img src={coverUrl(e.cover)} alt="" />
     </section>
   );
 }
-function Card({ event: e }: { event: Competition }) {
-  const wheel = e.format === "wheel";
+function Tile({ event: e }: { event: Competition }) {
   return (
-    <a href={"#evento/" + e.id} className="card">
-      <div
-        className="art"
-        style={{ backgroundImage: "url(" + coverUrl(e.cover) + ")" }}
-      >
-        <Type event={e} />
-      </div>
-      <div className="info">
-        <div className="line">
-          <small>{e.game}</small>
-          <Status event={e} />
-        </div>
+    <a href={"#evento/" + e.id} className="tile">
+      <img src={coverUrl(e.cover)} alt="" loading="lazy" decoding="async" />
+      <div>
         <h3>{e.title}</h3>
-        <div className="facts">
-          <span>
-            <Users />
-            {e.players.length}
-          </span>
-          <span>
-            {wheel ? (
-              <Gift />
-            ) : e.format === "cup" ? (
-              <GitFork />
-            ) : (
-              <ChartNoAxesColumn />
-            )}
-            {wheel
-              ? e.prizes.length +
-                (e.prizes.length === 1 ? " ganador" : " ganadores")
-              : formats[e.format]}
-          </span>
-          <ArrowUpRight />
-        </div>
+        <small>{e.game}</small>
+        <Status event={e} />
       </div>
     </a>
   );
@@ -92,88 +79,112 @@ export function Home({
   page: string;
 }) {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("Todos los estados");
-  const [list, setList] = useState(false);
+  const [filter, setFilter] = useState(states[0]);
+  const [grid, setGrid] = useState(false);
   const home = page === "inicio";
-  const featured =
-    events.length > 1
-      ? events.find((e) => status(e) !== "Finalizado")
-      : undefined;
   const normalize = (s: string) =>
     s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
-  const filtering = !!query.trim() || filter !== "Todos los estados";
-  if (home && !events.length)
-    return (
-      <section className="hero">
-        <h1>Tu primera competencia</h1>
-        <p style={{ color: "white" }}>Invita a tu clan a un torneo o sorteo.</p>
-        <Action href="#crear">
-          Crear evento <ArrowRight />
-        </Action>
-      </section>
-    );
-  const visible = events
-    .filter((e) =>
-      home
-        ? filtering || e !== featured
-        : (e.format === "wheel") === (page === "sorteos"),
-    )
-    .filter(
-      (e) =>
-        [e.title, e.game].some((s) =>
-          normalize(s).includes(normalize(query)),
-        ) &&
-        (filter === "Todos los estados" || status(e) === filter),
-    );
+  const filtering = !!query.trim() || filter !== states[0];
+  const own = events.filter(
+    (e) => home || (e.format === "wheel") === (page === "sorteos"),
+  );
+  const featured =
+    home && !filtering && own.length > 1
+      ? own.find((e) => !complete(e))
+      : undefined;
+  const visible = own.filter(
+    (e) =>
+      e !== featured &&
+      [e.title, e.game].some((s) => normalize(s).includes(normalize(query))) &&
+      (filter === states[0] || status(e) === filter),
+  );
   return (
-    <>
-      {home && featured && <Featured event={featured} />}
-      <div className="toolbar">
-        <h2>{home ? "Mis eventos" : page}</h2>
-        <label className="search">
-          <Search />
-          <input
-            aria-label="Buscar eventos"
-            type="search"
-            placeholder="Buscar evento..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
-        <label className="filter">
+    <main className="wrap myEvents">
+      <div className="spread">
+        <h1>{titles[page]}</h1>
+        <Action href="#crear">
+          <Plus />
+          Crear evento
+        </Action>
+      </div>
+      {featured && <Featured event={featured} />}
+      {own.length > 0 && (
+        <div className="toolbar">
+          <label className="gameSearch">
+            <Search />
+            <input
+              aria-label="Buscar en mis eventos"
+              type="search"
+              placeholder="Buscar evento"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
           <select
             aria-label="Filtrar por estado"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
           >
-            {["Todos los estados", "En curso", "Pendiente", "Finalizado"].map(
-              (x) => (
-                <option key={x}>{x}</option>
-              ),
-            )}
+            {states.map((x) => (
+              <option key={x}>{x}</option>
+            ))}
           </select>
-          <ChevronDown />
-        </label>
-        <div className="toggle">
-          {[LayoutGrid, List].map((Icon, i) => (
-            <button
-              key={i}
-              aria-label={i ? "Lista" : "Cuadrícula"}
-              aria-pressed={list === !!i}
-              onClick={() => setList(!!i)}
-            >
-              <Icon />
-            </button>
+          <div className="toggle" role="group" aria-label="Vista">
+            {[List, LayoutGrid].map((Icon, i) => (
+              <button
+                key={i}
+                aria-label={i ? "Portadas" : "Lista"}
+                aria-pressed={grid === !!i}
+                onClick={() => setGrid(!!i)}
+              >
+                <Icon />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {grid ? (
+        <div className="tiles">
+          {visible.map((e) => (
+            <Tile key={e.id} event={e} />
           ))}
         </div>
-      </div>
-      <div className={list ? "grid list" : "grid"}>
-        {visible.map((e) => (
-          <Card key={e.id} event={e} />
-        ))}
-      </div>
-      {!visible.length &&
-        (filtering ? (
+      ) : (
+        <div className="eventList">
+          {visible.map((e) => (
+            <EventRow
+              key={e.id}
+              item={toListing(e)}
+              href={"#evento/" + e.id}
+              showClan={false}
+            />
+          ))}
+        </div>
+      )}
+      {!own.length ? (
+        <EmptyState
+          icon={page === "sorteos" ? Gift : Trophy}
+          title={
+            page === "sorteos"
+              ? "Aún no has creado sorteos"
+              : page === "torneos"
+                ? "Aún no has creado torneos"
+                : "Tu primer evento empieza aquí"
+          }
+          description={
+            page === "sorteos"
+              ? "Reparte premios o arma equipos entre los integrantes de tu clan."
+              : "Elige un juego, agrega a tu gente y comparte el enlace para que lo sigan en vivo."
+          }
+        >
+          <Action href="#crear" variant="secondary">
+            <Plus />
+            Crear evento
+          </Action>
+        </EmptyState>
+      ) : (
+        !visible.length &&
+        filtering && (
           <EmptyState
             icon={Search}
             title="Sin coincidencias"
@@ -182,27 +193,14 @@ export function Home({
             <button
               onClick={() => {
                 setQuery("");
-                setFilter("Todos los estados");
+                setFilter(states[0]);
               }}
             >
-              Limpiar filtros
+              Quitar filtros
             </button>
           </EmptyState>
-        ) : (
-          <EmptyState
-            icon={page === "sorteos" ? Gift : Trophy}
-            title={
-              page === "sorteos"
-                ? "Aún no has creado sorteos"
-                : "Aún no has creado torneos"
-            }
-            description={
-              page === "sorteos"
-                ? "Crea un sorteo para repartir premios entre los integrantes de tu clan."
-                : "Crea tu primer torneo para organizar los duelos de tu clan."
-            }
-          />
-        ))}
-    </>
+        )
+      )}
+    </main>
   );
 }

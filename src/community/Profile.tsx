@@ -1,26 +1,15 @@
-import { EmptyState } from "../shared/EmptyState";
-import { UsernameField } from "./Username";
-import { ArtGallery } from "../shared/ArtGallery";
-import { portraitGroups } from "../shared/artwork";
-import { portraits, covers, preset } from "../shared/artwork";
-import { CoverPicker } from "../events/CoverPicker";
-import { ZoomImage } from "../shared/ZoomImage";
-import { Action } from "../shared/Action";
-import { coverUrl } from "../events/manage";
 import { useState } from "react";
-import {
-  Plus,
-  Settings,
-  ChevronRight,
-  Pencil,
-  Star,
-  Users,
-  History,
-} from "lucide-react";
-import { games } from "../games/library";
+import { History, Pencil, Settings, Shield, Star } from "lucide-react";
+import { CoverPicker } from "../events/CoverPicker";
+import { coverUrl } from "../events/manage";
 import type { Competition } from "../events/model";
-import { Status } from "../shared/ui";
+import { Action } from "../shared/Action";
+import { ArtGallery } from "../shared/ArtGallery";
+import { covers, portraitGroups, portraits, preset } from "../shared/artwork";
+import { ZoomImage } from "../shared/ZoomImage";
 import type { Account } from "./account";
+import { UsernameField } from "./Username";
+import "./community.css";
 
 export function Profile({
   user,
@@ -29,11 +18,10 @@ export function Profile({
 }: Account & { events: Competition[] }) {
   const [editing, set] = useState(false);
   const [avatar, pick] = useState(user.avatar);
-  const saved = games.filter((g) => user.favorites.includes(g.id));
   return (
-    <>
-      <h2>Mi perfil</h2>
-      <section className="panel identity">
+    <main className="wrap narrow">
+      <h1 className="visuallyHidden">Mi perfil</h1>
+      <section className="identity">
         <ZoomImage
           className="profileBanner"
           src={coverUrl(user.banner ?? "ronin")}
@@ -48,7 +36,7 @@ export function Profile({
               title={"Foto de perfil de " + user.alias}
             />
             <div>
-              <h3>{user.alias}</h3>
+              <h2>{user.alias}</h2>
               <small className="username">@{user.username}</small>
               <p>{user.bio}</p>
             </div>
@@ -111,7 +99,7 @@ export function Profile({
           </label>
           <fieldset className="avatarPicker">
             <legend>
-              Foto de perfil <span>· {portraits[avatar]}</span>
+              Foto de perfil: <span>{portraits[avatar]}</span>
             </legend>
             <ArtGallery
               kind="portrait"
@@ -128,52 +116,26 @@ export function Profile({
           <Action>Guardar cambios</Action>
         </form>
       )}
-      <div className="shortcuts">
+      <nav className="shortcuts" aria-label="Lo mío">
         {(
           [
-            ["clanes", "Mis clanes", Users, user.clans.length],
-            ["juegos/favoritos", "Favoritos", Star, saved.length],
+            ["clanes", "Mis clanes", Shield, user.clans.length],
             [
-              "historial",
-              "Resultados",
-              History,
-              events.reduce((n, e) => n + e.awards.length, 0),
+              "juegos/favoritos",
+              "Juegos favoritos",
+              Star,
+              user.favorites.length,
             ],
+            ["inicio", "Mis eventos", History, events.length],
           ] as const
         ).map(([path, title, Icon, total]) => (
           <a key={path} href={"#" + path}>
             <Icon />
-            <strong>{total}</strong>
             {title}
+            <strong>{total}</strong>
           </a>
         ))}
-      </div>
-      <section className="panel myEvents">
-        <div className="spread">
-          <h3>Mis eventos</h3>
-          <Action href="#crear">
-            <Plus /> Crear
-          </Action>
-        </div>
-        {!events.length && (
-          <EmptyState
-            icon={History}
-            title="Aún no has creado eventos"
-            description="Aquí aparecerán tus torneos y sorteos."
-          />
-        )}
-        {events.map((e) => (
-          <a key={e.id} href={"#evento/" + e.id}>
-            <img src={coverUrl(e.cover)} alt="" />
-            <div>
-              <strong>{e.title}</strong>
-              <small>{e.game}</small>
-            </div>
-            <Status event={e} />
-            <ChevronRight />
-          </a>
-        ))}
-      </section>
-    </>
+      </nav>
+    </main>
   );
 }

@@ -1,0 +1,129 @@
+.eventList {
+  display: grid;
+  gap: 8px;
+}
+.eventRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 190px 190px;
+  align-items: center;
+  gap: 24px;
+  min-height: 92px;
+  padding-right: 20px;
+  background: var(--indigo);
+  transition: background-color 0.15s ease;
+}
+.eventRow:not(:has(.eventClan)) {
+  grid-template-columns: 200px minmax(0, 1fr) 190px;
+}
+.eventTarget {
+  position: absolute;
+  inset: 0;
+}
+.slice {
+  align-self: stretch;
+  position: relative;
+  overflow: hidden;
+  background: var(--raised);
+  /* El borde derecho muerde como el patrón. */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 11px) 25%,
+    100% 25%,
+    calc(100% - 11px) 50%,
+    100% 50%,
+    calc(100% - 11px) 75%,
+    100% 75%,
+    calc(100% - 11px) 100%,
+    0 100%
+  );
+}
+.slice img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+}
+.eventInfo {
+  display: grid;
+  gap: 8px;
+  padding-block: 14px;
+}
+.eventState {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.eventState span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.eventState svg {
+  width: 15px;
+  height: 15px;
+}
+.eventClan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  min-height: 48px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.eventClan > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .eventRow:hover {
+    background: var(--raised);
+  }
+  .eventClan:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (max-width: 960px) {
+  .eventRow,
+  .eventRow:not(:has(.eventClan)) {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 0 18px;
+    align-content: center;
+    padding: 0 16px 0 0;
+  }
+  .slice {
+    grid-row: 1 / span 3;
+  }
+  .eventInfo {
+    padding: 14px 0 8px;
+  }
+  .eventState {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-bottom: 14px;
+  }
+  .eventState:has(+ .eventClan) {
+    padding-bottom: 2px;
+  }
+  .eventClan {
+    grid-column: 2;
+  }
+}
+@media (max-width: 420px) {
+  .eventRow,
+  .eventRow:not(:has(.eventClan)) {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 0 14px;
+  }
+}

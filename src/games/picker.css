@@ -1,0 +1,60 @@
+.gameSearch,
+form .gameSearch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.gameSearch svg {
+  position: absolute;
+  left: 14px;
+  color: var(--ash);
+  pointer-events: none;
+}
+.gameSearch input {
+  width: 100%;
+  padding-left: 42px;
+  font-size: 16px;
+}
+.picker {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.picker button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.picker > button {
+  padding: 6px 12px;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  font-weight: 400;
+  font-size: 16px;
+}
+.picker button svg {
+  margin-left: auto;
+}
+.picker img {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+}
+.picker .gameSearch {
+  margin: 16px 0;
+}
+.picker .spread button {
+  justify-content: center;
+}
+.choices {
+  overflow-y: auto;
+  max-height: 52dvh;
+}
+.choices button {
+  width: 100%;
+  gap: 14px;
+  min-height: 50px;
+  background: transparent;
+}

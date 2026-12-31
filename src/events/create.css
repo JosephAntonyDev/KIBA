@@ -1,72 +1,75 @@
+.eventForm {
+  max-width: 860px;
+  margin-top: 0;
+}
+.eventForm .back {
+  margin-bottom: 0;
+}
+.eventForm > .action:not(.back) {
+  min-height: 54px;
+}
 .places {
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
+  display: grid;
+  gap: 12px;
 }
 .places label {
-  grid-template-columns: minmax(82px, auto) 1fr;
+  grid-template-columns: minmax(110px, auto) minmax(0, 1fr);
   align-items: center;
 }
-.places label:first-child select {
-  justify-self: end;
-  width: 86px;
+@media (max-width: 420px) {
+  .places label:not(:first-of-type) {
+    grid-template-columns: minmax(64px, auto) minmax(0, 1fr);
+  }
+  .places label:not(:first-of-type) input {
+    padding-inline: 11px;
+  }
 }
-.roster div {
+.places label:first-of-type select {
+  justify-self: end;
+  width: 92px;
+}
+.eventForm h2 {
+  font-size: 28px;
+}
+.roster > div {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   margin: 12px 0;
 }
-.roster div button {
-  border-radius: 24px;
-  min-height: 42px;
-  padding: 8px 13px;
+.roster > div button {
+  min-height: 44px;
+  font-weight: 550;
 }
-.roster div button[aria-pressed="true"] {
-  background: #41251e;
-  border-color: #ae4e28;
-  color: #ffb58a;
-}
-form.panel {
-  grid-template-columns: minmax(0, 1fr);
+.eventAdmin {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 240px), max-content)
+  );
+  max-width: 860px;
   margin-inline: auto;
-  gap: 20px;
 }
-main.wrap:has(> form.panel) {
-  max-width: 830px;
+.eventAdmin h2 {
+  grid-column: 1/-1;
+  font-size: 28px;
 }
-form.panel input,
-form.panel textarea,
-form.panel select {
-  font-size: 16px;
+.covers legend,
+.avatarPicker legend {
+  margin-bottom: 10px;
 }
-.formats button {
-  min-height: 56px;
+.covers legend span,
+.avatarPicker legend span {
+  font-weight: 400;
+  color: var(--ash);
 }
-@media (max-width: 600px) {
-  .formats {
-    gap: 8px;
-  }
-  .formats button {
-    flex-direction: column;
-    min-width: 0;
-    padding: 12px 3px;
-    gap: 7px;
-    font-size: 13px;
-    overflow-wrap: normal;
-  }
-  .formats button svg {
-    width: 22px;
-    height: 22px;
-  }
-  .pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  form.panel button.primary {
-    width: 100%;
-  }
+.covers .sample {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3;
+  object-fit: cover;
+  object-position: 62% center;
 }
-@media (max-width: 365px) {
-  .places label {
-    font-size: 13px;
-  }
+form.panel details .covers {
+  margin-top: 12px;
 }

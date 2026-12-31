@@ -1,4 +1,4 @@
-import { AtSign, ArrowRight, LogOut } from "lucide-react";
+import { AtSign, LogOut } from "lucide-react";
 import { Action } from "../shared/Action";
 import type { Account } from "./account";
 import "./username.css";
@@ -19,7 +19,7 @@ export function UsernameField({ initial }: { initial?: string }) {
           minLength={4}
           maxLength={20}
           pattern="[a-zA-Z0-9_]{4,20}"
-          placeholder="ej. akira_7"
+          placeholder="akira_7"
           title="De 4 a 20 letras A-Z, números o guiones bajos, sin espacios"
         />
       </span>
@@ -51,19 +51,17 @@ export function ChooseUsername({
         }}
       >
         <a href="#portada" className="brand">
-          <img src="/kiba.svg" alt="" />
+          <img src="/kiba.svg" alt="" width="43" height="40" />
           KIBA
         </a>
-        <h2>Elige tu usuario</h2>
+        <h1>Elige tu usuario</h1>
         <p>
-          Tu usuario es único en KIBA. Puedes cambiarlo después desde tu perfil.
+          Así te verán en tu clan y en los torneos. Puedes cambiarlo después
+          desde tu perfil.
         </p>
         <UsernameField />
         {error && <p role="alert">{error}</p>}
-        <Action disabled={busy}>
-          {busy ? "Guardando…" : "Continuar"}
-          <ArrowRight />
-        </Action>
+        <Action disabled={busy}>{busy ? "Guardando…" : "Continuar"}</Action>
         <button type="button" disabled={busy} onClick={logout}>
           <LogOut />
           Cerrar sesión

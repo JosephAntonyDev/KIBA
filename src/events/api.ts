@@ -1,17 +1,22 @@
-import { pages, type Http } from "../shared/http";
+import { once, pages, type Http } from "../shared/http";
 import type { Events } from "./repository";
 import type { Competition } from "./model";
 
 export function eventApi(http: Http): Events {
   return {
     list: () => pages<Competition>(http, "/events"),
-    create: ({ clan, ...draft }) => http("/events", "POST", draft),
+    create: ({ clan, ...draft }) =>
+      once("create" + JSON.stringify(draft), (key) =>
+        http("/events", "POST", draft, key),
+      ),
+    draws: (id) => http("/events/" + id + "/draws"),
     remove: (id, revision) => http("/events/" + id, "DELETE", { revision }),
     change(id, revision, command) {
       const url = "/events/" + id;
       switch (command.kind) {
         case "edit": {
-          const { title, prizes, game, cover, visibility, plan } = command.event;
+          const { title, prizes, game, cover, visibility, plan, startsAt } =
+            command.event;
           return http(url, "PUT", {
             title,
             prizes,
@@ -19,6 +24,8 @@ export function eventApi(http: Http): Events {
             cover,
             visibility,
             plan,
+            startsAt,
+            raffle: command.raffle,
             revision,
           });
         }
@@ -37,6 +44,19 @@ export function eventApi(http: Http): Events {
             matchId: command.matchId,
             winner: command.winner,
           });
+        case "draw":
+          return once("draw" + id + revision, (key) =>
+            http(url + "/draw", "POST", { revision }, key),
+          );
+        case "redraw":
+          return once("redraw" + id + revision, (key) =>
+            http(
+              url + "/redraw",
+              "POST",
+              { revision, place: command.place, reason: command.reason },
+              key,
+            ),
+          );
         default:
           return http(url + "/" + command.kind, "POST", { revision });
       }

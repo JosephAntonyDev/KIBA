@@ -1,5 +1,5 @@
 import type { Snapshot } from "../shared/snapshot";
-import { pages, type Http } from "../shared/http";
+import { once, pages, type Http } from "../shared/http";
 import type { Community, Settings } from "./repository";
 import type { Clan } from "./account";
 type Remote = Omit<Settings, "alias" | "banner"> & {
@@ -36,6 +36,8 @@ export function communityApi(http: Http): Community {
     saveClan: ({ id, ...fields }, revision) =>
       revision
         ? http("/clans/" + id, "PUT", { ...fields, revision })
-        : http("/clans", "POST", fields),
+        : once("clan" + JSON.stringify(fields), (key) =>
+            http("/clans", "POST", fields, key),
+          ),
   };
 }

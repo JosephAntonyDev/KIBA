@@ -1,15 +1,15 @@
 import {
-  Clock3,
-  Radio,
   CircleCheck,
-  Gift,
-  Trophy,
-  Users,
+  Clock3,
   Gamepad2,
   Globe2,
   LockKeyhole,
+  Radio,
+  Users,
 } from "lucide-react";
 import { formats, type Competition } from "../events/model";
+import { gameFor } from "../games/library";
+import { modes, raffleOf } from "../raffle/application";
 export { Back } from "./Action";
 export function complete(e: Competition) {
   return e.format === "wheel"
@@ -23,37 +23,15 @@ export function status(e: Competition) {
       ? "En curso"
       : "Pendiente";
 }
+const icons = { Finalizado: CircleCheck, Pendiente: Clock3, "En curso": Radio };
+const tones = { Finalizado: "done", Pendiente: "pending", "En curso": "" };
 export function Status({ event: e }: { event: Competition }) {
+  const state = status(e);
+  const Icon = icons[state];
   return (
-    <span
-      className={
-        "status " +
-        (complete(e) ? "done" : status(e) === "Pendiente" ? "pending" : "")
-      }
-    >
-      {complete(e) ? (
-        <CircleCheck />
-      ) : status(e) === "Pendiente" ? (
-        <Clock3 />
-      ) : (
-        <Radio />
-      )}
-      {status(e)}
-    </span>
-  );
-}
-export function Type({ event: e }: { event: Competition }) {
-  return (
-    <span className={e.format === "wheel" ? "type giveaway" : "type"}>
-      {e.format === "wheel" ? (
-        <>
-          <Gift /> Sorteo
-        </>
-      ) : (
-        <>
-          <Trophy /> Torneo
-        </>
-      )}
+    <span className={"status " + tones[state]}>
+      <Icon />
+      {state}
     </span>
   );
 }
@@ -64,11 +42,12 @@ export function Meta({
   event: Competition;
   hideCount?: boolean;
 }) {
+  const shared = e.visibility === "public";
   return (
     <div className="meta">
       <span>
         <Gamepad2 />
-        {e.game}
+        {gameFor(e.game)?.name ?? e.game}
       </span>
       {!hideCount && (
         <span>
@@ -76,21 +55,16 @@ export function Meta({
           {e.players.length} participantes
         </span>
       )}
-      <span>{formats[e.format]}</span>
+      <span>
+        {e.format === "wheel"
+          ? modes[raffleOf(e).mode].name
+          : formats[e.format]}
+      </span>
       {e.clan && <span>{e.clan}</span>}
       {e.owned && hideCount && (
         <span>
-          {e.visibility === "public" ? (
-            <>
-              <Globe2 />
-              Público
-            </>
-          ) : (
-            <>
-              <LockKeyhole />
-              Privado
-            </>
-          )}
+          {shared ? <Globe2 /> : <LockKeyhole />}
+          {shared ? "Público" : "Privado"}
         </span>
       )}
     </div>

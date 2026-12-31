@@ -1,7 +1,11 @@
-import { useEffect, useState, type ReactNode } from "react";
-import type { Identity, Session } from "./ports";
-import { Access } from "./Access";
+import { useEffect, type ReactNode } from "react";
 import { Action } from "../shared/Action";
+import { useSession, type Loaded, type Stores } from "../app/session";
+import { ChooseUsername } from "../community/Username";
+import type { Session } from "./ports";
+import { identity } from "./identity";
+import { Access } from "./Access";
+
 export function Loading({
   error,
   logout,
@@ -11,33 +15,51 @@ export function Loading({
 }) {
   return (
     <main className="syncState">
-      <img src="/kiba.svg" alt="KIBA" />
       {error ? (
         <>
+          <img src="/kiba.svg" alt="KIBA" width="64" />
           <p role="alert">{error}</p>
           <Action onClick={() => location.reload()}>Reintentar</Action>
-          <Action variant="secondary" onClick={logout}>
-            Cerrar sesión
-          </Action>
+          {logout && (
+            <Action variant="secondary" onClick={logout}>
+              Cerrar sesión
+            </Action>
+          )}
         </>
       ) : (
-        <p role="status">Cargando tu arena…</p>
+        <>
+          <span className="jaw" aria-hidden="true" />
+          <p role="status">Cargando tu arena…</p>
+        </>
       )}
     </main>
   );
 }
+export type Member = { session: Session; stores: Stores; account: Loaded };
+/** Páginas personales: piden sesión, cuenta cargada y nombre de usuario. */
 export function Gate({
-  identity,
   children,
 }: {
-  identity: Identity;
-  children: (s: Session) => ReactNode;
+  children: (member: Member) => ReactNode;
 }) {
-  const [session, set] = useState<Session | null>();
+  const { session, stores, account, workspace, error, logout } = useSession();
   useEffect(() => {
     window.scrollTo(0, 0);
-    return identity.observe(set);
-  }, [identity]);
-  if (session === undefined) return <Loading />;
-  return session ? children(session) : <Access identity={identity} />;
+  }, [session]);
+  if (session === null) return <Access identity={identity} />;
+  if (!session || !stores || !account)
+    return (
+      <Loading error={workspace.error} logout={session ? logout : undefined} />
+    );
+  if (!account.user.username)
+    return (
+      <ChooseUsername
+        user={account.user}
+        update={account.update}
+        logout={logout}
+        busy={account.busy}
+        error={error}
+      />
+    );
+  return children({ session, stores, account });
 }

@@ -4,6 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "vite --port 5196",
+    "dev:local": "vite --port 5197 --mode invitado",
     "build": "tsc && vite build",
     "test": "tsx --test tests/*.test.ts"
   },

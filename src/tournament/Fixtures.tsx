@@ -30,19 +30,21 @@ export function Fixtures({ league, event: e, match }: Props) {
       <div className="spread">
         <h3>{done ? "Liga completada" : "Duelos de liga"}</h3>
         <b>
-          {played} / {games.length}
+          {played} de {games.length}
         </b>
       </div>
       <progress aria-label="Duelos jugados" value={played} max={games.length} />
       <small>
-        +3 por victoria ·{" "}
-        {target ? "Meta de " + target + " pts" : "Mayor puntaje"}
-        {e.format === "mixed" && " · Pasan " + e.qualifiers}
+        Cada victoria vale 3 puntos.{" "}
+        {target
+          ? "La meta es llegar a " + target + "."
+          : "Gana quien sume más."}
+        {e.format === "mixed" && " Pasan " + e.qualifiers + "."}
         {!done &&
           e.plan &&
-          " · ≈ " +
+          " Faltan unas " +
             duration((games.length - played) * e.plan.minutes) +
-            " de liga en serie"}
+            " si se juegan uno tras otro."}
       </small>
       {leader && (
         <strong className="secured">
@@ -64,8 +66,8 @@ export function Fixtures({ league, event: e, match }: Props) {
         >
           {days.map((list, i) => (
             <option key={i} value={i}>
-              Jornada {i + 1} de {days.length}{" "}
-              {list.every((g) => g.winner) ? "✓" : ""}
+              Jornada {i + 1}
+              {list.every((g) => g.winner) ? ", completa" : ""}
             </option>
           ))}
         </select>
@@ -79,7 +81,8 @@ export function Fixtures({ league, event: e, match }: Props) {
       </div>
       {idle.length > 0 && (
         <small>
-          {idle.length === 1 ? "Descansa" : "Descansan"} · {idle.join(", ")}
+          {idle.length === 1 ? "Descansa " : "Descansan "}
+          {idle.join(", ")}
         </small>
       )}
       {index !== active && !done && (
@@ -91,7 +94,7 @@ export function Fixtures({ league, event: e, match }: Props) {
         {day.map((g, i) => (
           <div key={g.id}>
             <small>
-              Duelo {i + 1} · {g.winner ? "Finalizado" : "Pendiente"}
+              Duelo {i + 1}, {g.winner ? "finalizado" : "pendiente"}
             </small>
             {match(g)}
           </div>

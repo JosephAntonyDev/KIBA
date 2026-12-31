@@ -1,19 +1,18 @@
 import { Globe2, LockKeyhole } from "lucide-react";
 import type { Competition } from "./model";
-import "./visibility.css";
 
 const choices = [
   {
     value: "private",
     label: "Privado",
     Icon: LockKeyhole,
-    hint: "Solo se puede ver con el enlace que generes en Compartir.",
+    hint: "Solo lo ve quien tenga el enlace que generes en Compartir. No suma al ranking.",
   },
   {
     value: "public",
     label: "Público",
     Icon: Globe2,
-    hint: "Aparece en Explorar. Cualquiera puede ver los participantes, premios y resultados. Si pertenece a un clan, también se verá su perfil con todos sus integrantes.",
+    hint: "Aparece en Eventos y suma al ranking del clan. Cualquiera puede ver participantes, premios y resultados, además de la página del clan con sus integrantes.",
   },
 ] as const;
 
@@ -30,22 +29,20 @@ export function Visibility({
 }) {
   return (
     <fieldset className="visibility">
-      <legend>Visibilidad del evento</legend>
-      <div>
-        {choices.map(({ value, label, Icon, hint }) => (
-          <label key={value}>
-            <Icon />
-            <strong>{label}</strong>
-            <input
-              type="radio"
-              name="visibility"
-              value={value}
-              defaultChecked={initial === value}
-            />
-            <small>{hint}</small>
-          </label>
-        ))}
-      </div>
+      <legend>Quién puede verlo</legend>
+      {choices.map(({ value, label, Icon, hint }) => (
+        <label key={value}>
+          <input
+            type="radio"
+            name="visibility"
+            value={value}
+            defaultChecked={initial === value}
+          />
+          <Icon />
+          <strong>{label}</strong>
+          <small>{hint}</small>
+        </label>
+      ))}
     </fieldset>
   );
 }

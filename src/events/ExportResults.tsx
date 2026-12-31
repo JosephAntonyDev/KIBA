@@ -4,20 +4,21 @@ import { useContext, useEffect, useState } from "react";
 import { ImageIcon, Download, Share2 } from "lucide-react";
 import { Action } from "../shared/Action";
 import type { Competition } from "./model";
-import { perPage, poster } from "./poster";
+import { perPage, poster, posterItems } from "./poster";
 export function ExportResults({ event: e }: { event: Competition }) {
   const [open, show] = useState(false);
   const [page, choose] = useState(0);
   return (
     <div className="export">
       <Action
+        variant="secondary"
         onClick={() => {
           choose(0);
           show(true);
         }}
       >
         <ImageIcon />
-        Vista previa de resultados
+        Crear imagen
       </Action>
       {open && (
         <PosterPreview
@@ -44,7 +45,8 @@ function PosterPreview({
   const clan = useContext(EventClan);
   const [output, set] = useState<{ url: string; file: File }>();
   const [error, warn] = useState("");
-  const pages = Math.ceil(e.awards.length / perPage);
+  const total = posterItems(e).length;
+  const pages = Math.ceil(total / perPage);
   useEffect(() => {
     let live = true,
       url = "";
@@ -94,8 +96,8 @@ function PosterPreview({
         >
           {Array.from({ length: pages }, (_, i) => (
             <option key={i} value={i}>
-              {i + 1} de {pages} · Lugares {i * perPage + 1}–
-              {Math.min(e.awards.length, (i + 1) * perPage)}
+              Imagen {i + 1} de {pages}, lugares {i * perPage + 1} a{" "}
+              {Math.min(total, (i + 1) * perPage)}
             </option>
           ))}
         </select>

@@ -31,7 +31,7 @@ export function ArtGallery({ label, kind, groups, value, pick }: Props) {
   return (
     <div className={"artGallery " + kind}>
       <select
-        aria-label={"Categoría · " + label}
+        aria-label={"Categoría: " + label}
         value={category}
         onChange={(ev) => {
           change(ev.target.value);

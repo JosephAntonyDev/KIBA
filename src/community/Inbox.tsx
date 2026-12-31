@@ -1,6 +1,6 @@
 import { useInbox } from "./Notifications";
 import { Action } from "../shared/Action";
-import { coverUrl } from "../events/manage";
+import { Emblem } from "../brand/Emblem";
 export function Inbox({ compact = false }: { compact?: boolean }) {
   const { items, token, message, error, busy, respond, reload, loading } =
     useInbox();
@@ -42,7 +42,7 @@ export function Inbox({ compact = false }: { compact?: boolean }) {
       )}
       {items.map((item) => (
         <div key={item.token} className="line">
-          <img alt="" width="42" height="42" src={coverUrl(item.logo)} />
+          <Emblem name={item.name} logo={item.logo} size={42} />
           <strong>
             {compact && <small>Invitación al clan</small>}
             {item.name}

@@ -1,0 +1,513 @@
+/* Página del clan: su estandarte manda y el resto queda en calma. */
+.clanHero {
+  position: relative;
+  background: var(--ink);
+}
+.clanHero::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 16px;
+  background: var(--ink);
+  mask: var(--teeth) 50% 0/24px 16px repeat-x;
+}
+.clanHero > .wrap {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 56px;
+  min-height: 470px;
+  padding-right: min(36%, 440px);
+}
+.clanBanner {
+  z-index: 1;
+  height: 540px;
+  margin-bottom: -70px;
+}
+.clanCover {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(36%, 520px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% center;
+  clip-path: polygon(
+    26px 0,
+    100% 0,
+    100% 100%,
+    26px 100%,
+    0 90%,
+    26px 80%,
+    0 70%,
+    26px 60%,
+    0 50%,
+    26px 40%,
+    0 30%,
+    26px 20%,
+    0 10%
+  );
+}
+.clanTitle {
+  align-self: center;
+  padding-block: 40px;
+}
+.clanTitle h1 {
+  font-size: clamp(44px, 5.6vw, 84px);
+  line-height: 0.88;
+}
+.standing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin: 18px 0 26px;
+  font-weight: 600;
+}
+.standing strong {
+  color: var(--mustard);
+}
+.standing .up,
+.standing .new {
+  color: var(--moss);
+}
+.standing .down {
+  color: var(--coral);
+}
+.clanActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.clanActions .action {
+  min-height: 48px;
+}
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+.roleNote {
+  margin-top: 14px;
+}
+.clanSwitch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.clanSwitch a {
+  display: grid;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+.clanSwitch a[aria-current] {
+  border-color: var(--hemp);
+}
+.clanBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 64px;
+  padding-block: 112px 88px;
+}
+.clanBody h2 {
+  margin-bottom: 20px;
+}
+.notice {
+  max-width: none;
+  padding: 14px 18px;
+  background: var(--indigo);
+  color: var(--hemp);
+}
+.door {
+  margin-inline: -20px;
+  padding: 24px 20px 20px;
+  background: var(--indigo);
+}
+.door ul,
+.seats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.door li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding-block: 10px;
+}
+.door li > .blank {
+  width: 48px;
+  height: 48px;
+}
+.door p {
+  margin-bottom: 10px;
+  color: var(--moss);
+}
+.seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 6px 28px;
+}
+.seat {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+.seat strong {
+  overflow-wrap: anywhere;
+}
+.seat strong span {
+  font-weight: 400;
+  color: var(--ash);
+}
+.seat.self .avatar,
+.seat.self .initials {
+  outline: 3px solid var(--kaki);
+  outline-offset: 2px;
+}
+.seat > button {
+  width: 44px;
+  padding: 0;
+}
+.rank {
+  display: inline-grid;
+  justify-items: end;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ash);
+}
+.rank svg {
+  width: auto;
+  height: 9px;
+}
+.rank.leader {
+  color: var(--mustard);
+}
+.rank.captain {
+  color: var(--moss);
+}
+.initials {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+}
+.seatActions {
+  display: grid;
+  gap: 10px;
+}
+.seatActions > button {
+  justify-content: flex-start;
+  min-height: 50px;
+}
+.seatActions .removeSeat {
+  color: var(--coral);
+}
+.confirm {
+  width: min(92vw, 440px);
+}
+.confirm > p {
+  margin: 12px 0 20px;
+}
+.confirm .line {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.recordGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 64px;
+  align-items: start;
+}
+.recordGrid > :only-child {
+  grid-column: 1/-1;
+}
+.recordGrid dl {
+  display: grid;
+  margin: 0;
+}
+.recordGrid > dl:only-child {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0 40px;
+}
+.recordGrid dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.recordGrid dd {
+  margin: 0;
+  font: 800 38px/1 "Barlow Condensed";
+  font-variant-numeric: tabular-nums;
+}
+.positions {
+  margin: 0;
+}
+.plot {
+  position: relative;
+  height: 170px;
+  margin: 26px 10px 14px 38px;
+  touch-action: pan-y;
+}
+.plot svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plot path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.plot .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.plot .trail {
+  stroke: var(--kaki);
+  stroke-width: 2;
+}
+.plot .cursor {
+  stroke: var(--ash);
+  stroke-width: 1;
+}
+.plot .tick {
+  position: absolute;
+  right: 100%;
+  translate: -10px -50%;
+  font-size: 13px;
+  color: var(--ash);
+}
+.plot .dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  border: 2px solid var(--night);
+  border-radius: 50%;
+  background: var(--kaki);
+}
+.positions figcaption {
+  font-weight: 600;
+}
+.positions details {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* Mis clanes: estandartes en fila */
+.standards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 32px 24px;
+  margin: 40px 0 0;
+  padding: 13px 0 0;
+  list-style: none;
+  background: linear-gradient(var(--ink) 0 0) 0 0/100% 13px no-repeat;
+}
+.standards .cloth {
+  height: 330px;
+}
+.standards h2 {
+  margin: 4px 0 6px;
+  font-size: 27px;
+}
+.standards a {
+  display: block;
+  text-align: center;
+}
+.standards p {
+  font-size: 15px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .standards a:hover h2 {
+    text-decoration: underline;
+    text-decoration-color: var(--kaki);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+}
+
+/* Crear clan */
+.clanFormGrid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: start;
+  gap: 56px;
+}
+.clanFormGrid aside {
+  position: sticky;
+  top: 0;
+}
+.clanFormGrid .cloth {
+  height: min(560px, 66vh);
+}
+.clanFormGrid form.panel {
+  margin: 0;
+  width: 100%;
+}
+.clanFormGrid h1 {
+  font-size: clamp(38px, 4.4vw, 56px);
+}
+.previewFacts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 70px;
+}
+.previewFacts p {
+  font-size: 15px;
+}
+.logoChoice {
+  display: grid;
+  gap: 14px;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+@media (max-width: 1080px) {
+  .clanHero > .wrap {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    padding-right: 0;
+  }
+  .clanCover {
+    display: none;
+  }
+  .clanBanner {
+    height: 440px;
+  }
+  .clanHero > .wrap {
+    min-height: 380px;
+  }
+}
+@media (max-width: 760px) {
+  .clanHero > .wrap {
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 18px;
+    min-height: 0;
+  }
+  .clanBanner {
+    height: 280px;
+    margin-bottom: -34px;
+  }
+  .clanTitle {
+    align-self: start;
+    padding-block: 26px 20px;
+  }
+  .clanTitle h1 {
+    font-size: clamp(34px, 11vw, 58px);
+  }
+  .standing {
+    margin: 12px 0 18px;
+    gap: 2px 14px;
+    font-size: 15px;
+  }
+  .clanActions .action {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .clanBody {
+    gap: 48px;
+    padding-block: 70px 64px;
+  }
+  .recordGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .door {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .door li {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+  .door li > .action {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .door li > button:last-child:not(:nth-child(3)) {
+    grid-row: 2;
+  }
+  .standards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 10px;
+  }
+  .standards .cloth {
+    height: 250px;
+  }
+  .standards h2 {
+    font-size: 23px;
+  }
+  .clanFormGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  /* Con el teclado abierto, el estandarte sigue a la vista. */
+  .clanFormGrid aside {
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    background: var(--night);
+  }
+  .clanFormGrid .cloth {
+    height: 190px;
+  }
+  .previewFacts {
+    flex-wrap: wrap;
+  }
+  .previewFacts .emblem:nth-child(2) {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .clanHero > .wrap {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .clanBanner {
+    height: 228px;
+  }
+  .seat {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding-block: 10px;
+  }
+  .seat .avatar,
+  .seat .initials {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .seat .rank {
+    grid-column: 2;
+    grid-row: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+  }
+  .seat > button {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+  }
+}

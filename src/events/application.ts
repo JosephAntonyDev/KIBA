@@ -1,6 +1,7 @@
 import { covers, preset } from "../shared/artwork";
 import { opponentCount } from "../tournament/schedule";
 import { validNames } from "../community/account";
+import { modes } from "../raffle/application";
 import type { Competition } from "./model";
 export type Draft = { cover?: string } & Pick<
   Competition,
@@ -14,6 +15,8 @@ export type Draft = { cover?: string } & Pick<
   | "qualifiers"
   | "plan"
   | "prizes"
+  | "startsAt"
+  | "raffle"
 >;
 export function validate(d: Draft) {
   const { title, game, players, qualifiers, format, prizes } = d;
@@ -37,6 +40,19 @@ export function validate(d: Draft) {
     (["mixed", "cup"].includes(format) && prizes.length > 3)
   )
     return "Revisa el número de lugares.";
+  if (d.raffle) {
+    if (format !== "wheel")
+      return "Las opciones de sorteo no aplican a torneos.";
+    const drawn = "awards" in d && (d.awards as unknown[]).length > 0;
+    if (modes[d.raffle.mode].kind === "split" && !drawn) {
+      if (prizes.length < 2) return "Forma al menos dos equipos.";
+      if (!validNames(prizes))
+        return "Usa nombres de equipo distintos, de hasta 28 caracteres.";
+    }
+    const free = players.filter((n) => !d.raffle?.blocked?.includes(n)).length;
+    if (!drawn && free < (d.raffle.exclude === "none" ? 1 : prizes.length))
+      return "No alcanzan los participantes. Quita premios o permite a ganadores anteriores.";
+  }
 }
 export function defaultCover(format: Competition["format"]) {
   return format === "wheel" ? "gold" : format === "cup" ? "shadow" : "dragon";

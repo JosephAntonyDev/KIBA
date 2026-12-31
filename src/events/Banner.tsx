@@ -1,7 +1,11 @@
-import { Users, ChevronRight } from "lucide-react";
+import { CalendarDays, Users } from "lucide-react";
+import { Action } from "../shared/Action";
+import { dateTime, plural } from "../shared/dates";
 import { Meta, Status } from "../shared/ui";
 import { coverUrl } from "./manage";
 import type { Competition } from "./model";
+import "./home.css";
+
 export function Banner({
   event: e,
   participants,
@@ -10,24 +14,23 @@ export function Banner({
   participants: string;
 }) {
   return (
-    <section
-      className="eventBanner"
-      style={
-        {
-          "--event-cover": "url(" + coverUrl(e.cover) + ")",
-        } as React.CSSProperties
-      }
-    >
+    <section className="featured eventBanner">
       <div>
         <Status event={e} />
-        <h2>{e.title}</h2>
+        <h1>{e.title}</h1>
         <Meta event={e} hideCount />
+        {e.startsAt && (
+          <p className="eventDate">
+            <CalendarDays />
+            {dateTime(e.startsAt)}
+          </p>
+        )}
+        <Action href={participants} variant="secondary">
+          <Users />
+          {plural(e.players.length, "participante")}
+        </Action>
       </div>
-      <a href={participants}>
-        <Users />
-        {e.players.length} participantes
-        <ChevronRight />
-      </a>
+      <img src={coverUrl(e.cover)} alt="" />
     </section>
   );
 }

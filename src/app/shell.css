@@ -1,0 +1,314 @@
+.shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+/* El patrón solo respira detrás del encabezado de cada página. */
+.shell::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 402px;
+  background: #1a2140;
+  mask: var(--uroko) 50% 66px/96px 84px repeat;
+}
+.content {
+  flex: 1;
+}
+.skip {
+  position: absolute;
+  z-index: 30;
+  left: 16px;
+  top: -80px;
+  padding: 12px 18px;
+  background: var(--hemp);
+  color: var(--ink);
+  font-weight: 700;
+}
+.skip:focus {
+  top: 12px;
+}
+.topbar {
+  position: relative;
+  z-index: 5;
+  background: var(--ink);
+}
+.topbar::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 9px;
+  background: var(--ink);
+  mask: var(--teeth) 50% 0/14px 9px repeat-x;
+  pointer-events: none;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 72px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: italic 900 38px/0.9 "Barlow Condensed";
+  letter-spacing: -0.03em;
+}
+.mainNav {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto 0 26px;
+}
+.mainNav a,
+.myClan {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+  color: var(--ash);
+}
+.mainNav a[aria-current],
+.myClan[aria-current] {
+  color: var(--hemp);
+  background: linear-gradient(var(--kaki) 0 0) 14px 100%/26px 4px no-repeat;
+}
+.myClan {
+  color: var(--hemp);
+}
+.myClan[aria-current] {
+  background-position: 54px 100%;
+}
+.topbar .action {
+  min-height: 44px;
+  font-size: 15px;
+}
+.opener {
+  padding: 0 4px;
+  background: transparent;
+  gap: 10px;
+}
+.opener svg {
+  width: 24px;
+  height: 24px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mainNav a:hover {
+    color: var(--hemp);
+  }
+  .opener.opener:not(:disabled):hover,
+  .bell.bell:not(:disabled):hover {
+    background: transparent;
+    color: var(--kaki-text);
+  }
+}
+
+/* Menú completo */
+dialog.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(360px, 92vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+.drawer[open] {
+  animation: slideIn 0.26s var(--ease-drawer);
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.drawer > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 max(16px, env(safe-area-inset-right))
+    calc(18px + env(safe-area-inset-bottom)) 16px;
+}
+.drawerTop {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: max(12px, env(safe-area-inset-top)) 0 12px;
+  background: var(--ink);
+}
+.accountLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--indigo);
+  font-weight: 700;
+}
+.accountLink > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.username {
+  color: var(--kaki-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.drawer nav {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  margin-block: 12px;
+}
+.drawer nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  padding: 0 14px;
+  font-weight: 600;
+}
+.drawer nav a svg {
+  color: var(--ash);
+}
+.drawer nav a[aria-current] {
+  background: var(--indigo);
+}
+.drawer nav a[aria-current] svg {
+  color: var(--kaki);
+}
+.drawer hr {
+  width: 100%;
+  height: 10px;
+  margin: 8px 0;
+  border: 0;
+  background: var(--line);
+  mask: var(--uroko) 0 0/12px 10px repeat-x;
+}
+.drawerLogout {
+  justify-content: flex-start;
+  gap: 14px;
+  background: transparent;
+  color: var(--coral);
+}
+.drawerLogin {
+  width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .drawer nav a:hover {
+    background: var(--indigo);
+  }
+}
+
+/* Pestañas en móvil: la mandíbula de abajo */
+.tabBar {
+  display: none;
+}
+@media (max-width: 1020px) {
+  .createEvent span {
+    display: none;
+  }
+  .topbar .createEvent {
+    padding: 10px 18px 10px 14px;
+  }
+  .mainNav {
+    margin-left: 10px;
+  }
+  .mainNav a {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 860px) {
+  .mainNav,
+  .myClan {
+    display: none;
+  }
+  .topbar .brand {
+    margin-right: auto;
+  }
+  .bar {
+    height: 62px;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 32px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 34px;
+    height: auto;
+  }
+  .shell {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .tabBar {
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--ink);
+  }
+  .tabBar::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: 8px;
+    rotate: 180deg;
+    background: var(--ink);
+    mask: var(--teeth) 50% 0/14px 8px repeat-x;
+    pointer-events: none;
+  }
+  .tabBar a {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    height: 64px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ash);
+    white-space: nowrap;
+  }
+  .tabBar svg,
+  .tabBar .emblem {
+    width: 24px;
+    height: 24px;
+  }
+  .tabBar .emblem svg {
+    width: 100%;
+    height: 100%;
+  }
+  .tabBar a[aria-current] {
+    color: var(--hemp);
+    background: linear-gradient(var(--kaki) 0 0) 50% 100%/32px 4px no-repeat;
+  }
+  .tabBar a[aria-current] > svg {
+    color: var(--kaki);
+  }
+  .syncNotice {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 380px) {
+  .topbar .signIn {
+    padding-inline: 12px 18px;
+  }
+  /* Con «Entrar» no cabe: crear evento sigue en la portada y en el menú. */
+  .topbar .createEvent:has(~ .signIn) {
+    display: none;
+  }
+  .topbar .avatar {
+    display: none;
+  }
+}

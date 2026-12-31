@@ -1,15 +1,30 @@
 import { covers, logos, portraits } from "../shared/artwork";
 import type { Competition } from "./model";
 import { validate } from "./application";
+import { splits } from "../raffle/application";
 export function resetEvent(e: Competition): Competition {
   if (!e.owned) throw Error("Solo el creador puede reiniciar este evento.");
-  return { ...e, results: {}, awards: [] };
+  const { voided, ...rest } = e;
+  return {
+    ...rest,
+    results: {},
+    awards: [],
+    // Un reparto terminado repite el nombre del equipo por cada integrante.
+    prizes: splits(e) ? [...new Set(e.prizes)] : e.prizes,
+  };
 }
 export function editEvent(
   e: Competition,
   updates: Pick<
     Competition,
-    "title" | "game" | "cover" | "prizes" | "plan" | "visibility"
+    | "title"
+    | "game"
+    | "cover"
+    | "prizes"
+    | "plan"
+    | "visibility"
+    | "startsAt"
+    | "raffle"
   >,
 ): Competition {
   if (!e.owned) throw Error("Solo el creador puede editar este evento.");

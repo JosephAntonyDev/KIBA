@@ -31,8 +31,17 @@ export function changePlayer(
         : event.players.map((n) => (n === old ? name : n));
   const issue = validate({ ...event, players });
   if (issue) throw Error(issue);
+  const { raffle } = event;
+  const weights =
+    raffle?.weights &&
+    Object.fromEntries(
+      Object.entries(raffle.weights)
+        .map(([n, w]) => [n === old ? name : n, w] as const)
+        .filter(([n]) => players.includes(n)),
+    );
   return {
     ...event,
+    ...(raffle && { raffle: { ...raffle, weights } }),
     players,
     results: Object.fromEntries(
       Object.entries(event.results).map(([id, n]) => [

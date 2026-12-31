@@ -1,11 +1,42 @@
+import { crest } from "../brand/crest";
+import { teeth, teethPath } from "../brand/pattern";
+import { weave } from "../brand/weave";
 import type { Clan } from "../community/account";
-import { formats, type Competition } from "./model";
-import { coverUrl } from "./manage";
 import { gameFor } from "../games/library";
+import { splits } from "../raffle/application";
+import { coverUrl } from "./manage";
+import { formats, type Competition } from "./model";
+
 export const perPage = 4;
-const display = (size: number) =>
-  "italic 900 " + size + 'px "Barlow Condensed",sans-serif';
-const body = (size: number) => "650 " + size + 'px "Inter Variable",sans-serif';
+const color = {
+  night: "#151b33",
+  ink: "#0f1428",
+  indigo: "#1f2847",
+  hemp: "#f3e9d6",
+  ash: "#b3b8d4",
+  kaki: "#ff6428",
+  soft: "#545a7c",
+};
+const display = (size: number, weight = 800) =>
+  weight + " " + size + 'px "Barlow Condensed",sans-serif';
+const body = (size: number) => "600 " + size + 'px "Inter Variable",sans-serif';
+
+type Item = { name: string; detail: string };
+/** Lo que se anuncia: ganadores, podio o equipos completos. */
+export function posterItems(e: Competition): Item[] {
+  if (!splits(e))
+    return e.awards.map((a) => ({
+      name: a.name,
+      detail: a.prize || "Sin premio",
+    }));
+  return [...new Set(e.prizes)].map((team) => ({
+    name: team,
+    detail: e.awards
+      .filter((a) => a.prize === team)
+      .map((a) => a.name)
+      .join(", "),
+  }));
+}
 async function image(src: string) {
   const img = new Image();
   img.src = src;
@@ -17,195 +48,219 @@ export async function poster(
   page: number,
   clan?: Pick<Clan, "name" | "logo">,
 ) {
+  const W = 1080,
+    H = 1350,
+    left = 64,
+    wide = W - left * 2;
   const canvas = document.createElement("canvas");
-  canvas.width = 1080;
-  canvas.height = 1350;
+  canvas.width = W;
+  canvas.height = H;
   const ctx = canvas.getContext("2d")!;
-  const game = gameFor(e.game);
-  const [art, logo, icon, emblem] = await Promise.all([
+  const all = posterItems(e);
+  const items = all.slice(page * perPage, (page + 1) * perPage);
+  const pages = Math.ceil(all.length / perPage);
+  const clanName = clan?.name ?? e.clan;
+  const solo = items.length === 1 && !splits(e);
+  const [art, logo, banner, flag] = await Promise.all([
     image(coverUrl(e.cover)),
     image("/kiba.svg"),
-    image(game?.image ?? "/kiba.svg"),
-    clan?.logo ? image(coverUrl(clan.logo)).catch(() => null) : null,
+    solo ? weave({ name: items[0].name }, 290, 600, 1) : null,
+    clanName ? weave({ name: clanName, logo: clan?.logo }, 128, 330, 1) : null,
     document.fonts.load(display(90)),
+    document.fonts.load("italic " + display(90, 900)),
     document.fonts.load(body(32)),
   ]);
-  const wheel = e.format === "wheel";
-  const items = e.awards.slice(page * perPage, (page + 1) * perPage);
-  const pages = Math.ceil(e.awards.length / perPage);
-  function label(
+  /** Escribe en las líneas que quepan y devuelve cuántas usó. */
+  function write(
     text: string,
     x: number,
     y: number,
     font: string,
-    color = "#fff",
-    width = 950,
+    fill: string,
+    width: number,
+    rows = 1,
+    gap = 40,
   ) {
     ctx.font = font;
-    ctx.fillStyle = color;
-    ctx.fillText(text, x, y, width);
+    ctx.fillStyle = fill;
+    const fits = (line: string) => ctx.measureText(line).width <= width;
+    const lines: string[] = [];
+    let line = "";
+    for (const word of text.split(/\s+/)) {
+      const next = line ? line + " " + word : word;
+      if (line && !fits(next)) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    lines.push(line);
+    const shown = lines.slice(0, rows);
+    if (lines.length > rows) shown[rows - 1] += " " + lines[rows];
+    shown.forEach((value, i) => {
+      let cut = value;
+      while (cut.length > 2 && !fits(cut))
+        cut = cut.replace(/…$/, "").slice(0, -1).trimEnd() + "…";
+      ctx.fillText(cut, x, y + i * gap);
+    });
+    return shown.length;
   }
-  function box(
-    x: number,
-    y: number,
-    w: number,
-    h: number,
-    r: number,
-    color: string,
-  ) {
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, r);
-    ctx.fillStyle = color;
-    ctx.fill();
+  function fangs(y: number, fill: string, step = 40) {
+    ctx.fillStyle = fill;
+    const scale = step / teeth.width;
+    for (let x = 0; x < W; x += step) {
+      const path = new Path2D();
+      path.addPath(
+        new Path2D(teethPath),
+        new DOMMatrix().translate(x, y).scale(scale, -scale),
+      );
+      ctx.fill(path);
+    }
   }
-  const base = "#101017";
-  box(0, 0, 1080, 1350, 0, base);
-  const scale = Math.max(1080 / art.width, 560 / art.height);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(0, 0, 1080, 560);
-  ctx.clip();
+  ctx.fillStyle = color.night;
+  ctx.fillRect(0, 0, W, H);
+
+  const top = 470;
+  const scale = Math.max(W / art.width, top / art.height);
+  const spare = art.width * scale - W;
   ctx.drawImage(
     art,
-    (1080 - art.width * scale) / 2,
-    (560 - art.height * scale) / 2,
+    -spare * 0.66,
+    (top - art.height * scale) / 2,
     art.width * scale,
     art.height * scale,
   );
-  const shade = ctx.createLinearGradient(0, 0, 0, 560);
-  shade.addColorStop(0, "#070710b0");
-  shade.addColorStop(0.32, "#07071018");
-  shade.addColorStop(0.68, "#0b0b14d9");
-  shade.addColorStop(1, base);
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 0, 1080, 560);
-  ctx.restore();
-  ctx.drawImage(logo, 58, 48, 76, 70);
-  label("KIBA", 142, 107, display(72));
-  const orange = "#ff833d";
-  const badge = wheel ? "SORTEO" : "TORNEO";
-  box(800, 52, 214, 62, 14, orange);
-  label(badge, 842, 96, display(42), base, 140);
-  const title = e.title.toUpperCase();
-  if (title.length > 22)
-    splitPrize(title).forEach((line, i) =>
-      label(line, 56, 320 + 81 * i, display(87), "white", 958),
-    );
-  else label(title, 56, 401, display(114), "white", 958);
-  ctx.save();
-  box(62, 432, 60, 60, 15, base);
-  ctx.clip();
-  ctx.drawImage(icon, 62, 432, 60, 60);
-  ctx.restore();
-  label(game?.name ?? e.game, 142, 474, body(32), "#fff", 855);
-  label(
-    e.awards.length === 1
-      ? wheel
-        ? "GANADOR"
-        : "CAMPEÓN"
-      : wheel
-        ? "GANADORES"
-        : "PODIO",
-    60,
-    599,
-    display(76),
-    "#ffbc72",
+  fangs(top + 1, color.night);
+  ctx.fillStyle = color.night;
+  ctx.fillRect(0, top, W, H - top);
+
+  ctx.fillStyle = color.ink;
+  ctx.fillRect(0, 0, 268, 98);
+  ctx.drawImage(logo, 34, 24, 55, 50);
+  ctx.font = "italic " + display(64, 900);
+  ctx.fillStyle = color.hemp;
+  ctx.fillText("KIBA", 104, 71);
+
+  if (flag) ctx.drawImage(flag, W - left - 128, 0);
+
+  const used = write(
+    e.title,
+    left,
+    top + 92,
+    display(88),
+    color.hemp,
+    wide,
+    2,
+    80,
   );
-  ctx.textAlign = "right";
-  label(formats[e.format], 1015, 590, body(28), "#bebcc9", 500);
-  ctx.textAlign = "left";
-  const step = 600 / items.length;
-  items.forEach(({ name, prize }, i) => {
-    const rank = page * perPage + i + 1;
-    const tint = wheel
-      ? orange
-      : (["#ffd373", "#cad9ff", "#f0a278"][rank - 1] ?? orange);
-    const y = 632 + i * step;
-    const h = step - 16;
-    box(60, y, 960, h, 24, "#21212d");
-    box(60, y, 9, h, 5, tint);
-    if (items.length === 1) {
+  let y = top + 92 + (used - 1) * 80 + 48;
+  write(
+    (gameFor(e.game)?.name ?? e.game) +
+      ", " +
+      (e.format === "wheel" ? "sorteo" : formats[e.format].toLowerCase()),
+    left,
+    y,
+    body(30),
+    color.ash,
+    wide,
+  );
+  y += 40;
+  const floor = H - 74;
+  if (solo && banner) {
+    const [{ name, detail }] = items;
+    const tall = floor - y - 10;
+    const size = Math.min(1, tall / 600);
+    ctx.drawImage(banner, left, y, 290 * size, 600 * size);
+    const x = left + 290 * size + 48;
+    const middle = y + tall * 0.42;
+    write("Ganó", x, middle - 92, body(34), color.ash, W - left - x);
+    const rows = write(
+      name,
+      x,
+      middle,
+      display(104),
+      color.hemp,
+      W - left - x,
+      2,
+      92,
+    );
+    write(
+      detail,
+      x,
+      middle + (rows - 1) * 92 + 66,
+      body(38),
+      "#f0b429",
+      W - left - x,
+      3,
+      48,
+    );
+  } else {
+    const step = Math.min(232, (floor - y) / items.length);
+    // Con pocos ganadores las filas crecen y el texto con ellas.
+    const grow = Math.max(1, Math.min(1.45, step / 150));
+    items.forEach(({ name, detail }, i) => {
+      const h = step - 12;
+      const at = y + i * step;
+      const { dye } = crest(name);
+      ctx.fillStyle = color.hemp;
+      ctx.fillRect(left, at, wide, h);
+      ctx.fillStyle = dye.cloth;
+      ctx.fillRect(left, at, 112, h);
+      ctx.fillStyle = color.night;
+      ctx.fillRect(left + 112, at, 5, h);
       ctx.textAlign = "center";
-      ctx.drawImage(logo, 470, y + 60, 140, 128);
-      label((wheel ? "GIRO " : "LUGAR ") + rank, 540, y + 250, body(32), tint);
-      label(name, 540, y + 375, display(126), "white", 840);
-      const reward = prize || "Sin premio";
-      const lines = reward.length > 28 ? splitPrize(reward) : [reward];
-      lines.forEach((line, j) =>
-        label(line, 540, y + 465 + j * 50, body(44), tint, 840),
+      write(
+        String(page * perPage + i + 1),
+        left + 56,
+        at + h / 2 + 24 * grow,
+        display(70 * grow),
+        dye.mark,
+        100,
       );
       ctx.textAlign = "left";
-      return;
-    }
-    box(92, y + h / 2 - 46, 100, 92, 22, tint + "21");
-    ctx.textAlign = "center";
-    label(
-      (wheel ? "#" : "") + rank + (wheel ? "" : "º"),
-      142,
-      y + h / 2 + 19,
-      display(56),
-      tint,
-      84,
-    );
-    ctx.textAlign = "left";
-    label(
-      name,
-      224,
-      y + h / 2 - 12,
-      body(items.length === 4 ? 42 : 52),
-      "white",
-      760,
-    );
-    const reward = prize || "Sin premio";
-    ctx.font = body(32);
-    const lines =
-      ctx.measureText(reward).width > 755 ? splitPrize(reward) : [reward];
-    lines.forEach((line, j) =>
-      label(
-        line,
-        224,
-        y + h / 2 + (lines.length > 1 ? 22 : 32) + j * 29,
-        body(lines.length > 1 ? 26 : 32),
-        tint,
-        755,
-      ),
-    );
-  });
-  box(60, 1248, 960, 2, 0, "#41414d");
-  const clanName = clan?.name ?? e.clan;
-  if (clanName) {
-    ctx.save();
-    box(60, 1264, 70, 70, 16, "#252530");
-    ctx.clip();
-    if (emblem) ctx.drawImage(emblem, 60, 1264, 70, 70);
-    else ctx.drawImage(logo, 68, 1274, 54, 50);
-    ctx.restore();
-    label(clanName, 150, 1310, body(34), "#fff", 510);
-  } else label("KIBA · Arena de clanes", 60, 1308, body(27), "#d4d2db", 580);
-  ctx.textAlign = "right";
-  label(
-    pages > 1
-      ? "Página " + (page + 1) + " de " + pages
-      : e.players.length + " participantes",
-    1018,
-    1308,
-    body(27),
-    "#d4d2db",
-    340,
+      const long = splits(e);
+      write(
+        name,
+        left + 140,
+        at + h / 2 - (long ? 22 : 8) * grow,
+        display(54 * grow),
+        color.ink,
+        wide - 170,
+      );
+      write(
+        detail,
+        left + 140,
+        at + h / 2 + (long ? 18 : 38) * grow,
+        body((long ? 26 : 29) * grow),
+        color.soft,
+        wide - 170,
+        long ? 2 : 1,
+        33 * grow,
+      );
+    });
+  }
+  write(
+    e.players.length + " participantes",
+    left,
+    H - 30,
+    body(26),
+    color.ash,
+    500,
   );
+  if (pages > 1) {
+    ctx.textAlign = "right";
+    write(
+      "Imagen " + (page + 1) + " de " + pages,
+      W - left,
+      H - 30,
+      body(26),
+      color.ash,
+      340,
+    );
+  }
   return new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
       (blob) => (blob ? resolve(blob) : reject(Error("PNG"))),
       "image/png",
     ),
   );
-}
-function splitPrize(text: string) {
-  const chars = Array.from(text);
-  const mid = Math.ceil(chars.length / 2);
-  const gap = chars.findIndex(
-    (c, i) => i >= mid - 5 && i <= mid + 5 && c === " ",
-  );
-  const cut = gap < 0 ? mid : gap;
-  return [chars.slice(0, cut).join(""), chars.slice(cut).join("").trim()];
 }

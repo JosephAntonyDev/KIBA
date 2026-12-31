@@ -1,4 +1,5 @@
 import type { Competition } from "../events/model";
+import type { Mode } from "../raffle/application";
 import { apiBase } from "../shared/http";
 
 export const filters = {
@@ -22,6 +23,11 @@ export type Listing = Pick<
   playerCount: number;
   status: (typeof statuses)[number];
   clan?: { id: string; name: string; logo: string };
+  mode?: Mode;
+  startsAt?: number;
+  /** Primer lugar de un torneo terminado. */
+  champion?: string;
+  finishedAt?: number;
 };
 export type Directory = (
   type: Filter,

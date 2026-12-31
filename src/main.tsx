@@ -1,238 +1,139 @@
-import { Footer } from "./landing/Footer";
-import { Notifications } from "./community/Notifications";
-import { invitations } from "./community/invitations";
-import { ChooseUsername } from "./community/Username";
-import { Landing } from "./landing/Landing";
-import { EventClan } from "./events/EventClan";
-import { Edit } from "./events/Edit";
-import { coverUrl } from "./events/manage";
-import { Pencil } from "lucide-react";
-import { Participants } from "./events/Participants";
-import { Banner } from "./events/Banner";
-import { Share } from "./sharing/Share";
-import { Spectator } from "./sharing/Spectator";
-import { eventLinks } from "./sharing/api";
-import { subscribe } from "./sharing/stream";
-import { Profile } from "./community/Profile";
-import { Clans } from "./community/Clans";
-
-import { firebase } from "./auth/firebase";
-import { Gate, Loading } from "./auth/Gate";
-import type { Session } from "./auth/ports";
-import { apiClient, apiBase } from "./shared/http";
-import { eventApi } from "./events/api";
-import { communityApi } from "./community/api";
-import { useWorkspace } from "./workspace/useWorkspace";
-import { useMemo } from "react";
-import type { Command } from "./events/repository";
-import { Catalog } from "./games/Catalog";
-import { SoundButton } from "./shared/SoundButton";
-import { useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
-import { Header } from "./shared/Header";
-import { Back } from "./shared/ui";
-import { Home } from "./events/Home";
-import { Create } from "./events/Create";
-import { History } from "./events/History";
-import { Board } from "./tournament/Board";
-import { Wheel } from "./raffle/Wheel";
 import "@fontsource-variable/inter/index.css";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "@fontsource/barlow-condensed/latin-800.css";
 import "@fontsource/barlow-condensed/latin-900-italic.css";
-import "@fontsource/barlow-condensed/latin-800-italic.css";
-import "./shared/base.css";
-import "./events/home.css";
-import "./shared/detail.css";
-import "./shared/layout.css";
-import "./shared/menu.css";
-import "./games/catalog.css";
-import "./community/community.css";
-import "./events/create.css";
-import "./shared/results.css";
-import "./raffle/wheel.css";
-import "./events/participants.css";
-import "./shared/action.css";
-import { Action } from "./shared/Action";
-function App({ session, route }: { session: Session; route: string }) {
-  const stores = useMemo(() => {
-    const http = apiClient(session, apiBase);
-    return {
-      events: eventApi(http),
-      community: communityApi(http),
-      invites: invitations(http),
-      links: (id: string) => eventLinks(http, id),
-    };
-  }, [session]);
-  const workspace = useWorkspace(stores);
-  const [logoutError, setLogoutError] = useState("");
-  async function logout() {
-    try {
-      await firebase.logout();
-      location.hash = "portada";
-    } catch {
-      setLogoutError("No se pudo cerrar la sesión. Intenta de nuevo.");
-    }
+import "./brand/theme.css";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { useMyClan, useSession, SessionProvider } from "./app/session";
+import { Shell } from "./app/Shell";
+import { Front } from "./landing/Front";
+import { Loader } from "./shared/Feedback";
+
+// La portada llega primero. Cada sección carga su código al abrirse.
+const Ranking = lazy(() =>
+  import("./ranking/Ranking").then((m) => ({ default: m.Ranking })),
+);
+const Games = lazy(() =>
+  import("./games/Games").then((m) => ({ default: m.Games })),
+);
+const GamePage = lazy(() =>
+  import("./games/GamePage").then((m) => ({ default: m.GamePage })),
+);
+const Showcase = lazy(() =>
+  import("./landing/Showcase").then((m) => ({ default: m.Showcase })),
+);
+const ClanView = lazy(() =>
+  import("./community/ClanView").then((m) => ({ default: m.ClanView })),
+);
+const Spectator = lazy(() =>
+  import("./sharing/Spectator").then((m) => ({ default: m.Spectator })),
+);
+const Private = lazy(() =>
+  import("./app/Private").then((m) => ({ default: m.Private })),
+);
+
+const titles: Record<string, string> = {
+  ranking: "Ranking de clanes",
+  juegos: "Juegos",
+  juego: "Juegos",
+  explorar: "Eventos públicos",
+  clan: "Clan",
+  ver: "En vivo",
+  inicio: "Mis eventos",
+  torneos: "Mis torneos",
+  sorteos: "Mis sorteos",
+  historial: "Historial de ganadores",
+  perfil: "Mi perfil",
+  ajustes: "Ajustes",
+  clanes: "Mis clanes",
+  "nuevo-clan": "Crear clan",
+  "editar-clan": "Editar clan",
+  crear: "Crear evento",
+  editar: "Editar evento",
+  participantes: "Participantes",
+};
+function Page({ route }: { route: string }) {
+  const { session } = useSession();
+  const { clans } = useMyClan();
+  const [page = "", id = "", extra = "", more = ""] = route.split("/");
+  switch (page) {
+    case "":
+    case "portada":
+    case "guia":
+      return (
+        <Shell page={page || "portada"} footer>
+          <Front guide={page === "guia"} />
+        </Shell>
+      );
+    case "ranking":
+      return (
+        <Shell page="ranking" footer>
+          <Ranking season={id} game={extra} page={Number(more) || 1} />
+        </Shell>
+      );
+    case "juegos":
+      return (
+        <Shell page="juegos" footer>
+          <Games favorites={id === "favoritos"} />
+        </Shell>
+      );
+    case "juego":
+      return (
+        <Shell page="juegos" footer>
+          <GamePage key={id} id={id} />
+        </Shell>
+      );
+    case "explorar":
+    case "ejemplo":
+      return (
+        <Shell page="explorar" footer>
+          <main>
+            <Showcase filter={id} />
+          </main>
+        </Shell>
+      );
+    case "clan":
+      return (
+        <Shell
+          page={clans.some((c) => c.id === id) ? "mi-clan" : "ranking"}
+          footer
+        >
+          {/* Al entrar o salir de la cuenta cambia lo que se puede ver. */}
+          <ClanView key={id + session?.uid} id={id} />
+        </Shell>
+      );
+    case "ver":
+      return (
+        <Shell page="explorar" footer>
+          <Spectator key={id} token={id} roster={extra === "participantes"} />
+        </Shell>
+      );
+    default:
+      return <Private page={page} id={id} extra={extra} />;
   }
+}
+/** Al cambiar de página se sube al inicio y el foco pasa al contenido. */
+function useArrival(route: string) {
+  const first = useRef(true);
+  const [page] = route.split("/");
+  // Los filtros del ranking y de eventos cambian el enlace, no la página.
+  const place = ["ranking", "explorar"].includes(page) ? page : route;
   useEffect(() => {
+    document.title = (titles[page] ? titles[page] + " | " : "") + "KIBA";
+  }, [page]);
+  useEffect(() => {
+    if (page === "guia") return;
     window.scrollTo(0, 0);
-  }, [route]);
-  if (!workspace.user)
-    return <Loading error={logoutError || workspace.error} logout={logout} />;
-  const { user, events, update, busy } = workspace;
-  const account = { user, update };
-  const error = workspace.error || logoutError;
-  if (!user.username)
-    return (
-      <ChooseUsername {...account} logout={logout} busy={busy} error={error} />
-    );
-  const [page = "inicio", id, clanId] = route.slice(1).split("/");
-  const e = ["evento", "editar", "participantes"].includes(page)
-    ? events.find((e) => e.id === id)
-    : undefined;
-  const clan =
-    e &&
-    user.clans.find((c) => (e.clanId ? c.id === e.clanId : c.name === e.clan));
-  const save = (command: Command) => workspace.save(id, command);
-  return (
-    <div
-      className={page === "inicio" ? "pageWithFooter" : undefined}
-      style={
-        {
-          "--profile-cover": "url(" + coverUrl(user.banner ?? "ronin") + ")",
-        } as React.CSSProperties
-      }
-    >
-      <Notifications
-        api={stores.invites}
-        token={page === "clanes" ? id : undefined}
-        refresh={workspace.refreshClans}
-      >
-        <Header
-          key={"nav" + route}
-          avatar={user.avatar}
-          username={user.username}
-          logout={logout}
-          page={
-            e
-              ? e.format === "wheel"
-                ? "sorteos"
-                : "torneos"
-              : page || "inicio"
-          }
-        />
-        {error ? (
-          <div className="syncNotice" role="alert">
-            {error}
-            <button onClick={() => location.reload()}>Actualizar</button>
-            <button
-              aria-label="Cerrar aviso"
-              onClick={() => {
-                workspace.dismiss();
-                setLogoutError("");
-              }}
-            >
-              ×
-            </button>
-          </div>
-        ) : (
-          busy && (
-            <div className="syncNotice" role="status">
-              Guardando…
-            </div>
-          )
-        )}
-        <main inert={busy} className={e ? "wrap arena" : "wrap"} key={route}>
-          {page === "ajustes" ? (
-            <>
-              <Back />
-              <h2>Ajustes</h2>
-              <section className="panel">
-                <div className="spread">
-                  <div>
-                    <h3>Sonido</h3>
-                    <small>Ruleta, duelos y ganadores</small>
-                  </div>
-                  <SoundButton {...account} />
-                </div>
-              </section>
-              <section className="panel">
-                <h3>Mi cuenta</h3>
-                <small>{session.email}</small>
-                <Action variant="secondary" onClick={logout}>
-                  Cerrar sesión
-                </Action>
-              </section>
-            </>
-          ) : page === "juegos" ? (
-            <Catalog {...account} />
-          ) : page === "clanes" ? (
-            <Clans
-              api={stores.invites}
-              refresh={workspace.refreshClans}
-              user={user}
-              saveClan={workspace.saveClan}
-            />
-          ) : page === "perfil" ? (
-            <Profile {...account} events={events} />
-          ) : page === "crear" ? (
-            <Create
-              save={workspace.create}
-              clans={user.clans.filter((c) => !c.joined)}
-              initial={id}
-              clanId={clanId}
-            />
-          ) : page === "historial" ? (
-            <History events={events} />
-          ) : e && page === "editar" ? (
-            <Edit event={e} save={save} remove={() => workspace.remove(id)} />
-          ) : e && page === "participantes" ? (
-            <Participants event={e} save={save} />
-          ) : e ? (
-            <>
-              <div className="spread eventControls">
-                <Back />
-                {e.owned && (
-                  <div className="shareControls">
-                    <Action
-                      variant="secondary"
-                      aria-label="Editar evento"
-                      href={"#editar/" + e.id}
-                    >
-                      <Pencil />
-                      Editar evento
-                    </Action>
-                    <Share
-                      listed={e.visibility === "public"}
-                      links={stores.links(e.id)}
-                      title={e.title}
-                    />
-                  </div>
-                )}
-              </div>
-              <Banner
-                event={clan ? { ...e, clan: clan.name } : e}
-                participants={"#participantes/" + e.id}
-              />
-              <EventClan.Provider value={clan}>
-                {e.format === "wheel" ? (
-                  <Wheel audible={user.sound} event={e} save={save} />
-                ) : (
-                  <Board audible={user.sound} event={e} save={save} />
-                )}
-              </EventClan.Provider>
-            </>
-          ) : (
-            <Home events={events} page={id ? "inicio" : page || "inicio"} />
-          )}
-        </main>
-      </Notifications>
-      {page === "inicio" && <Footer />}
-    </div>
-  );
+    if (!first.current)
+      document.getElementById("contenido")?.focus({ preventScroll: true });
+    first.current = false;
+  }, [place]);
 }
 function Router() {
   const [hash, set] = useState(location.hash);
   useEffect(() => {
-    // New hash entries have no state. Traversing history restores their marker.
+    // Las entradas nuevas no tienen marca. Al recorrer el historial se recupera.
     function mark(hasPrevious: boolean) {
       if (history.state?.kibaBack === undefined)
         history.replaceState({ ...history.state, kibaBack: hasPrevious }, "");
@@ -245,33 +146,22 @@ function Router() {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
-  const [page, token, tab] = hash.slice(1).split("/");
-  if (page === "clan")
-    return (
-      <Landing
-        identity={firebase}
-        page={page}
-        clanId={token ?? ""}
-        filter={tab ?? ""}
-      />
-    );
-  if (["", "portada", "explorar", "guia"].includes(page))
-    return <Landing identity={firebase} page={page} filter={token ?? ""} />;
-  if (page === "ejemplo")
-    return <Landing identity={firebase} page="explorar" filter="todos" />;
-  if (page === "ver")
-    return (
-      <Spectator
-        key={"live/" + token}
-        token={token ?? ""}
-        subscribe={subscribe}
-        roster={tab === "participantes"}
-      />
-    );
+  const route = hash.slice(1);
+  useArrival(route);
   return (
-    <Gate identity={firebase}>
-      {(session) => <App key={session.uid} session={session} route={hash} />}
-    </Gate>
+    <Suspense
+      fallback={
+        <div className="syncState">
+          <Loader label="Abriendo…" />
+        </div>
+      }
+    >
+      <Page route={route} />
+    </Suspense>
   );
 }
-createRoot(document.getElementById("root")!).render(<Router />);
+createRoot(document.getElementById("root")!).render(
+  <SessionProvider>
+    <Router />
+  </SessionProvider>,
+);

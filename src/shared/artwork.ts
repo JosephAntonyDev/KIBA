@@ -2,7 +2,19 @@ const classics = {
   ronin: "Rōnin",
   shadow: "Sombras",
   dragon: "Dragón",
-  gold: "Diamantes",
+  gold: "Tesoro",
+  "covers/kitsune": "Kitsune",
+  "covers/shogun": "Kabuto",
+  "covers/frost": "Hielo",
+  "covers/sakura": "Katana neón",
+  "covers/banners": "Estandartes",
+  "covers/fangs": "Fauces",
+  "covers/duel": "Duelo",
+  "covers/blossom": "Cerezos",
+  "covers/castle": "Castillo",
+  "covers/islands": "Torii",
+  "covers/twilight": "Campamento",
+  "covers/drift": "Velocidad",
 };
 const emblems = {
   "avatars/tiger": "Tigre de fuego",
@@ -17,6 +29,18 @@ const emblems = {
   "avatars/mage": "Mago",
   "avatars/skull": "Calavera",
   "avatars/helmet": "Casco",
+};
+/** Máscaras modeladas para KIBA con scripts/artwork.mjs. */
+const masks = {
+  "avatars/mask-tiger": "Máscara de tigre",
+  "avatars/mask-wolf": "Máscara de lobo",
+  "avatars/mask-cobra": "Máscara de cobra",
+  "avatars/mask-raven": "Máscara de cuervo",
+  "avatars/mask-lion": "Máscara de león",
+  "avatars/mask-jade": "Máscara de dragón",
+  "avatars/mask-fox": "Máscara de zorro",
+  "avatars/mask-shark": "Máscara de tiburón",
+  "avatars/mask-beetle": "Máscara de escarabajo",
 };
 function heroes(names: string[]) {
   return Object.fromEntries(
@@ -75,14 +99,23 @@ const characters = {
 export type Collections = Record<string, Record<string, string>>;
 export const portraitGroups = {
   ...characters,
-  KIBA: classics,
+  KIBA: {
+    ronin: "Rōnin",
+    shadow: "Sombras",
+    dragon: "Dragón",
+    gold: "Rombos",
+    "avatars/cat": "Gato negro",
+  },
   Emblemas: emblems,
+  Máscaras: masks,
 };
 export const logoGroups = {
   ...characters,
   Emblemas: { kiba: "KIBA", ...emblems },
+  Máscaras: masks,
 };
 export const coverGroups = {
+  KIBA: classics,
   "Mobile Legends": {
     "covers/nolan": "Nolan",
     "covers/alpha": "Alpha",
@@ -120,23 +153,10 @@ export const coverGroups = {
     "covers/rocket5": "Turbo neón",
   },
   "Fortnite y Rainbow Six": {
-    "covers/fortnite0": "Fortnite · Winterfest",
-    "covers/fortnite3": "Fortnite Festival · Kasane Teto",
-    "covers/siege0": "Rainbow Six · Siege",
-    "covers/siege4": "Rainbow Six · Asalto",
-  },
-  "Anime y fantasía": {
-    "covers/kitsune": "Kitsune de otoño",
-    "covers/shogun": "Samurái del ocaso",
-    "covers/frost": "Dragón de hielo",
-    "covers/sakura": "Katana neón",
-    ...classics,
-  },
-  Paisajes: {
-    "covers/castle": "Castillo lunar",
-    "covers/islands": "Islas del cielo",
-    "covers/twilight": "Rōnin estelar",
-    "covers/drift": "Ciudad neón",
+    "covers/fortnite0": "Fortnite, Winterfest",
+    "covers/fortnite3": "Fortnite Festival, Kasane Teto",
+    "covers/siege0": "Rainbow Six, Siege",
+    "covers/siege4": "Rainbow Six, Asalto",
   },
   Espacio: {
     "covers/carina_nebula": "Carina",

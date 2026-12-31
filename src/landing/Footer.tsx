@@ -1,5 +1,4 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import "./footer.css";
 export function Footer() {
   return (
     <footer className="siteFooter">
@@ -14,7 +13,8 @@ export function Footer() {
           </div>
           <div>
             <strong>Explorar</strong>
-            <a href="#explorar">Todos los eventos</a>
+            <a href="#ranking">Ranking de clanes</a>
+            <a href="#juegos">Juegos</a>
             <a href="#explorar/torneos">Torneos</a>
             <a href="#explorar/sorteos">Sorteos</a>
           </div>

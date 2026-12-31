@@ -6,6 +6,16 @@ import type { Raffle } from "../raffle/application";
 import type { DrawEntry } from "../raffle/verify";
 
 export type Command =
+  | {
+      kind: "hero-bans";
+      input: {
+        matchId: string;
+        side: "a" | "b";
+        bans: string[];
+        a: string;
+        b: string;
+      };
+    }
   | { kind: "edit"; event: Competition; raffle?: Options }
   | { kind: "participants"; action: Change; input: string }
   | { kind: "results"; matchId: string; winner: string }

@@ -1,0 +1,152 @@
+.heroOptions {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+}
+.heroOptions label:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.heroOptions input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--kaki);
+}
+.heroOptions p,
+.heroPicker small {
+  font-size: 14px;
+  color: var(--ash);
+}
+dialog.heroPicker[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  width: min(640px, 96vw);
+  height: min(720px, 94dvh);
+  max-height: 94dvh;
+  background: var(--indigo);
+  color: var(--hemp);
+  overflow: auto;
+}
+.heroFilters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.heroFilters > * {
+  min-width: 0;
+  width: 100%;
+  padding: 9px;
+  font-size: 16px;
+}
+.heroGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  align-content: start;
+  overflow: auto;
+  overscroll-behavior: contain;
+  gap: 6px;
+  flex: 1;
+  min-height: 110px;
+}
+.heroGrid button {
+  background: var(--ink);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 4px;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  justify-content: start;
+  color: var(--hemp);
+}
+.heroGrid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.heroGrid button[aria-pressed="true"] {
+  border-color: var(--kaki);
+  color: var(--kaki-text);
+}
+.heroGrid button svg {
+  background: var(--kaki);
+  color: var(--ink);
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+}
+.heroControls,
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.heroControls button,
+.heroActions button {
+  padding: 8px;
+  font-size: 14px;
+  min-height: 42px;
+}
+.heroControls .heroApply {
+  background: var(--kaki);
+  color: var(--ink);
+  font-weight: 700;
+  margin-left: auto;
+}
+.heroActions {
+  padding: 6px 0;
+}
+.heroActions > * {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.heroActions button {
+  color: var(--kaki-text);
+  background: var(--raised);
+}
+.heroPlayer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+}
+.heroPlayer img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--kaki);
+}
+.heroPlayer small {
+  display: block;
+  color: var(--kaki-text);
+}
+.heroMatch .match button:disabled {
+  opacity: 1;
+}
+.heroMatch {
+  min-width: 0;
+}
+.heroMatch details {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.heroMatch summary {
+  cursor: pointer;
+}

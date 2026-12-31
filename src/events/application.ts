@@ -16,6 +16,7 @@ export type Draft = { cover?: string } & Pick<
   | "plan"
   | "prizes"
   | "startsAt"
+  | "heroBans"
   | "wheelStyle"
   | "raffle"
 >;

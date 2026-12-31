@@ -22,7 +22,15 @@ export function SearchBox({
     </label>
   );
 }
-export function GamePicker({ initial }: { initial?: string }) {
+export function GamePicker({
+  initial,
+  onChange,
+  locked,
+}: {
+  initial?: string;
+  onChange?: (id: string) => void;
+  locked?: boolean;
+}) {
   const [game, setGame] = useState<Game>(gameFor(initial ?? "") ?? games[0]);
   const [query, change] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -33,6 +41,7 @@ export function GamePicker({ initial }: { initial?: string }) {
       <input type="hidden" name="game" value={game.name} />
       <button
         type="button"
+        disabled={locked}
         aria-haspopup="dialog"
         onClick={() => {
           change("");
@@ -52,6 +61,7 @@ export function GamePicker({ initial }: { initial?: string }) {
             e.preventDefault();
             if (list.length) {
               setGame(list[0]);
+              onChange?.(list[0].id);
               dialog.current?.close();
             }
           }
@@ -76,6 +86,7 @@ export function GamePicker({ initial }: { initial?: string }) {
               aria-pressed={game.id === g.id}
               onClick={() => {
                 setGame(g);
+                onChange?.(g.id);
                 dialog.current?.close();
               }}
             >

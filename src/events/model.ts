@@ -15,6 +15,11 @@ export type Competition = {
   title: string;
   game: string;
   cover: string;
+  heroBans?: string[] | null;
+  heroDuels?: Record<
+    string,
+    { a?: string[]; b?: string[]; picks?: [string, string] }
+  >;
   wheelStyle?: WheelStyle;
   format: Format;
   players: string[];

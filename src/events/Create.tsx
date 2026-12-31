@@ -1,3 +1,5 @@
+import { HeroOptions, readBans } from "../tournament/heroes/Picker";
+import { games, gameFor } from "../games/library";
 import { useState } from "react";
 import { WheelPicker, readWheelStyle } from "../raffle/WheelPicker";
 import { ChartNoAxesColumn, Gift, GitFork, Trophy } from "lucide-react";
@@ -58,6 +60,7 @@ export function Create({
   clanId?: string;
   save: (e: Draft) => Promise<Competition | undefined>;
 }) {
+  const [game, chooseGame] = useState((gameFor(initial ?? "") ?? games[0]).id);
   const [qualified, qualify] = useState(2);
   const [places, place] = useState(1);
   const [format, set] = useState<Format>("cup");
@@ -87,6 +90,7 @@ export function Create({
             cover: read("cover"),
             game: read("game"),
             format,
+            heroBans: readBans(data),
             wheelStyle: readWheelStyle(data),
             players,
             prizes,
@@ -124,7 +128,10 @@ export function Create({
               autoComplete="off"
             />
           </label>
-          <GamePicker initial={initial === "clan" ? undefined : initial} />
+          <GamePicker
+            onChange={chooseGame}
+            initial={initial === "clan" ? undefined : initial}
+          />
         </div>
         <fieldset className="formats">
           <legend>Formato</legend>
@@ -146,6 +153,7 @@ export function Create({
             );
           })}
         </fieldset>
+        {!wheel && game === "mlbb" && <HeroOptions />}
         {wheel && <ModePicker mode={mode} pick={pick} />}
         {format === "mixed" && (
           <label>

@@ -1,3 +1,4 @@
+import { HeroDuel, HeroPlayer, HeroInfo } from "./heroes/Duel";
 import { Results } from "../shared/Results";
 import { sound } from "../shared/audio";
 import { Bracket } from "./Bracket";
@@ -16,13 +17,14 @@ export function Board({
 }) {
   const { league, rounds, podium } = tournament(e);
   function match(g: Game) {
-    return (
+    const picks = e.heroDuels?.[g.id]?.picks;
+    const controls = (
       <div className="match" key={g.id}>
         {g.id === "bronze" && <small>Tercer lugar</small>}
-        {[g.a, g.b].map((n) => (
+        {[g.a, g.b].map((n, i) => (
           <button
             key={n}
-            disabled={!save || !!g.winner}
+            disabled={!save || !!g.winner || (!!e.heroBans && !picks)}
             className={g.winner === n ? "winner" : ""}
             onClick={async () => {
               if (!save) return;
@@ -38,25 +40,35 @@ export function Board({
               }
             }}
           >
-            {n}
+            {picks ? <HeroPlayer name={n} id={picks[i]} /> : n}
             {g.winner === n && <Check />}
           </button>
         ))}
       </div>
     );
+    return e.heroBans ? (
+      <HeroDuel key={g.id} event={e} game={g} save={save}>
+        {controls}
+      </HeroDuel>
+    ) : (
+      controls
+    );
   }
   const last = Object.keys(e.results).at(-1);
   return (
     <>
+      {e.heroBans && <HeroInfo event={e} owner={!!save} />}
       <div className="toolbar boardTools">
         <p>
           {podium.length
             ? "Resultados finales"
-            : !save
-              ? "Sigue los duelos y resultados en vivo."
-              : league && !league.done
-                ? "Toca el nombre de quien ganó cada duelo."
-                : "Toca un duelo para elegir al ganador."}
+            : e.heroBans
+              ? "Abre el duelo y confirma hasta 3 bloqueos por jugador. Al confirmar ambos, se asignan los héroes."
+              : !save
+                ? "Sigue los duelos y resultados en vivo."
+                : league && !league.done
+                  ? "Toca el nombre de quien ganó cada duelo."
+                  : "Toca un duelo para elegir al ganador."}
         </p>
         {save && last && (
           <button onClick={() => save({ kind: "undo" })}>
@@ -118,6 +130,7 @@ export function Board({
         </div>
       )}
       <Bracket
+        heroes={!!e.heroBans}
         readOnly={!save}
         players={
           league

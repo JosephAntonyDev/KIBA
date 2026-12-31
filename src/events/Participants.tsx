@@ -15,7 +15,9 @@ export function Participants({ event: e, save }: Editor) {
   const wheel = e.format === "wheel";
   const split = splits(e);
   const pool = eligible(e);
-  const locked = Object.keys(e.results).length > 0;
+  const locked =
+    !!Object.keys(e.heroDuels ?? {}).length ||
+    Object.keys(e.results).length > 0;
   // Al sortear, la lista queda congelada para que el resultado se pueda comprobar.
   const frozen = wheel && e.awards.length > 0;
   const filtered = e.players.filter((n) =>

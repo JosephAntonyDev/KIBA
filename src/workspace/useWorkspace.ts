@@ -79,6 +79,15 @@ export function useWorkspace(stores?: Stores) {
     busy,
     dismiss: () => warn(""),
     user,
+    syncEvent: (next: Snapshot<Competition>) =>
+      set((prev) => {
+        const current = prev?.events.find(
+          (row) => row.data.id === next.data.id,
+        );
+        return prev && current && current.revision < next.revision
+          ? { ...prev, events: replace(prev.events, next) }
+          : prev;
+      }),
     events: rows.map((x) => x.data),
     update: (next: Profile) =>
       run(async () => {

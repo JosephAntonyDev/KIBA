@@ -1,3 +1,5 @@
+import { HeroOptions, readBans } from "../tournament/heroes/Picker";
+import { gameFor } from "../games/library";
 import { Visibility, readVisibility } from "./Visibility";
 import { WheelPicker, readWheelStyle } from "../raffle/WheelPicker";
 import { LeagueOptions } from "../tournament/LeagueOptions";
@@ -24,6 +26,7 @@ export function Edit({
   save,
   remove,
 }: Editor & { remove: () => Promise<boolean | undefined> }) {
+  const [game, chooseGame] = useState(gameFor(e.game)?.id);
   const [places, place] = useState(e.prizes.length);
   const [mode, pick] = useState<Mode>(raffleOf(e).mode);
   const [deleting, set] = useState(false);
@@ -39,7 +42,11 @@ export function Edit({
         </Action>
       </main>
     );
-  const started = !!(e.awards.length || Object.keys(e.results).length);
+  const started = !!(
+    Object.keys(e.heroDuels ?? {}).length ||
+    e.awards.length ||
+    Object.keys(e.results).length
+  );
   const wheel = e.format === "wheel";
   const split = wheel && modes[mode].kind === "split";
   return (
@@ -53,6 +60,9 @@ export function Edit({
           try {
             const next = editEvent(e, {
               title: read("title"),
+              heroBans: started
+                ? e.heroBans
+                : (readBans(data) ?? (e.heroBans ? null : undefined)),
               wheelStyle: readWheelStyle(data),
               visibility: readVisibility(data),
               game: read("game"),
@@ -90,8 +100,21 @@ export function Edit({
               maxLength={45}
             />
           </label>
-          <GamePicker initial={e.game} />
+          <GamePicker
+            locked={started && !!e.heroBans}
+            onChange={chooseGame}
+            initial={e.game}
+          />
         </div>
+        {!wheel &&
+          game === "mlbb" &&
+          (!started ? (
+            <HeroOptions initial={e.heroBans} />
+          ) : (
+            e.heroBans && (
+              <p>Reinicia el torneo para cambiar los bloqueos de héroes.</p>
+            )
+          ))}
         {wheel && !started && <ModePicker mode={mode} pick={pick} />}
         {!started && (e.format === "mixed" || e.format === "league") && (
           <LeagueOptions
@@ -176,6 +199,9 @@ export function Edit({
           {deleting
             ? "Se eliminarán el evento, sus participantes y su historial de resultados."
             : "Se borrarán los resultados y ganadores del historial. Conservarás participantes, premios y configuración."}{" "}
+          {!deleting &&
+            e.heroBans &&
+            "También se borrarán los bloqueos y héroes de cada duelo. Se mantendrán los bloqueos del torneo. "}
           Esta acción no se puede deshacer.
         </p>
         <div className="line">

@@ -26,6 +26,7 @@ export function eventApi(http: Http): Events {
             plan,
             startsAt,
             raffle: command.raffle,
+            heroBans: command.event.heroBans,
             wheelStyle: command.event.wheelStyle,
             revision,
           });
@@ -39,6 +40,8 @@ export function eventApi(http: Http): Events {
                 ? undefined
                 : command.input.trim(),
           });
+        case "hero-bans":
+          return http(url + "/hero-bans", "POST", command.input);
         case "results":
           return http(url + "/results", "POST", {
             revision,

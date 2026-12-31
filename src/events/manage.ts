@@ -4,7 +4,7 @@ import { validate } from "./application";
 import { splits } from "../raffle/application";
 export function resetEvent(e: Competition): Competition {
   if (!e.owned) throw Error("Solo el creador puede reiniciar este evento.");
-  const { voided, ...rest } = e;
+  const { voided, heroDuels, ...rest } = e;
   return {
     ...rest,
     results: {},
@@ -24,6 +24,7 @@ export function editEvent(
     | "plan"
     | "visibility"
     | "startsAt"
+    | "heroBans"
     | "wheelStyle"
     | "raffle"
   >,

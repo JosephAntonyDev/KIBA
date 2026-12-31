@@ -3,6 +3,7 @@ import { Trophy, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { Game } from "./domain";
 import "./bracket.css";
 type Props = {
+  heroes?: boolean;
   readOnly?: boolean;
   players: string[];
   rounds: { label: string; games: Game[] }[];
@@ -196,13 +197,15 @@ export function Bracket(props: Props) {
         <p>
           {active?.winner
             ? "Ganó " + active.winner
-            : props.readOnly
-              ? "Pendiente de resultado"
-              : "Selecciona al ganador"}
+            : props.heroes
+              ? "Héroes del duelo"
+              : props.readOnly
+                ? "Pendiente de resultado"
+                : "Selecciona al ganador"}
         </p>
         <div
           onClick={(e) => {
-            if ((e.target as Element).closest("button"))
+            if ((e.target as Element).closest(".match > button"))
               dialog.current?.close();
           }}
         >

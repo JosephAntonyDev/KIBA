@@ -3,7 +3,8 @@ import { teeth, teethPath } from "../brand/pattern";
 import { weave } from "../brand/weave";
 import type { Clan } from "../community/account";
 import { gameFor } from "../games/library";
-import { splits } from "../raffle/application";
+import { modes, raffleOf, splits } from "../raffle/application";
+import { tournament } from "../tournament/application";
 import { coverUrl } from "./manage";
 import { formats, type Competition } from "./model";
 
@@ -21,13 +22,50 @@ const display = (size: number, weight = 800) =>
   weight + " " + size + 'px "Barlow Condensed",sans-serif';
 const body = (size: number) => "600 " + size + 'px "Inter Variable",sans-serif';
 
-type Item = { name: string; detail: string };
+type Item = { name: string; detail: string; score?: string };
+export function posterFormat(e: Competition) {
+  return e.format === "wheel"
+    ? "Sorteo: " + modes[raffleOf(e).mode].name
+    : "Torneo: " + formats[e.format];
+}
+
+function scores(e: Competition) {
+  const stats = new Map<string, string>();
+  if (e.format === "wheel") return stats;
+  const { league, rounds } = tournament(e);
+  const games = rounds.flatMap((r) => r.games);
+  for (const { name } of e.awards) {
+    const row = league?.rows.find((r) => r.name === name);
+    const played = games.filter(
+      (g) => g.winner && (g.a === name || g.b === name),
+    );
+    const total = (row?.played ?? 0) + played.length;
+    const wins =
+      (row?.wins ?? 0) + played.filter((g) => g.winner === name).length;
+    if (!total) continue;
+    const points = row
+      ? row.points + (e.format === "mixed" ? " pts en liga" : " pts") + " · "
+      : "";
+    stats.set(
+      name,
+      points +
+        (total === 1
+          ? wins
+            ? "1 duelo ganado"
+            : "1 duelo perdido"
+          : wins + " de " + total + " duelos ganados"),
+    );
+  }
+  return stats;
+}
 /** Lo que se anuncia: ganadores, podio o equipos completos. */
 export function posterItems(e: Competition): Item[] {
+  const stats = scores(e);
   if (!splits(e))
     return e.awards.map((a) => ({
       name: a.name,
       detail: a.prize || "Sin premio",
+      score: stats.get(a.name),
     }));
   return [...new Set(e.prizes)].map((team) => ({
     name: team,
@@ -153,26 +191,51 @@ export async function poster(
     80,
   );
   let y = top + 92 + (used - 1) * 80 + 48;
-  write(
-    (gameFor(e.game)?.name ?? e.game) +
-      ", " +
-      (e.format === "wheel" ? "sorteo" : formats[e.format].toLowerCase()),
-    left,
-    y,
-    body(30),
-    color.ash,
-    wide,
-  );
+  write(gameFor(e.game)?.name ?? e.game, left, y, body(30), color.ash, wide);
   y += 40;
   const floor = H - 74;
+  function formatLine(x: number, base: number, width: number) {
+    ctx.fillStyle = color.soft;
+    ctx.fillRect(x, base - 62, width, 2);
+    ctx.save();
+    ctx.translate(x, base);
+    ctx.transform(1, 0, -0.24, 1, 0, 0);
+    ctx.fillStyle = color.kaki;
+    ctx.fillRect(0, -32, 9, 33);
+    ctx.fillRect(15, -32, 5, 33);
+    ctx.restore();
+    const label = posterFormat(e);
+    let size = 44;
+    ctx.font = display(size);
+    while (ctx.measureText(label).width > width - 42 && size > 32)
+      ctx.font = display(--size);
+    write(label, x + 42, base, display(size), color.hemp, width - 42);
+  }
   if (solo && banner) {
-    const [{ name, detail }] = items;
+    const [{ name, detail, score }] = items;
     const tall = floor - y - 10;
     const size = Math.min(1, tall / 600);
     ctx.drawImage(banner, left, y, 290 * size, 600 * size);
     const x = left + 290 * size + 48;
-    const middle = y + tall * 0.42;
-    write("Ganó", x, middle - 92, body(34), color.ash, W - left - x);
+    const width = W - left - x;
+    const base = y + tall - (score ? 105 : 83);
+    ctx.font = display(104);
+    const extraName =
+      name.includes(" ") && ctx.measureText(name).width > width ? 92 : 0;
+    ctx.font = body(38);
+    const extraPrize = ctx.measureText(detail).width > width ? 96 : 0;
+    const middle = Math.max(
+      y + 138,
+      Math.min(y + tall * 0.435, base - 148 - extraName - extraPrize),
+    );
+    write(
+      all.length === 1 ? "Ganó" : "Ganador " + (page * perPage + 1),
+      x,
+      middle - 92,
+      body(34),
+      color.ash,
+      width,
+    );
     const rows = write(
       name,
       x,
@@ -183,21 +246,24 @@ export async function poster(
       2,
       92,
     );
+    const prizeY = middle + (rows - 1) * 92 + 60;
     write(
       detail,
       x,
-      middle + (rows - 1) * 92 + 66,
+      prizeY,
       body(38),
       "#f0b429",
       W - left - x,
-      3,
+      Math.max(1, Math.min(3, 1 + Math.floor((base - 85 - prizeY) / 48))),
       48,
     );
+    formatLine(x, base, width);
+    if (score) write(score, x, base + 49, body(30), color.ash, width);
   } else {
-    const step = Math.min(232, (floor - y) / items.length);
+    const step = Math.min(232, (floor - y - 84) / items.length);
     // Con pocos ganadores las filas crecen y el texto con ellas.
     const grow = Math.max(1, Math.min(1.45, step / 150));
-    items.forEach(({ name, detail }, i) => {
+    items.forEach(({ name, detail, score }, i) => {
       const h = step - 12;
       const at = y + i * step;
       const { dye } = crest(name);
@@ -218,25 +284,36 @@ export async function poster(
       );
       ctx.textAlign = "left";
       const long = splits(e);
+      const compact = score ? Math.min(grow, h / 132) : grow;
       write(
         name,
         left + 140,
-        at + h / 2 - (long ? 22 : 8) * grow,
-        display(54 * grow),
+        at + h / 2 - (score ? 18 : long ? 22 : 8) * compact,
+        display((score ? 48 : 54) * compact),
         color.ink,
         wide - 170,
       );
       write(
         detail,
         left + 140,
-        at + h / 2 + (long ? 18 : 38) * grow,
-        body((long ? 26 : 29) * grow),
+        at + h / 2 + (score ? 18 : long ? 18 : 38) * compact,
+        body((long ? 26 : 29) * compact),
         color.soft,
         wide - 170,
         long ? 2 : 1,
         33 * grow,
       );
+      if (score)
+        write(
+          score,
+          left + 140,
+          at + h / 2 + 51 * compact,
+          body(27 * compact),
+          color.indigo,
+          wide - 170,
+        );
     });
+    formatLine(left, y + step * items.length + 60, wide);
   }
   write(
     e.players.length + " participantes",

@@ -1,3 +1,115 @@
+.playerNumbers,
+.playerGroups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 30px;
+}
+.publicPlayer .identity:has(+ .playerNumbers) {
+  margin-bottom: 0;
+}
+.playerNumbers {
+  background: var(--ink);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+}
+.playerNumbers > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.playerNumbers > div + div {
+  border-left: 1px solid var(--line);
+}
+.playerNumbers dt,
+.playerGroups h2,
+.playerPages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.playerNumbers dt {
+  font-size: 14px;
+  color: var(--ash);
+}
+.playerNumbers dd {
+  font: 800 34px/1 "Barlow Condensed";
+  margin: 0;
+}
+.playerNumbers > div:last-child :is(dd, svg),
+.playerTitle .eventState span {
+  color: var(--mustard);
+}
+.playerTitle .eventRow {
+  box-shadow: inset -3px 0 var(--mustard);
+}
+.playerGroups {
+  gap: 24px 36px;
+}
+.playerGroups svg,
+.playerNumbers svg {
+  color: var(--kaki-text);
+}
+.playerGroups h2 {
+  margin-bottom: 8px;
+}
+.playerGroups a {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.playerGroups a:is(:hover, :focus-visible) strong {
+  color: var(--kaki-text);
+}
+.playerGroups img {
+  object-fit: cover;
+  border-radius: 6px;
+}
+.playerGroups p,
+.playerHistory > p {
+  color: var(--ash);
+  font-size: 14px;
+  margin: 6px 0 16px;
+}
+.playerHistory {
+  margin-bottom: 32px;
+}
+.playerHistory h2 {
+  scroll-margin-top: 96px;
+}
+.playerPages {
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 680px) {
+  .playerGroups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .playerNumbers > div {
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  .playerNumbers dt {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .playerNumbers svg {
+    width: 16px;
+  }
+}
+@media (min-width: 961px) {
+  .publicPlayer .eventRow:has(.eventClan) {
+    grid-template-columns: 140px minmax(0, 1fr) 135px 160px;
+    gap: 16px;
+  }
+}
 .publicPlayer .identity {
   margin-block: 18px 30px;
   overflow-wrap: anywhere;

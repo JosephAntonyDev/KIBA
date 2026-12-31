@@ -14,25 +14,28 @@ import { plural } from "../shared/dates";
 import { roleNames, type ClanPage, type Seat } from "./clanApi";
 import { Portrait } from "./Portrait";
 
-/** Rango en colmillos: tres para quien lidera, dos para capitanes, uno para el resto. */
 function Rank({ role }: { role: Seat["role"] }) {
-  const count = role === "leader" ? 3 : role === "captain" ? 2 : 1;
+  const count = role === "leader" ? 3 : role === "coleader" ? 2 : 1;
   return (
     <span className={"rank " + role}>
-      <svg
-        viewBox={"0 0 " + count * 28 + " 20"}
-        width={count * 12}
-        aria-hidden="true"
-      >
-        {Array.from({ length: count }, (_, i) => (
-          <path
-            key={i}
-            d={teethPath}
-            transform={"translate(" + i * 28 + " 0)"}
-            fill="currentColor"
-          />
-        ))}
-      </svg>
+      {role === "captain" ? (
+        <Shield />
+      ) : (
+        <svg
+          viewBox={"0 0 " + count * 28 + " 20"}
+          width={count * 12}
+          aria-hidden="true"
+        >
+          {Array.from({ length: count }, (_, i) => (
+            <path
+              key={i}
+              d={teethPath}
+              transform={"translate(" + i * 28 + " 0)"}
+              fill="currentColor"
+            />
+          ))}
+        </svg>
+      )}
       {roleNames[role]}
     </span>
   );
@@ -46,6 +49,31 @@ function record({ tournaments, wins, titles, podiums }: Seat) {
   ]
     .filter(Boolean)
     .join(", ");
+}
+function SeatPerson({ seat: s }: { seat: Seat }) {
+  const info = (
+    <>
+      <Portrait name={s.name} avatar={s.avatar} size={52} />
+      <span>
+        <strong>
+          {s.name}
+          {s.self && <span> (tú)</span>}
+        </strong>
+        <small>{record(s)}</small>
+      </span>
+    </>
+  );
+  return s.username ? (
+    <a
+      className="seatPerson"
+      aria-label={"Ver perfil de " + s.name}
+      href={s.self ? "#perfil" : "#usuario/" + s.username}
+    >
+      {info}
+    </a>
+  ) : (
+    <div className="seatPerson">{info}</div>
+  );
 }
 export function ClanRoster({
   clan,
@@ -88,14 +116,7 @@ export function ClanRoster({
       <ul className="seats">
         {clan.roster.map((s) => (
           <li key={s.name} className={s.self ? "seat self" : "seat"}>
-            <Portrait name={s.name} avatar={s.avatar} size={52} />
-            <div>
-              <strong>
-                {s.name}
-                {s.self && <span> (tú)</span>}
-              </strong>
-              <small>{record(s)}</small>
-            </div>
+            <SeatPerson seat={s} />
             <Rank role={s.role} />
             {manage && s.role !== "leader" && (
               <button
@@ -132,37 +153,45 @@ export function ClanRoster({
               )}
               {seat.id && (
                 <>
-                  <button
-                    onClick={() =>
-                      ask({
-                        title:
-                          seat.role === "captain"
-                            ? "¿Quitar la capitanía a " + seat.name + "?"
-                            : "¿Hacer capitán a " + seat.name + "?",
-                        detail:
-                          seat.role === "captain"
-                            ? "Seguirá en el clan como integrante."
-                            : "Podrá invitar personas y aceptar solicitudes. No podrá editar ni eliminar nada.",
-                        label:
-                          seat.role === "captain"
-                            ? "Quitar capitanía"
-                            : "Hacer capitán",
-                        apply: () =>
-                          done(
-                            stores.clans.setRole(
-                              clan.id,
-                              seat.id!,
-                              seat.role === "captain" ? "member" : "captain",
-                            ),
-                          ),
-                      })
-                    }
-                  >
-                    {seat.role === "captain" ? <Shield /> : <ChevronsUp />}
-                    {seat.role === "captain"
-                      ? "Quitar capitanía"
-                      : "Hacer capitán"}
-                  </button>
+                  {(["coleader", "captain", "member"] as const)
+                    .filter((role) => role !== seat.role)
+                    .map((role) => {
+                      const label =
+                        role === "member"
+                          ? "Volver a integrante"
+                          : role === "coleader"
+                            ? "Hacer colíder"
+                            : "Hacer capitán";
+                      return (
+                        <button
+                          key={role}
+                          onClick={() =>
+                            ask({
+                              title:
+                                "¿Cambiar el rol de " +
+                                seat.name +
+                                " a " +
+                                roleNames[role].toLowerCase() +
+                                "?",
+                              detail:
+                                role === "coleader"
+                                  ? "Podrá crear torneos y sorteos para el clan, invitar personas y responder solicitudes."
+                                  : role === "captain"
+                                    ? "Podrá invitar personas y responder solicitudes. No podrá crear eventos para el clan."
+                                    : "Perderá los permisos del rol actual. Conservará los eventos que creó.",
+                              label,
+                              apply: () =>
+                                done(
+                                  stores.clans.setRole(clan.id, seat.id!, role),
+                                ),
+                            })
+                          }
+                        >
+                          {role === "coleader" ? <ChevronsUp /> : <Shield />}
+                          {label}
+                        </button>
+                      );
+                    })}
                   <button
                     onClick={() =>
                       ask({

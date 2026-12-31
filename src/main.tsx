@@ -23,6 +23,7 @@ const GamePage = lazy(() =>
 const Showcase = lazy(() =>
   import("./landing/Showcase").then((m) => ({ default: m.Showcase })),
 );
+const PublicProfile = lazy(() => import("./community/PublicProfile"));
 const ClanView = lazy(() =>
   import("./community/ClanView").then((m) => ({ default: m.ClanView })),
 );
@@ -45,6 +46,7 @@ const titles: Record<string, string> = {
   sorteos: "Mis sorteos",
   historial: "Historial de ganadores",
   perfil: "Mi perfil",
+  usuario: "Perfil de jugador",
   ajustes: "Ajustes",
   clanes: "Mis clanes",
   "nuevo-clan": "Crear clan",
@@ -91,6 +93,12 @@ function Page({ route }: { route: string }) {
           <main>
             <Showcase filter={id} />
           </main>
+        </Shell>
+      );
+    case "usuario":
+      return (
+        <Shell page="usuario" footer>
+          <PublicProfile key={id} username={id} />
         </Shell>
       );
     case "clan":

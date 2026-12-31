@@ -2,14 +2,16 @@ import type { Http } from "../shared/http";
 import type { Listing } from "../landing/directory";
 import type { Season, Standing } from "../ranking/application";
 
-export type Role = "leader" | "captain" | "member" | "visitor";
+export type Role = "leader" | "coleader" | "captain" | "member" | "visitor";
 export const roleNames: Record<Role, string> = {
   leader: "Líder",
+  coleader: "Colíder",
   captain: "Capitán",
   member: "Integrante",
   visitor: "Visitante",
 };
 export type Seat = {
+  username?: string;
   name: string;
   role: Role;
   /** Solo para quien administra, y solo si la persona tiene cuenta. */
@@ -72,8 +74,11 @@ export function clanApi(http: Http) {
       http(path(id) + "/requests/" + request + "/accept", "POST"),
     reject: (id: string, request: string) =>
       http(path(id) + "/requests/" + request, "DELETE"),
-    setRole: (id: string, member: string, role: "captain" | "member") =>
-      http(path(id) + "/members/" + member + "/role", "PUT", { role }),
+    setRole: (
+      id: string,
+      member: string,
+      role: "captain" | "member" | "coleader",
+    ) => http(path(id) + "/members/" + member + "/role", "PUT", { role }),
     transfer: (id: string, member: string) =>
       http(path(id) + "/transfer", "POST", { member }),
   };

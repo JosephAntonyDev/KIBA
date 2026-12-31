@@ -1,4 +1,5 @@
 export type Clan = {
+  coleader?: boolean;
   joined?: boolean;
   linked?: string[];
   cover?: string;

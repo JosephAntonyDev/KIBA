@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { Loader } from "../shared/Feedback";
 import { Pencil, SearchX } from "lucide-react";
 import { ClanForm } from "../community/ClanForm";
 import { MyClans } from "../community/MyClans";
@@ -47,6 +49,39 @@ function Missing({ what }: { what: string }) {
         </Action>
       </EmptyState>
     </main>
+  );
+}
+function NewEvent({
+  account,
+  initial,
+  clanId,
+}: {
+  account: Member["account"];
+  initial: string;
+  clanId: string;
+}) {
+  const [ready, setReady] = useState(false);
+  const refresh = account.refreshClans;
+  useEffect(() => {
+    let active = true;
+    refresh().finally(() => {
+      if (active) setReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const clans = account.user.clans.filter((c) => !c.joined || c.coleader);
+  if (!ready) return <Loader label="Cargando clanes…" />;
+  if (clanId && !clans.some((c) => c.id === clanId))
+    return <Missing what="ese clan entre los que puedes organizar eventos" />;
+  return (
+    <Create
+      save={account.create}
+      clans={clans}
+      initial={initial}
+      clanId={clanId}
+    />
   );
 }
 function Settings({ session, account }: Member) {
@@ -105,9 +140,9 @@ export function Personal({
       return <Profile user={user} update={account.update} events={events} />;
     case "crear":
       return (
-        <Create
-          save={account.create}
-          clans={user.clans.filter((c) => !c.joined)}
+        <NewEvent
+          key={id + extra}
+          account={account}
           initial={id}
           clanId={extra}
         />

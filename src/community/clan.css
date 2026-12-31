@@ -159,6 +159,26 @@
   min-height: 76px;
   border-bottom: 1px solid var(--line);
 }
+.seatPerson {
+  grid-column: 1 / span 2;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+}
+.seatPerson small {
+  display: block;
+  color: var(--ash);
+}
+a.seatPerson:is(:hover, :focus-visible) strong {
+  color: var(--kaki-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rank.coleader {
+  color: var(--kaki-text);
+}
 .seat strong {
   overflow-wrap: anywhere;
 }
@@ -493,6 +513,10 @@ legend {
     grid-template-columns: 44px minmax(0, 1fr) auto;
     gap: 6px 12px;
     padding-block: 10px;
+  }
+  .seatPerson {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
   }
   .seat .avatar,
   .seat .initials {

@@ -26,8 +26,12 @@ export function MyClans({ clans }: { clans: Clan[] }) {
                 <Cloth name={c.name} logo={c.logo} phase={i * 1.7} />
                 <h2>{c.name}</h2>
                 <p>
-                  {c.joined ? "Eres integrante" : "Lo lideras"},{" "}
-                  {plural(c.members.length + (c.joined ? 0 : 1), "persona")}
+                  {c.coleader
+                    ? "Eres colíder"
+                    : c.joined
+                      ? "Eres integrante"
+                      : "Lo lideras"}
+                  , {plural(c.members.length + (c.joined ? 0 : 1), "persona")}
                 </p>
               </a>
             </li>

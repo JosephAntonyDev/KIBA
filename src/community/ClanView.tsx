@@ -342,6 +342,12 @@ function Actions({ clan, reload }: { clan: ClanPage; reload: () => void }) {
           </Action>
         )}
       </div>
+      {role === "coleader" && (
+        <p className="roleNote">
+          Como colíder puedes crear torneos y sorteos del clan, invitar personas
+          y responder solicitudes.
+        </p>
+      )}
       {role === "captain" && (
         <p className="roleNote">
           Como capitán puedes invitar personas y responder solicitudes.

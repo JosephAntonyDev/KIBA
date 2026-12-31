@@ -7,7 +7,60 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
+import type { Competition } from "../events/model";
+import type { Game } from "../tournament/domain";
+import { useSession } from "../app/session";
 import type { Invitation, Invitations } from "./invitations";
+
+export type Turn = {
+  id: string;
+  title: string;
+  stage: string;
+  side: "a" | "b";
+  game: Game;
+  public: boolean;
+  owned: boolean;
+  heroBans?: string[] | null;
+  duel?: NonNullable<Competition["heroDuels"]>[string];
+};
+function useTurns() {
+  const { stores } = useSession();
+  const [turns, set] = useState<Turn[]>([]);
+  const [checking, check] = useState(true);
+  const [turnError, fail] = useState(false);
+  const version = useRef(0);
+  const refreshTurns = useCallback(async () => {
+    if (!stores || document.hidden) return;
+    const request = ++version.current;
+    try {
+      const result = await stores.http<Turn[]>("/me/duels");
+      if (request === version.current) {
+        set(result);
+        fail(false);
+      }
+    } catch {
+      if (request === version.current) fail(true);
+    } finally {
+      if (request === version.current) check(false);
+    }
+  }, [stores]);
+  useEffect(() => {
+    set([]);
+    check(true);
+    void refreshTurns();
+    const timer = window.setInterval(() => {
+      // MyDuel already checks for the opponent's confirmation every 5 s.
+      if (!location.hash.startsWith("#duelo/")) void refreshTurns();
+    }, 15000);
+    document.addEventListener("visibilitychange", refreshTurns);
+    return () => {
+      version.current++;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refreshTurns);
+    };
+  }, [refreshTurns]);
+  return { turns, checking, turnError, refreshTurns };
+}
 
 function useInvitations(
   api: Invitations,
@@ -88,7 +141,9 @@ function useInvitations(
     clear: () => say(""),
   };
 }
-const Context = createContext<ReturnType<typeof useInvitations> | null>(null);
+const Context = createContext<
+  (ReturnType<typeof useInvitations> & ReturnType<typeof useTurns>) | null
+>(null);
 export function useInbox() {
   const value = useContext(Context);
   if (!value) throw Error("Falta el proveedor de invitaciones");
@@ -105,6 +160,6 @@ export function Notifications({
   refresh?: () => Promise<unknown>;
   children: ReactNode;
 }) {
-  const value = useInvitations(api, token, refresh);
+  const value = { ...useInvitations(api, token, refresh), ...useTurns() };
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

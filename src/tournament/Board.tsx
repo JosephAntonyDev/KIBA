@@ -63,7 +63,9 @@ export function Board({
           {podium.length
             ? "Resultados finales"
             : e.heroBans
-              ? "Abre el duelo y confirma hasta 3 bloqueos por jugador. Al confirmar ambos, se asignan los héroes."
+              ? save
+                ? "Puedes registrar hasta 3 bloqueos por jugador. Si te los pasan por chat, abre el duelo y confirma por cada lado."
+                : "Abre tu duelo y confirma hasta 3 bloqueos. Cuando ambos confirmen, se asignarán los héroes."
               : !save
                 ? "Sigue los duelos y resultados en vivo."
                 : league && !league.done

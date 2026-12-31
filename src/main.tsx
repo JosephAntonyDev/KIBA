@@ -47,6 +47,7 @@ const titles: Record<string, string> = {
   historial: "Historial de ganadores",
   perfil: "Mi perfil",
   usuario: "Perfil de jugador",
+  duelo: "Mi duelo",
   ajustes: "Ajustes",
   clanes: "Mis clanes",
   "nuevo-clan": "Crear clan",

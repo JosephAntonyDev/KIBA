@@ -34,7 +34,7 @@ export function HeroOptions({ initial }: { initial?: string[] | null }) {
           <p>
             En cada duelo, ambos jugadores pueden bloquear hasta 3 héroes antes
             de recibir uno al azar. Inscríbelos con @usuario para que bloqueen
-            desde el enlace. También puedes hacerlo por ellos.
+            desde la campanita. También puedes registrar sus bloqueos por ellos.
           </p>
           <button type="button" onClick={() => show(true)}>
             <ShieldBan />

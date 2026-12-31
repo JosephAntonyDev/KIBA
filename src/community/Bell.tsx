@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Bell, X } from "lucide-react";
+import { Bell, X, Swords, ChevronRight } from "lucide-react";
 import { useInbox } from "./Notifications";
 import { Inbox } from "./Inbox";
 import "./bell.css";
@@ -7,8 +7,8 @@ import "./bell.css";
 export function NotificationBell() {
   const [open, toggle] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const { items, reload, clear } = useInbox();
-  const count = items.length;
+  const { items, reload, clear, turns, refreshTurns, turnError } = useInbox();
+  const count = items.length + turns.length;
   return (
     <>
       <button
@@ -22,6 +22,7 @@ export function NotificationBell() {
           toggle(true);
           dialog.current?.showModal();
           void reload();
+          void refreshTurns();
         }}
       >
         <Bell />
@@ -46,7 +47,44 @@ export function NotificationBell() {
               <X />
             </button>
           </div>
-          {open && <Inbox compact />}
+          {open && (
+            <>
+              {turnError && (
+                <button onClick={refreshTurns}>
+                  Reintentar carga de duelos
+                </button>
+              )}
+              {turns.map((t) => (
+                <a
+                  className="turnNotice"
+                  key={t.id}
+                  href={"#duelo/" + t.id + "/" + t.game.id}
+                  onClick={() => dialog.current?.close()}
+                >
+                  <Swords />
+                  <span>
+                    <strong>
+                      Te toca contra {t.game[t.side === "a" ? "b" : "a"]}
+                    </strong>
+                    <small>
+                      {t.title} · {t.stage}
+                    </small>
+                    {t.heroBans && (
+                      <b>
+                        {t.duel?.picks
+                          ? "Héroes asignados"
+                          : t.duel?.[t.side]
+                            ? "Esperando al rival"
+                            : "Bloquear héroes"}
+                      </b>
+                    )}
+                  </span>
+                  <ChevronRight />
+                </a>
+              ))}
+              <Inbox compact />
+            </>
+          )}
         </div>
       </dialog>
     </>

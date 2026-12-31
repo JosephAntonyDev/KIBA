@@ -2,8 +2,19 @@ import { useInbox } from "./Notifications";
 import { Action } from "../shared/Action";
 import { Emblem } from "../brand/Emblem";
 export function Inbox({ compact = false }: { compact?: boolean }) {
-  const { items, token, message, error, busy, respond, reload, loading } =
-    useInbox();
+  const {
+    items,
+    token,
+    message,
+    error,
+    busy,
+    respond,
+    reload,
+    loading,
+    turns,
+    checking,
+    turnError,
+  } = useInbox();
   const expired =
     !compact &&
     token &&
@@ -23,13 +34,18 @@ export function Inbox({ compact = false }: { compact?: boolean }) {
       {expired && (
         <p>El enlace ya no está disponible o ya perteneces a este clan.</p>
       )}
-      {compact && !items.length && !message && !error && (
-        <small role="status">
-          {loading
-            ? "Buscando invitaciones…"
-            : "No tienes invitaciones pendientes."}
-        </small>
-      )}
+      {compact &&
+        !turns.length &&
+        !turnError &&
+        !items.length &&
+        !message &&
+        !error && (
+          <small role="status">
+            {loading || checking
+              ? "Buscando notificaciones…"
+              : "No tienes duelos ni invitaciones pendientes."}
+          </small>
+        )}
       {message && <p role="status">{message}</p>}
       {items.length > 0 && (
         <>

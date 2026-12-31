@@ -72,12 +72,16 @@ export function HeroInfo({
 }
 
 export function HeroDuel({
+  participant,
+  onConfirmed,
   event,
   game,
   save,
   children,
 }: {
-  event: Competition;
+  event: Pick<Competition, "id" | "heroBans" | "heroDuels">;
+  participant?: "a" | "b";
+  onConfirmed?: () => Promise<void>;
   game: Game;
   save?: Editor["save"];
   children: ReactNode;
@@ -92,12 +96,15 @@ export function HeroDuel({
       {!game.winner && !duel?.picks && (
         <div className="heroActions">
           {sides.map((key) => {
-            const mine =
-              account?.user.username &&
-              game[key].toLowerCase() === "@" + account.user.username;
+            const mine = participant
+              ? participant === key
+              : account?.user.username &&
+                game[key].toLowerCase() === "@" + account.user.username;
             return !duel?.[key] && (save || mine) ? (
               <button key={key} type="button" onClick={() => select(key)}>
-                Bloquear · {game[key]}
+                {participant === key
+                  ? "Mis bloqueos"
+                  : "Bloquear · " + game[key]}
               </button>
             ) : (
               <small key={key}>
@@ -144,6 +151,7 @@ export function HeroDuel({
                 input,
               );
             else throw Error("Inicia sesión para confirmar.");
+            await onConfirmed?.();
           }}
         />
       )}

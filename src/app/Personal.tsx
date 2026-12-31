@@ -18,10 +18,12 @@ import { Action, Back } from "../shared/Action";
 import { EmptyState } from "../shared/EmptyState";
 import { SoundButton } from "../shared/SoundButton";
 import { Share } from "../sharing/Share";
+import { MyDuel } from "../tournament/MyDuel";
 import { Board } from "../tournament/Board";
 import { useSession } from "./session";
 
 export const personalPages = [
+  "duelo",
   "inicio",
   "torneos",
   "sorteos",
@@ -117,6 +119,8 @@ export function Personal({
   const { stores, account } = member;
   const { user, events } = account;
   switch (page) {
+    case "duelo":
+      return <MyDuel key={id + extra} id={id} matchId={extra} />;
     case "ajustes":
       return <Settings {...member} />;
     case "clanes":

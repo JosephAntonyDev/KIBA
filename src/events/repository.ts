@@ -22,7 +22,10 @@ export type Command =
   | { kind: "redraw"; place: number; reason: string }
   | { kind: "draw" | "undo" | "reset" };
 /** Lo que se elige de un sorteo. El servidor completa el resto. */
-export type Options = Pick<Raffle, "mode" | "exclude" | "weights">;
+export type Options = Pick<
+  Raffle,
+  "mode" | "exclude" | "weights" | "rule" | "spirit" | "palette"
+>;
 export interface Events {
   draws(id: string): Promise<DrawEntry[]>;
   list(): Promise<Snapshot<Competition>[]>;

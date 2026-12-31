@@ -1,0 +1,186 @@
+.drawStage:has(.raceTrack) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.raceTrack {
+  width: 100%;
+  min-width: 0;
+  background: #11162e;
+  color: #fff3df;
+  text-align: left;
+  overflow: hidden;
+  border: 1px solid #343e68;
+  border-radius: 6px;
+}
+.raceSky {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#242754, #635696);
+  padding: 18px 16px;
+  min-height: 88px;
+}
+.raceSky svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.raceSky:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #10152ef5, transparent 80%);
+  z-index: -1;
+}
+.raceSky span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+}
+.raceSky strong {
+  display: block;
+  font: 800 26px/1.1 "Barlow Condensed";
+  overflow-wrap: anywhere;
+  max-width: 70%;
+  text-shadow: 0 1px 4px #121428;
+}
+.raceLanes {
+  --lane-height: 62px;
+  position: relative;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(20% - 1px),
+    #323e6444 calc(20% - 1px) 20%
+  );
+}
+.raceLanes:after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: repeating-conic-gradient(#dddff8 0 25%, transparent 0 50%) 0
+    0/10px 10px;
+  opacity: 0.6;
+}
+.raceLanes .raceLane[data-won="true"] {
+  box-shadow: inset 4px 0 currentColor;
+  background: linear-gradient(90deg, #ffffff14, transparent, #ffffff29);
+}
+.raceLane {
+  position: relative;
+  height: var(--lane-height);
+  border-bottom: 1px solid #323955;
+}
+.raceLane:nth-child(odd) {
+  background: #46589016;
+}
+.raceLane span {
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  font:
+    700 13px/1.2 Inter,
+    sans-serif;
+  max-width: 85%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.runway {
+  position: absolute;
+  inset: 19px 50px 0 6px;
+}
+.runner {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+}
+.spiritArt {
+  width: 48px;
+  height: 39px;
+  display: block;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+.runner:before {
+  content: "";
+  position: absolute;
+  right: 98%;
+  width: 75px;
+  top: 12px;
+  height: 18px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  clip-path: polygon(
+    0 35%,
+    100% 0,
+    100% 35%,
+    40% 59%,
+    100% 55%,
+    100% 100%,
+    0 84%
+  );
+  opacity: 0.55;
+}
+.raceFoot,
+.raceFoot span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  min-height: 42px;
+}
+.raceFoot button {
+  background: transparent;
+  color: inherit;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.raceFoot button:disabled {
+  opacity: 0.35;
+}
+.spiritChoices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.spiritChoices button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  background: #121832;
+  color: #fff2df;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.spiritChoices button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--kaki);
+  background: #2d3a61;
+}
+.spiritChoices.colors {
+  grid-template-columns: repeat(3, 1fr);
+}
+.spiritChoices i {
+  height: 10px;
+  width: 65%;
+  display: flex;
+  transform: skew(-12deg);
+}
+.spiritChoices b {
+  flex: 1;
+}
+@media (max-height: 760px) {
+  .raceLanes {
+    --lane-height: 53px;
+  }
+  .runway {
+    top: 15px;
+  }
+  .runner .spiritArt {
+    height: 36px;
+  }
+}

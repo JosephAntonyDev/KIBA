@@ -4,6 +4,7 @@ import { EliminationStage } from "./EliminationStage";
 import type { StageProps } from "./stage";
 import { TeamsStage } from "./TeamsStage";
 import { WheelStage } from "./WheelStage";
+import { RaceStage } from "./RaceStage";
 
 type Scene = {
   Stage: ComponentType<StageProps>;
@@ -17,7 +18,13 @@ export const scenes: Record<Mode, Scene> = {
     Stage: WheelStage,
     start: "Girar ruleta",
     busy: "La ruleta está girando",
-    hint: "Gira y se detiene en una persona.",
+    hint: "Al primer giro, al tercero o hasta que quede uno.",
+  },
+  race: {
+    Stage: RaceStage,
+    start: "Iniciar carrera",
+    busy: "Carrera en curso",
+    hint: "Cada persona tiene un espíritu. Gana quien cruce primero la meta.",
   },
   elimination: {
     Stage: EliminationStage,

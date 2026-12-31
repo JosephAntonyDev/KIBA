@@ -11,6 +11,7 @@ import { designs } from "./stages/wheelArt";
 import "./wheelPreview.css";
 
 type Props = {
+  rule: import("./application").Raffle["rule"];
   design: WheelStyle;
   select: (design: WheelStyle) => void;
   pool: Entry[];
@@ -18,7 +19,7 @@ type Props = {
 };
 
 // El ensayo usa una copia del formulario. No recibe comandos de guardado ni de sorteo.
-export function WheelPreview({ design, select, pool, close }: Props) {
+export function WheelPreview({ design, select, pool, close, rule }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [trial, setTrial] = useState<Outcome>();
   const [finished, finish] = useState(false);
@@ -85,6 +86,7 @@ export function WheelPreview({ design, select, pool, close }: Props) {
       </div>
       <div className="drawStage" data-wheel={design}>
         <WheelStage
+          rule={rule}
           key={trial?.key ?? "idle"}
           wheelStyle={design}
           pool={pool}

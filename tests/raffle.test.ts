@@ -13,6 +13,8 @@ import {
   travel,
 } from "../src/raffle/motion";
 import { steps } from "../src/raffle/outcome";
+import { spinSequence } from "../src/raffle/sequence";
+import { position, racePaths } from "../src/raffle/race";
 import { verify, type DrawEntry } from "../src/raffle/verify";
 
 const players = ["Akira", "Kuro", "Neko", "Blaze", "Yuki", "Zen"];
@@ -25,6 +27,42 @@ const base: Competition = {
   results: {},
 };
 const random = () => crypto.getRandomValues(new Uint32Array(1))[0];
+test("Las animaciones respetan al ganador y los boletos hasta con 50 personas", () => {
+  for (const count of [1, 2, 7, 50]) {
+    const pool = Array.from({ length: count }, (_, i) => ({
+      name: "P" + i,
+      weight: (i % 10) + 1,
+    }));
+    const outcome = {
+      pool,
+      key: "prueba",
+      winner: pool[count - 1].name,
+      place: 0,
+      prize: "Pase",
+    };
+    assert.deepEqual(spinSequence(outcome, "first"), [outcome]);
+    const three = spinSequence(outcome, "third");
+    assert.equal(three.length, 3);
+    assert.equal(three[2], outcome);
+    assert.ok(three.every((step) => step.pool === pool));
+    const spins = spinSequence(outcome, "last");
+    assert.equal(spins.length, count - 1);
+    assert.equal(new Set(spins.map((s) => s.winner)).size, count - 1);
+    spins.forEach((s, i) => {
+      assert.equal(s.pool.length, count - i);
+      assert.notEqual(s.winner, outcome.winner);
+      assert.ok(s.pool.some((p) => p.name === s.winner));
+    });
+    const paths = racePaths(outcome);
+    assert.deepEqual(paths, racePaths(outcome));
+    paths.forEach((path, i) => {
+      assert.equal(position(path, 0), 0);
+      assert.equal(position(path, 1) === 1, i === count - 1);
+      for (let j = 1; j <= 100; j++)
+        assert.ok(position(path, j / 100) >= position(path, (j - 1) / 100));
+    });
+  }
+});
 
 test("La ruleta frena sobre quien ya ganó, con cualquier peso", () => {
   const pool = players.map((name, i) => ({ name, weight: i + 1 }));

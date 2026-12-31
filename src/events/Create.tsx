@@ -2,6 +2,7 @@ import { HeroOptions, readBans } from "../tournament/heroes/Picker";
 import { games, gameFor } from "../games/library";
 import { useState } from "react";
 import { WheelPicker, readWheelStyle } from "../raffle/WheelPicker";
+import { RacePicker } from "../raffle/RacePicker";
 import { ChartNoAxesColumn, Gift, GitFork, Trophy } from "lucide-react";
 import { parseNames, type Clan } from "../community/account";
 import { Roster } from "../community/Roster";
@@ -192,6 +193,7 @@ export function Create({
         />
         {wheel && !split && <RaffleOptions players={players} clan={team} />}
         {wheel && mode === "wheel" && <WheelPicker players={players} />}
+        {wheel && mode === "race" && <RacePicker players={players} />}
         <StartsAt />
         <Visibility />
         <details>

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useMemo, useState } from "react";
+import { spinSequence } from "../sequence";
 import { randomFrom } from "../../brand/crest";
 import { designs, Rim, Sector, Hub } from "./wheelArt";
 import "../wheelDesign.css";
@@ -7,7 +8,60 @@ import { ticks } from "../../shared/audio";
 import { crossings, pegs, slices, spinTo, travel } from "../motion";
 import type { StageProps } from "./stage";
 
-export function WheelStage({
+export function WheelStage(props: StageProps) {
+  const { outcome, rule = "first", done } = props;
+  const [index, advance] = useState(0);
+  const sequence = useMemo(
+    () => (outcome ? spinSequence(outcome, rule) : []),
+    [outcome, rule],
+  );
+  const spin = sequence[index];
+  const last = rule === "last";
+  const remaining = spin?.pool.length ?? props.pool.length;
+  const finished = !!outcome && !spin;
+  const single = last && remaining === 1;
+  const end = useRef(done);
+  end.current = done;
+  useEffect(() => {
+    if (!finished && !single) return;
+    if (!outcome) return;
+    const timer = setTimeout(() => end.current(), calm() ? 0 : 950);
+    return () => clearTimeout(timer);
+  }, [finished, single, outcome]);
+  if (finished || single)
+    return (
+      <strong className="spinStatus">
+        Último en pie · {outcome?.winner ?? props.pool[0]?.name}
+      </strong>
+    );
+  return (
+    <>
+      {rule !== "first" && (
+        <strong className="spinStatus">
+          {last
+            ? "Último en pie · Quedan " + remaining
+            : !outcome
+              ? "Gana el tercer giro"
+              : index < 2
+                ? "Prueba " + (index + 1) + " de 2 · Nadie sale"
+                : "Giro 3 · Por el premio"}
+        </strong>
+      )}
+      <Spin
+        {...props}
+        key={index}
+        pool={spin?.pool ?? props.pool}
+        outcome={spin}
+        done={() => {
+          if (calm() || (index === sequence.length - 1 && !last)) done();
+          else advance(index + 1);
+        }}
+      />
+    </>
+  );
+}
+function Spin({
+  rule,
   wheelStyle = "classic",
   pool,
   outcome,
@@ -31,15 +85,32 @@ export function WheelStage({
   const { base, accent } = designs[wheelStyle];
   const readout = useRef<HTMLSpanElement>(null);
   const dense = parts.some((p) => p.to - p.from < 9);
+  const [stopped, stop] = useState(false);
+  const knockout = rule === "last";
   useEffect(() => {
     if (!outcome) return;
     const wheel = slices(outcome.pool);
     const target = wheel.find((s) => s.name === outcome.winner);
     if (!target || calm()) return end.current();
     const random = randomFrom(outcome.key);
-    const duration = 6200 + random() * 900;
+    const fast = knockout && wheel.length > 7;
+    const duration = knockout
+      ? fast
+        ? 420
+        : 1250 + 300 * (7 - wheel.length)
+      : rule === "third"
+        ? 2450
+        : 6200 + random() * 900;
     const rotation =
-      spinTo(target, 6 + Math.floor(random() * 2), random()) + offset;
+      spinTo(
+        target,
+        fast
+          ? 2
+          : knockout || rule === "third"
+            ? 4
+            : 6 + Math.floor(random() * 2),
+        random(),
+      ) + offset;
     const frames = (direction: number) =>
       Array.from({ length: 73 }, (_, i) => ({
         transform: "rotate(" + direction * rotation * travel(i / 72) + "deg)",
@@ -100,7 +171,8 @@ export function WheelStage({
     spin.onfinish = () => {
       cancelAnimationFrame(raf);
       if (readout.current) readout.current.textContent = target.name;
-      settle = window.setTimeout(() => end.current(), 900);
+      stop(true);
+      settle = window.setTimeout(() => end.current(), fast ? 270 : 900);
     };
     return () => {
       spin.onfinish = null;
@@ -158,15 +230,23 @@ export function WheelStage({
           </g>
         </g>
       </svg>
-      {dense && (
+      {(dense || knockout) && (
         <div className="wheelReadout">
           <small>
-            {outcome ? "Bajo la aguja" : pool.length + " participantes"}
+            {knockout
+              ? stopped
+                ? "Fuera"
+                : "Se elimina a quien marque la aguja"
+              : outcome
+                ? "Bajo la aguja"
+                : pool.length + " participantes"}
           </small>
           <span ref={readout}>
             {outcome
               ? pool[0]?.name
-              : "Los nombres se muestran durante el giro"}
+              : knockout
+                ? "Gana quien quede al final"
+                : "Los nombres se muestran durante el giro"}
           </span>
         </div>
       )}

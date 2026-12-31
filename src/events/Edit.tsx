@@ -2,6 +2,7 @@ import { HeroOptions, readBans } from "../tournament/heroes/Picker";
 import { gameFor } from "../games/library";
 import { Visibility, readVisibility } from "./Visibility";
 import { WheelPicker, readWheelStyle } from "../raffle/WheelPicker";
+import { RacePicker } from "../raffle/RacePicker";
 import { LeagueOptions } from "../tournament/LeagueOptions";
 import { readPlan } from "../tournament/schedule";
 import { Action, Back } from "../shared/Action";
@@ -146,8 +147,13 @@ export function Edit({
             clan={e.clanId}
           />
         )}
+        {wheel && mode === "race" && !started && (
+          <RacePicker players={e.players} initial={e.raffle} />
+        )}
         {wheel && mode === "wheel" && (
           <WheelPicker
+            rule={e.raffle?.rule}
+            locked={started}
             players={e.players}
             initial={e.wheelStyle}
             weights={e.raffle?.weights}

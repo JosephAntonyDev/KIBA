@@ -5,7 +5,10 @@ import type { Outcome } from "../outcome";
  * Una animación de sorteo. Recibe el resultado ya decidido y avisa al terminar.
  * No puede elegir ni cambiar a nadie.
  */
-export type StageProps = {
+export type StageProps = Pick<
+  import("../application").Raffle,
+  "rule" | "spirit" | "palette"
+> & {
   wheelStyle?: import("../../events/model").WheelStyle;
   /** Participantes que se muestran en reposo. */
   pool: Entry[];

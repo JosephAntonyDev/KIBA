@@ -9,6 +9,7 @@ export type { RandomSource } from "./fair";
  */
 export const modes = {
   wheel: { name: "Ruleta", kind: "pick" },
+  race: { name: "Carrera de espíritus", kind: "pick" },
   elimination: { name: "Eliminación", kind: "pick" },
   teams: { name: "Equipos equilibrados", kind: "split" },
 } as const;
@@ -16,6 +17,9 @@ export type Mode = keyof typeof modes;
 export type Exclusion = "event" | "clan" | "none";
 export type Raffle = {
   mode: Mode;
+  rule?: "first" | "third" | "last";
+  spirit?: "mix" | "fox" | "flame" | "owl";
+  palette?: "aurora" | "sunset" | "frost";
   /** Quién deja de participar: quien ya ganó aquí, también en sorteos anteriores del clan, o nadie. */
   exclude: Exclusion;
   /** Boletos por persona. Sin valor equivale a uno. */

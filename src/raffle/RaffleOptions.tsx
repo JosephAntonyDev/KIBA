@@ -13,6 +13,15 @@ function Sketch({ mode }: { mode: Mode }) {
           <path className="cut" d="M32 8V42M17 16L47 34M47 16L17 34" />
           <path className="tip" d="M27 2H37L32 13Z" />
         </>
+      ) : mode === "race" ? (
+        <>
+          <path d="M3 14H34L22 20H3ZM8 25H28L15 32H8Z" />
+          <path
+            className="tip"
+            d="M17 38Q37 31 34 5L46 15L61 6L58 29Q47 44 17 38Z"
+          />
+          <path className="cut" d="M41 21L46 26M54 21L50 26" />
+        </>
       ) : mode === "elimination" ? (
         <>
           <path d="M4 6H20V22H4ZM24 6H40V22H24Z" />
@@ -140,6 +149,11 @@ export function readOptions(data: FormData, mode: Mode): Options {
   const weights = JSON.parse(String(data.get("weights") || "{}"));
   return {
     mode,
+    ...(mode === "wheel" && { rule: data.get("rule") as Raffle["rule"] }),
+    ...(mode === "race" && {
+      spirit: data.get("spirit") as Raffle["spirit"],
+      palette: data.get("palette") as Raffle["palette"],
+    }),
     exclude: exclude === "clan" || exclude === "none" ? exclude : "event",
     ...(modes[mode].kind === "pick" &&
       Object.keys(weights).length > 0 && { weights }),

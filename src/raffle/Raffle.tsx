@@ -128,6 +128,9 @@ export function Raffle({
           <Reveal still outcome={outcomeOf(shown)} />
         ) : (
           <Stage
+            rule={event.raffle?.rule}
+            spirit={event.raffle?.spirit}
+            palette={event.raffle?.palette}
             wheelStyle={event.wheelStyle}
             key={shown.awards.length + (shown.voided?.length ?? 0) + mode}
             pool={pool}

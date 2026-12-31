@@ -1,4 +1,5 @@
 import type { WheelStyle } from "../events/model";
+import type { Raffle } from "./application";
 import { useState } from "react";
 import { Eye } from "lucide-react";
 import { Action } from "../shared/Action";
@@ -17,15 +18,20 @@ export function readWheelStyle(data: FormData) {
   return keys.find((key) => key === data.get("wheelStyle"));
 }
 export function WheelPicker({
+  rule = "first",
+  locked,
   initial = "classic",
   players,
   weights,
 }: {
   initial?: WheelStyle;
+  rule?: Raffle["rule"];
+  locked?: boolean;
   players: string[];
   weights?: Record<string, number>;
 }) {
   const [selected, select] = useState(initial);
+  const [win, setWin] = useState(rule);
   const [preview, setPreview] = useState<Entry[]>();
   const issue =
     players.length < 2
@@ -35,6 +41,26 @@ export function WheelPicker({
         : "";
   return (
     <div className="wheelSelection">
+      <label>
+        Cuándo se gana
+        <select
+          name="rule"
+          value={win}
+          disabled={locked}
+          onChange={(e) => setWin(e.target.value as typeof win)}
+        >
+          <option value="first">Al primer giro</option>
+          <option value="third">Al tercer giro</option>
+          <option value="last">Último en pie</option>
+        </select>
+      </label>
+      <small>
+        {win === "third"
+          ? "Los dos primeros giros son de prueba. Todos siguen en juego hasta el tercero."
+          : win === "last"
+            ? "Cada giro elimina a una persona. La última gana. Para cada premio se reinicia la ronda con quienes puedan ganar."
+            : "El primer nombre que salga gana el premio."}
+      </small>
       <fieldset className="modes wheelPicker">
         <legend>Diseño de la ruleta</legend>
         {keys.map((design) => (
@@ -94,6 +120,7 @@ export function WheelPicker({
       </Action>
       {preview && (
         <WheelPreview
+          rule={win}
           design={selected}
           select={select}
           pool={preview}

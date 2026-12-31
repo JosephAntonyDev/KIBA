@@ -54,7 +54,7 @@ const titles: Record<string, string> = {
   participantes: "Participantes",
 };
 function Page({ route }: { route: string }) {
-  const { session } = useSession();
+  const { session, account } = useSession();
   const { clans } = useMyClan();
   const [page = "", id = "", extra = "", more = ""] = route.split("/");
   switch (page) {
@@ -104,6 +104,20 @@ function Page({ route }: { route: string }) {
         </Shell>
       );
     case "ver":
+      // Solo la colección autenticada acredita al organizador.
+      if (
+        account?.events.some(
+          (event) =>
+            event.id === id && event.owned && event.visibility === "public",
+        )
+      )
+        return (
+          <Private
+            page={extra === "participantes" ? "participantes" : "evento"}
+            id={id}
+            extra=""
+          />
+        );
       return (
         <Shell page="explorar" footer>
           <Spectator key={id} token={id} roster={extra === "participantes"} />

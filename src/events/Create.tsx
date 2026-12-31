@@ -98,7 +98,15 @@ export function Create({
           const issue = validate(draft);
           if (issue) return warn(issue);
           const event = await save(draft);
-          if (event) location.hash = "evento/" + event.id;
+          if (event && location.hash.split("/")[0] === "#crear") {
+            // Sustituye el formulario ya enviado por el listado correspondiente.
+            history.replaceState(
+              history.state,
+              "",
+              event.visibility === "public" ? "#explorar" : "#inicio",
+            );
+            location.hash = "evento/" + event.id;
+          }
         }}
       >
         <Back />

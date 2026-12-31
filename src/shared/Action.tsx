@@ -26,6 +26,7 @@ export function Back({
   return (
     <Action
       className="back"
+      type="button"
       variant="secondary"
       onClick={() => {
         if (history.state?.kibaBack) history.back();

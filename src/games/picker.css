@@ -58,3 +58,8 @@ form .gameSearch {
   min-height: 50px;
   background: transparent;
 }
+.choices button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--kaki-text);
+  box-shadow: inset 3px 0 var(--kaki);
+}

@@ -5,7 +5,7 @@ import { Portrait } from "../community/Portrait";
 import "./participants.css";
 import { changePlayer, type Change } from "./changePlayer";
 import type { Editor } from "./model";
-import { eligible, splits } from "../raffle/application";
+import { eligible, splits, teamIssue } from "../raffle/application";
 import { plural } from "../shared/dates";
 export function Participants({ event: e, save }: Editor) {
   const modal = useRef<HTMLDialogElement>(null);
@@ -63,6 +63,15 @@ export function Participants({ event: e, save }: Editor) {
           </Action>
         )}
       </div>
+      {split && !frozen && e.owned && (
+        <p role="status">
+          {teamIssue(e.players.length, e.prizes.length) ||
+            e.prizes.length +
+              " equipos de " +
+              e.players.length / e.prizes.length +
+              " jugadores"}
+        </p>
+      )}
       <ul className="people">
         {filtered.map((name) => {
           const a = e.awards.find((a) => a.name === name);

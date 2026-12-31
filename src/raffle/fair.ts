@@ -53,6 +53,18 @@ export function pickWeighted(entries: Entry[], random: RandomSource) {
   throw Error("Sin participantes");
 }
 
+export function randomTeams(
+  names: string[],
+  count: number,
+  random: RandomSource,
+) {
+  const order = shuffle(names, random);
+  const size = order.length / count;
+  return Array.from({ length: count }, (_, i) =>
+    order.slice(i * size, (i + 1) * size),
+  );
+}
+
 export function shuffle<T>(items: T[], random: RandomSource) {
   const next = items.slice();
   for (let i = next.length - 1; i > 0; i--) {

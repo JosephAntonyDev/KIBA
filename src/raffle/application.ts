@@ -1,5 +1,11 @@
 import type { Award, Competition } from "../events/model";
-import { balance, pickWeighted, type Entry, type RandomSource } from "./fair";
+import {
+  balance,
+  randomTeams,
+  pickWeighted,
+  type Entry,
+  type RandomSource,
+} from "./fair";
 export type { RandomSource } from "./fair";
 
 /**
@@ -11,12 +17,13 @@ export const modes = {
   wheel: { name: "Ruleta", kind: "pick" },
   race: { name: "Carrera de espíritus", kind: "pick" },
   elimination: { name: "Eliminación", kind: "pick" },
-  teams: { name: "Equipos equilibrados", kind: "split" },
+  teams: { name: "Equipos", kind: "split" },
 } as const;
 export type Mode = keyof typeof modes;
 export type Exclusion = "event" | "clan" | "none";
 export type Raffle = {
   mode: Mode;
+  teamMethod?: "random" | "balanced";
   rule?: "first" | "third" | "last";
   spirit?: "mix" | "fox" | "flame" | "owl";
   palette?: "aurora" | "sunset" | "frost";
@@ -37,6 +44,17 @@ export const raffleOf = (e: Competition): Raffle =>
   e.raffle ?? { mode: "wheel", exclude: "event" };
 export const splits = (e: Competition) =>
   modes[raffleOf(e).mode].kind === "split";
+
+export function teamCounts(count: number) {
+  const options: number[] = [];
+  for (let teams = 2; teams <= count / 2; teams++)
+    if (count % teams === 0) options.push(teams);
+  return options;
+}
+export function teamIssue(count: number, teams: number) {
+  if (!teamCounts(count).includes(teams))
+    return "Para formar equipos iguales, ajusta los participantes o el número de equipos. Cada equipo necesita al menos 2 jugadores.";
+}
 
 export function eligible(e: Competition) {
   const { exclude, blocked } = raffleOf(e);
@@ -61,8 +79,14 @@ export function draw(e: Competition, random: RandomSource) {
     if (e.awards.length) throw Error("Sorteo completo");
     const pool = eligible(e);
     const { strength = {} } = raffleOf(e);
-    const awards = balance(pool, strength, e.prizes.length, random).flatMap(
-      (team, i) => team.map((name) => ({ name, prize: e.prizes[i], at })),
+    const issue = teamIssue(pool.length, e.prizes.length);
+    if (issue) throw Error(issue);
+    const groups =
+      raffleOf(e).teamMethod === "random"
+        ? randomTeams(pool, e.prizes.length, random)
+        : balance(pool, strength, e.prizes.length, random);
+    const awards = groups.flatMap((team, i) =>
+      team.map((name) => ({ name, prize: e.prizes[i], at })),
     );
     return {
       index: -1,

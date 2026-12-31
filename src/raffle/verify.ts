@@ -1,4 +1,10 @@
-import { balance, fingerprint, pickWeighted, source } from "./fair";
+import {
+  balance,
+  randomTeams,
+  fingerprint,
+  pickWeighted,
+  source,
+} from "./fair";
 
 /** Una línea del registro inalterable de sorteos, tal como la guarda la API. */
 export type DrawEntry = {
@@ -13,6 +19,7 @@ export type DrawEntry = {
     entries: { name: string; weight: number }[];
     strength?: Record<string, number>;
     teams?: string[];
+    teamMethod?: "balanced" | "random";
     winners: { name: string; prize: string }[];
     place?: number;
     replaced?: string;
@@ -38,12 +45,11 @@ export async function verify(entry: DrawEntry, log: DrawEntry[]) {
     return false;
   if (body.teams) {
     const random = await source(body.seed, nonce, body.turn, 420);
-    const teams = balance(
-      body.entries.map((e) => e.name),
-      body.strength ?? {},
-      body.teams.length,
-      random,
-    );
+    const names = body.entries.map((e) => e.name);
+    const teams =
+      body.teamMethod === "random"
+        ? randomTeams(names, body.teams.length, random)
+        : balance(names, body.strength ?? {}, body.teams.length, random);
     const expected = teams.flatMap((names, i) =>
       names.map((name) => name + "|" + body.teams![i]),
     );

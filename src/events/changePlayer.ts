@@ -29,7 +29,7 @@ export function changePlayer(
       : change.kind === "remove"
         ? event.players.filter((n) => n !== old)
         : event.players.map((n) => (n === old ? name : n));
-  const issue = validate({ ...event, players });
+  const issue = validate({ ...event, players }, true);
   if (issue) throw Error(issue);
   const { raffle } = event;
   const weights =

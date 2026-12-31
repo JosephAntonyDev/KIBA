@@ -18,7 +18,12 @@ function detail({ body }: DrawEntry) {
     return body.winners.length
       ? "Se anularon los resultados anteriores"
       : "Sin resultados anteriores";
-  if (body.teams) return body.entries.length + " participantes";
+  if (body.teams)
+    return (
+      body.entries.length +
+      " participantes · " +
+      (body.teamMethod === "random" ? "Aleatorio" : "Equilibrado")
+    );
   return body.winners[0].prize || "Sin premio";
 }
 /** Registro del servidor. Cada línea se puede volver a calcular en este navegador. */

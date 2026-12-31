@@ -145,6 +145,12 @@ export function RaffleOptions({
   );
 }
 export function readOptions(data: FormData, mode: Mode): Options {
+  if (mode === "teams")
+    return {
+      mode,
+      exclude: "none",
+      teamMethod: data.get("teamMethod") === "random" ? "random" : "balanced",
+    };
   const exclude = data.get("exclude");
   const weights = JSON.parse(String(data.get("weights") || "{}"));
   return {

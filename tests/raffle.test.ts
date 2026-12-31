@@ -2,7 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { demo } from "../src/events/demo";
 import type { Competition } from "../src/events/model";
-import { chance, draw, entries, redraw } from "../src/raffle/application";
+import {
+  chance,
+  draw,
+  entries,
+  redraw,
+  teamCounts,
+} from "../src/raffle/application";
 import { balance, fingerprint, source } from "../src/raffle/fair";
 import {
   crossings,
@@ -27,6 +33,18 @@ const base: Competition = {
   results: {},
 };
 const random = () => crypto.getRandomValues(new Uint32Array(1))[0];
+test("Solo se ofrecen equipos iguales de dos o más integrantes", () => {
+  assert.deepEqual(teamCounts(12), [2, 3, 4, 6]);
+  assert.deepEqual(teamCounts(7), []);
+  for (let n = 2; n <= 50; n++) {
+    for (let teams = 2; teams <= n; teams++) {
+      assert.equal(
+        teamCounts(n).includes(teams),
+        n % teams === 0 && n / teams >= 2,
+      );
+    }
+  }
+});
 test("Las animaciones respetan al ganador y los boletos hasta con 50 personas", () => {
   for (const count of [1, 2, 7, 50]) {
     const pool = Array.from({ length: count }, (_, i) => ({

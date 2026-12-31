@@ -24,7 +24,7 @@ export type Command =
 /** Lo que se elige de un sorteo. El servidor completa el resto. */
 export type Options = Pick<
   Raffle,
-  "mode" | "exclude" | "weights" | "rule" | "spirit" | "palette"
+  "mode" | "exclude" | "weights" | "rule" | "spirit" | "palette" | "teamMethod"
 >;
 export interface Events {
   draws(id: string): Promise<DrawEntry[]>;

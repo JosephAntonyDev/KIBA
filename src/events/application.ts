@@ -1,7 +1,7 @@
 import { covers, preset } from "../shared/artwork";
 import { opponentCount } from "../tournament/schedule";
 import { validNames } from "../community/account";
-import { modes } from "../raffle/application";
+import { modes, teamIssue } from "../raffle/application";
 import type { Competition } from "./model";
 export type Draft = { cover?: string } & Pick<
   Competition,
@@ -20,7 +20,7 @@ export type Draft = { cover?: string } & Pick<
   | "wheelStyle"
   | "raffle"
 >;
-export function validate(d: Draft) {
+export function validate(d: Draft, changingRoster = false) {
   const { title, game, players, qualifiers, format, prizes } = d;
   if (
     d.wheelStyle &&
@@ -53,6 +53,8 @@ export function validate(d: Draft) {
     const drawn = "awards" in d && (d.awards as unknown[]).length > 0;
     if (modes[d.raffle.mode].kind === "split" && !drawn) {
       if (prizes.length < 2) return "Forma al menos dos equipos.";
+      const issue = teamIssue(players.length, prizes.length);
+      if (!changingRoster && issue) return issue;
       if (!validNames(prizes))
         return "Usa nombres de equipo distintos, de hasta 28 caracteres.";
     }

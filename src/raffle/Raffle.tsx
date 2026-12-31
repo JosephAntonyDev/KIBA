@@ -6,7 +6,14 @@ import type { Competition, Editor } from "../events/model";
 import { Action } from "../shared/Action";
 import { sound } from "../shared/audio";
 import { complete } from "../shared/ui";
-import { eligible, entries, modes, raffleOf, splits } from "./application";
+import {
+  eligible,
+  entries,
+  modes,
+  raffleOf,
+  splits,
+  teamIssue,
+} from "./application";
 import { DrawLog } from "./DrawLog";
 import { Odds } from "./Odds";
 import { steps, type Outcome } from "./outcome";
@@ -48,6 +55,8 @@ export function Raffle({
   const { Stage, start, busy } = scenes[mode];
   const split = splits(event);
   const finished = complete(shown);
+  const issue =
+    split && !finished && teamIssue(shown.players.length, shown.prizes.length);
 
   useEffect(() => {
     if (next) return;
@@ -151,7 +160,7 @@ export function Raffle({
             !finished && (
               <>
                 {!all && (
-                  <Action disabled={active} onClick={draw}>
+                  <Action disabled={active || !!issue} onClick={draw}>
                     <RotateCw />
                     {deciding
                       ? "Sorteando…"
@@ -192,9 +201,12 @@ export function Raffle({
       <div className="drawSide">
         {split ? (
           <p>
-            El nivel de cada persona son sus victorias en los torneos del clan.
-            Los equipos quedan lo más parejos posible y el azar decide a quién
-            le toca cada uno.
+            {issue ||
+              (event.raffle?.teamMethod === "random"
+                ? "Reparto aleatorio. Todos tienen la misma oportunidad de quedar en cada equipo."
+                : "Reparto equilibrado. Se comparan las victorias en los torneos del organizador" +
+                  (event.clanId ? " de este clan" : "") +
+                  " para formar equipos de nivel similar.")}
           </p>
         ) : (
           <Prizes

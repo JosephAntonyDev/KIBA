@@ -9,7 +9,7 @@ import { Action, Back } from "../shared/Action";
 import { useState, useRef } from "react";
 import { RotateCcw, Trash2 } from "lucide-react";
 import { GamePicker } from "../games/Picker";
-import { modes, raffleOf, type Mode } from "../raffle/application";
+import { modes, teamCounts, raffleOf, type Mode } from "../raffle/application";
 import {
   ModePicker,
   RaffleOptions,
@@ -131,6 +131,7 @@ export function Edit({
             onPlaces={place}
             format={e.format}
             split={split}
+            method={e.raffle?.teamMethod}
             count={e.players.length}
             initial={
               split === (modes[raffleOf(e).mode].kind === "split")
@@ -172,7 +173,11 @@ export function Edit({
           </small>
         )}
         {error && <strong role="alert">{error}</strong>}
-        <Action>Guardar cambios</Action>
+        <Action
+          disabled={split && !started && !teamCounts(e.players.length).length}
+        >
+          Guardar cambios
+        </Action>
       </form>
       <section className="panel eventAdmin">
         <h2>Administrar evento</h2>

@@ -24,6 +24,10 @@ const body = (size: number) => "600 " + size + 'px "Inter Variable",sans-serif';
 
 type Item = { name: string; detail: string; score?: string };
 export function posterFormat(e: Competition) {
+  if (splits(e))
+    return e.raffle?.teamMethod === "random"
+      ? "Sorteo: Equipos aleatorios"
+      : "Sorteo: Equipos equilibrados";
   return e.format === "wheel"
     ? "Sorteo: " + modes[raffleOf(e).mode].name
     : "Torneo: " + formats[e.format];

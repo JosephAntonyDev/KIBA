@@ -36,6 +36,6 @@ export const scenes: Record<Mode, Scene> = {
     Stage: TeamsStage,
     start: "Repartir equipos",
     busy: "Repartiendo equipos",
-    hint: "Reparte a todos en equipos con niveles parecidos.",
+    hint: "Forma equipos del mismo tamaño, al azar o por nivel.",
   },
 };

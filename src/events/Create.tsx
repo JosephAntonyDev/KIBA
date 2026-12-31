@@ -7,7 +7,7 @@ import { ChartNoAxesColumn, Gift, GitFork, Trophy } from "lucide-react";
 import { parseNames, type Clan } from "../community/account";
 import { Roster } from "../community/Roster";
 import { GamePicker } from "../games/Picker";
-import { modes, type Mode } from "../raffle/application";
+import { modes, teamCounts, type Mode } from "../raffle/application";
 import {
   ModePicker,
   RaffleOptions,
@@ -201,7 +201,9 @@ export function Create({
           <CoverPicker key={format} initial={defaultCover(format)} />
         </details>
         {error && <strong role="alert">{error}</strong>}
-        <Action>Crear {wheel ? "sorteo" : "torneo"}</Action>
+        <Action disabled={split && !teamCounts(players.length).length}>
+          Crear {wheel ? "sorteo" : "torneo"}
+        </Action>
       </form>
     </main>
   );

@@ -1,5 +1,15 @@
 import { useState } from "react";
-import { History, Pencil, Settings, Shield, Star } from "lucide-react";
+import {
+  History,
+  Pencil,
+  Settings,
+  Shield,
+  Star,
+  MessageCircle,
+} from "lucide-react";
+import { MyActivity } from "./PlayerActivity";
+import { profileWhatsAppUrl } from "../sharing/api";
+import "../sharing/sharing.css";
 import { CoverPicker } from "../events/CoverPicker";
 import { coverUrl } from "../events/manage";
 import type { Competition } from "../events/model";
@@ -19,7 +29,7 @@ export function Profile({
   const [editing, set] = useState(false);
   const [avatar, pick] = useState(user.avatar);
   return (
-    <main className="wrap narrow">
+    <main className="wrap narrow publicPlayer myPlayer">
       <h1 className="visuallyHidden">Mi perfil</h1>
       <section className="identity">
         <ZoomImage
@@ -41,7 +51,7 @@ export function Profile({
               <p>{user.bio}</p>
             </div>
           </div>
-          <div className="line">
+          <div className="profileActions">
             <button
               onClick={() => {
                 pick(user.avatar);
@@ -55,6 +65,17 @@ export function Profile({
               <Settings />
               Ajustes
             </Action>
+            {!editing && user.username && (
+              <Action
+                className="whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={profileWhatsAppUrl(user.username, location.origin)}
+              >
+                <MessageCircle />
+                Compartir por WhatsApp
+              </Action>
+            )}
           </div>
         </div>
       </section>
@@ -115,6 +136,9 @@ export function Profile({
           />
           <Action>Guardar cambios</Action>
         </form>
+      )}
+      {!editing && user.username && (
+        <MyActivity key={user.username} username={user.username} />
       )}
       <nav className="shortcuts" aria-label="Lo mío">
         {(

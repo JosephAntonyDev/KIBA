@@ -12,6 +12,15 @@ export function eventLinks(http: Http, id: string): ShareLinks {
 export function watchUrl(token: string) {
   return new URL("/#ver/" + token, location.origin).href;
 }
+export function profileWhatsAppUrl(username: string, origin: string) {
+  const link = new URL("/#usuario/" + encodeURIComponent(username), origin);
+  return (
+    "https://wa.me/?text=" +
+    encodeURIComponent(
+      "Mira mi perfil de KIBA (@" + username + ")\n" + link.href,
+    )
+  );
+}
 export function whatsAppUrl(title: string, url: string) {
   return (
     "https://wa.me/?text=" +

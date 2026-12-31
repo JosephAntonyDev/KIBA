@@ -1,3 +1,40 @@
+.myPlayer .identity {
+  margin-top: 0;
+}
+.myPlayer .identityInfo > .line:first-child {
+  align-items: flex-start;
+}
+.myPlayer .identityInfo > .line > div {
+  padding-top: 12px;
+}
+.profileActions {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 8px;
+  max-width: 100%;
+}
+.profileActions .whatsapp {
+  grid-column: 1/-1;
+}
+.profileActions :is(button, .action) {
+  width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+  padding-inline: 12px;
+}
+@media (max-width: 680px) {
+  .profileActions {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .profileActions :is(button, .action) {
+    padding-inline: 6px 14px;
+    gap: 5px;
+  }
+}
+.profileActions .action {
+  padding-right: 24px;
+}
 .playerNumbers,
 .playerGroups {
   display: grid;

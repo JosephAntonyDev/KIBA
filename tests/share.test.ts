@@ -1,8 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { whatsAppUrl, eventLinks } from "../src/sharing/api";
+import {
+  whatsAppUrl,
+  eventLinks,
+  profileWhatsAppUrl,
+} from "../src/sharing/api";
 import { apiClient } from "../src/shared/http";
 
+test("WhatsApp comparte el perfil público y conserva el fragmento de la ruta", () => {
+  const url = new URL(profileWhatsAppUrl("joseph_7", "https://kiba.example"));
+  assert.equal(url.origin, "https://wa.me");
+  assert.equal(url.hash, "");
+  assert.ok(
+    url.searchParams
+      .get("text")
+      ?.endsWith("https://kiba.example/#usuario/joseph_7"),
+  );
+});
 test("WhatsApp conserva el título y la ruta completa de espectador", () => {
   const link = "https://kiba.example/#ver/123";
   const url = new URL(whatsAppUrl("Rōnin & Dragón #1", link));

@@ -93,7 +93,6 @@ export function Edit({
           <GamePicker initial={e.game} />
         </div>
         {wheel && !started && <ModePicker mode={mode} pick={pick} />}
-        {wheel && mode === "wheel" && <WheelPicker initial={e.wheelStyle} />}
         {!started && (e.format === "mixed" || e.format === "league") && (
           <LeagueOptions
             initial={e.plan ?? { opponents: 0, target: 0, minutes: 10 }}
@@ -122,6 +121,13 @@ export function Edit({
             initial={e.raffle}
             players={e.players}
             clan={e.clanId}
+          />
+        )}
+        {wheel && mode === "wheel" && (
+          <WheelPicker
+            players={e.players}
+            initial={e.wheelStyle}
+            weights={e.raffle?.weights}
           />
         )}
         <StartsAt initial={e.startsAt} />

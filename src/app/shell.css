@@ -308,7 +308,7 @@ body:has(dialog[open]) {
   .topbar .createEvent:has(~ .signIn) {
     display: none;
   }
-  .topbar .avatar {
+  .topbar .opener > .avatar {
     display: none;
   }
 }

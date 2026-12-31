@@ -120,10 +120,15 @@
     grid-column: 2;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 600px) {
   .eventRow,
   .eventRow:not(:has(.eventClan)) {
-    grid-template-columns: 58px minmax(0, 1fr);
-    gap: 0 14px;
+    grid-template-columns: clamp(80px, 26vw, 116px) minmax(0, 1fr);
+    gap: 0 12px;
+    padding-right: 12px;
+  }
+  .eventInfo .meta > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }

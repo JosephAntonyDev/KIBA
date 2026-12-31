@@ -147,7 +147,6 @@ export function Create({
           })}
         </fieldset>
         {wheel && <ModePicker mode={mode} pick={pick} />}
-        {wheel && mode === "wheel" && <WheelPicker />}
         {format === "mixed" && (
           <label>
             Clasificados
@@ -184,6 +183,7 @@ export function Create({
           onPlaces={place}
         />
         {wheel && !split && <RaffleOptions players={players} clan={team} />}
+        {wheel && mode === "wheel" && <WheelPicker players={players} />}
         <StartsAt />
         <Visibility />
         <details>

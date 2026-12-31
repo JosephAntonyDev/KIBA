@@ -1,0 +1,49 @@
+.wheelSelection {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.wheelSelection > .action {
+  justify-self: center;
+}
+dialog.wheelPreview {
+  padding: 0;
+  width: min(94vw, 540px);
+  max-height: 94dvh;
+}
+.wheelPreview > .spread {
+  padding: 12px 18px;
+}
+.wheelPreview h2 {
+  font-size: 30px;
+}
+.wheelPreview .drawStage {
+  margin: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px;
+  gap: 12px;
+  text-align: center;
+}
+.wheelPreview .wheel {
+  width: min(100%, max(212px, 100dvh - 390px));
+}
+.wheelPreview [role="status"] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.wheelPreview [role="status"] strong {
+  display: block;
+  font: 800 28px/1.1 "Barlow Condensed";
+  color: var(--accent-wheel, var(--kaki-text));
+}
+.wheelPreview .drawStage > small,
+.wheelPreview [role="status"] small {
+  color: var(--hemp);
+}
+.wheelPreview .action:disabled {
+  color: var(--ink);
+}
+body:has(.wheelPreview[open]) {
+  overflow: hidden;
+}

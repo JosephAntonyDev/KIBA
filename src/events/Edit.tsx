@@ -1,4 +1,5 @@
 import { Visibility, readVisibility } from "./Visibility";
+import { WheelPicker, readWheelStyle } from "../raffle/WheelPicker";
 import { LeagueOptions } from "../tournament/LeagueOptions";
 import { readPlan } from "../tournament/schedule";
 import { Action, Back } from "../shared/Action";
@@ -52,6 +53,7 @@ export function Edit({
           try {
             const next = editEvent(e, {
               title: read("title"),
+              wheelStyle: readWheelStyle(data),
               visibility: readVisibility(data),
               game: read("game"),
               cover: read("cover"),
@@ -91,6 +93,7 @@ export function Edit({
           <GamePicker initial={e.game} />
         </div>
         {wheel && !started && <ModePicker mode={mode} pick={pick} />}
+        {wheel && mode === "wheel" && <WheelPicker initial={e.wheelStyle} />}
         {!started && (e.format === "mixed" || e.format === "league") && (
           <LeagueOptions
             initial={e.plan ?? { opponents: 0, target: 0, minutes: 10 }}

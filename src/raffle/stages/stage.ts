@@ -6,6 +6,7 @@ import type { Outcome } from "../outcome";
  * No puede elegir ni cambiar a nadie.
  */
 export type StageProps = {
+  wheelStyle?: import("../../events/model").WheelStyle;
   /** Participantes que se muestran en reposo. */
   pool: Entry[];
   /** Equipos o premios por repartir. */

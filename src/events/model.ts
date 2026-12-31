@@ -15,6 +15,7 @@ export type Competition = {
   title: string;
   game: string;
   cover: string;
+  wheelStyle?: WheelStyle;
   format: Format;
   players: string[];
   prizes: string[];
@@ -33,3 +34,4 @@ export type Editor = {
     command: import("./repository").Command,
   ) => Promise<Competition | undefined>;
 };
+export type WheelStyle = "classic" | "forge" | "sakura" | "orbit";

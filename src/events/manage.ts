@@ -24,6 +24,7 @@ export function editEvent(
     | "plan"
     | "visibility"
     | "startsAt"
+    | "wheelStyle"
     | "raffle"
   >,
 ): Competition {

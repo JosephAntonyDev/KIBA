@@ -16,10 +16,16 @@ export type Draft = { cover?: string } & Pick<
   | "plan"
   | "prizes"
   | "startsAt"
+  | "wheelStyle"
   | "raffle"
 >;
 export function validate(d: Draft) {
   const { title, game, players, qualifiers, format, prizes } = d;
+  if (
+    d.wheelStyle &&
+    (format !== "wheel" || (d.raffle && d.raffle.mode !== "wheel"))
+  )
+    return "El diseño solo se aplica a la ruleta.";
   if (!title || !game) return "Escribe un nombre y un juego.";
   if (players.length < 2 || players.length > 50)
     return "Usa entre 2 y 50 participantes.";

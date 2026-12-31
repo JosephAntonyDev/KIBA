@@ -26,6 +26,7 @@ export function eventApi(http: Http): Events {
             plan,
             startsAt,
             raffle: command.raffle,
+            wheelStyle: command.event.wheelStyle,
             revision,
           });
         }

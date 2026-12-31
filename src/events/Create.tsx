@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { WheelPicker, readWheelStyle } from "../raffle/WheelPicker";
 import { ChartNoAxesColumn, Gift, GitFork, Trophy } from "lucide-react";
 import { parseNames, type Clan } from "../community/account";
 import { Roster } from "../community/Roster";
@@ -86,6 +87,7 @@ export function Create({
             cover: read("cover"),
             game: read("game"),
             format,
+            wheelStyle: readWheelStyle(data),
             players,
             prizes,
             qualifiers: Number(read("count")),
@@ -145,6 +147,7 @@ export function Create({
           })}
         </fieldset>
         {wheel && <ModePicker mode={mode} pick={pick} />}
+        {wheel && mode === "wheel" && <WheelPicker />}
         {format === "mixed" && (
           <label>
             Clasificados

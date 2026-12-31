@@ -105,6 +105,7 @@ export function Raffle({
     <div className={"raffle" + (split ? " split" : "")}>
       <section
         ref={stage}
+        data-wheel={mode === "wheel" ? event.wheelStyle : undefined}
         className={"drawStage" + (revealed && !split ? " revealed" : "")}
         aria-label={modes[mode].name}
         aria-busy={active}
@@ -127,6 +128,7 @@ export function Raffle({
           <Reveal still outcome={outcomeOf(shown)} />
         ) : (
           <Stage
+            wheelStyle={event.wheelStyle}
             key={shown.awards.length + (shown.voided?.length ?? 0) + mode}
             pool={pool}
             prizes={shown.prizes}

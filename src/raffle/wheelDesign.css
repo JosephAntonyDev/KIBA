@@ -1,0 +1,59 @@
+[data-wheel="forge"] {
+  --scene: url(/covers/shogun.webp);
+  --accent-wheel: #ffad53;
+}
+[data-wheel="sakura"] {
+  --scene: url(/covers/sakura.webp);
+  --accent-wheel: #ffb6c5;
+}
+[data-wheel="orbit"] {
+  --scene: url(/covers/carina_nebula.webp);
+  --accent-wheel: #6ef6e4;
+}
+.drawStage[data-wheel]:not([data-wheel="classic"]) {
+  background:
+    linear-gradient(#10152cde, #10152c88, #10152ce8),
+    var(--scene) center/cover;
+}
+.drawStage[data-wheel] .action.primary {
+  --fill: var(--accent-wheel, var(--kaki));
+}
+.wheelPicker.modes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.wheelPicker.modes label {
+  justify-items: center;
+  padding: 14px 6px;
+  gap: 10px;
+  background:
+    linear-gradient(#10152c99, #10152cf2),
+    var(--scene, none) center/cover,
+    var(--ink);
+}
+.wheelPicker.modes label:has(:checked) {
+  box-shadow: inset 0 0 0 2px var(--kaki);
+  color: var(--kaki-text);
+}
+.wheelPicker .wheelSample {
+  width: min(100%, 112px);
+  height: auto;
+  fill: none;
+  stroke: none;
+}
+.wheelReadout {
+  font-weight: 700;
+  color: var(--hemp);
+  text-align: center;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  min-width: 0;
+}
+.wheelReadout small {
+  display: block;
+  color: var(--accent-wheel, var(--kaki-text));
+}
+@media (max-width: 600px) {
+  .wheelPicker.modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -17,6 +17,25 @@ dialog.wheelPreview {
 .wheelPreview h2 {
   font-size: 30px;
 }
+.previewStyles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 12px 12px;
+  background: var(--ink);
+  border-radius: 4px;
+}
+.previewStyles button {
+  padding: 0;
+  min-height: 44px;
+  font-size: clamp(13px, 3.7vw, 16px);
+  background: transparent;
+  color: var(--ash);
+}
+.previewStyles button[aria-pressed="true"] {
+  background: var(--raised);
+  color: var(--hemp);
+  box-shadow: inset 0 -3px var(--kaki);
+}
 .wheelPreview .drawStage {
   margin: 0;
   min-height: 0;
@@ -26,7 +45,7 @@ dialog.wheelPreview {
   text-align: center;
 }
 .wheelPreview .wheel {
-  width: min(100%, max(212px, 100dvh - 390px));
+  width: min(100%, max(212px, 100dvh - 446px));
 }
 .wheelPreview [role="status"] {
   max-width: 100%;

@@ -25,10 +25,8 @@ export function WheelPicker({
   players: string[];
   weights?: Record<string, number>;
 }) {
-  const [preview, setPreview] = useState<{
-    design: WheelStyle;
-    pool: Entry[];
-  }>();
+  const [selected, select] = useState(initial);
+  const [preview, setPreview] = useState<Entry[]>();
   const issue =
     players.length < 2
       ? "Agrega al menos dos participantes para probar la ruleta."
@@ -45,7 +43,8 @@ export function WheelPicker({
               type="radio"
               name="wheelStyle"
               value={design}
-              defaultChecked={design === initial}
+              checked={design === selected}
+              onChange={() => select(design)}
             />
             <svg
               className="sketch wheelSample"
@@ -82,20 +81,24 @@ export function WheelPicker({
           const tickets: Record<string, number> = data.has("weights")
             ? JSON.parse(String(data.get("weights")))
             : (weights ?? {});
-          setPreview({
-            design: readWheelStyle(data) ?? initial,
-            pool: players.map((name) => ({
+          setPreview(
+            players.map((name) => ({
               name,
               weight: Object.hasOwn(tickets, name) ? tickets[name] : 1,
             })),
-          });
+          );
         }}
       >
         <Eye />
         Vista previa y giro de prueba
       </Action>
       {preview && (
-        <WheelPreview {...preview} close={() => setPreview(undefined)} />
+        <WheelPreview
+          design={selected}
+          select={select}
+          pool={preview}
+          close={() => setPreview(undefined)}
+        />
       )}
     </div>
   );

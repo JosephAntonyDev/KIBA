@@ -10,10 +10,15 @@ import { WheelStage } from "./stages/WheelStage";
 import { designs } from "./stages/wheelArt";
 import "./wheelPreview.css";
 
-type Props = { design: WheelStyle; pool: Entry[]; close: () => void };
+type Props = {
+  design: WheelStyle;
+  select: (design: WheelStyle) => void;
+  pool: Entry[];
+  close: () => void;
+};
 
 // El ensayo usa una copia del formulario. No recibe comandos de guardado ni de sorteo.
-export function WheelPreview({ design, pool, close }: Props) {
+export function WheelPreview({ design, select, pool, close }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [trial, setTrial] = useState<Outcome>();
   const [finished, finish] = useState(false);
@@ -56,6 +61,27 @@ export function WheelPreview({ design, pool, close }: Props) {
         <button type="button" aria-label="Cerrar vista previa" onClick={close}>
           <X />
         </button>
+      </div>
+      <div
+        className="previewStyles"
+        role="group"
+        aria-label="Diseño de la ruleta"
+      >
+        {(Object.keys(designs) as WheelStyle[]).map((key) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={design === key}
+            onClick={() => {
+              if (key === design) return;
+              setTrial(undefined);
+              finish(false);
+              select(key);
+            }}
+          >
+            {designs[key].name}
+          </button>
+        ))}
       </div>
       <div className="drawStage" data-wheel={design}>
         <WheelStage
